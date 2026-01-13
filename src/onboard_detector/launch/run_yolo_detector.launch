@@ -1,0 +1,12 @@
+<launch>
+	<rosparam file="$(find onboard_detector)/cfg/detector_param.yaml" ns="/onboard_detector" />
+	<node pkg="onboard_detector" type="detector_node" name="detector_node" output="screen" />
+	  <!-- ROS and network parameter files -->
+	  <arg name="ros_param_file" default="$(find yolo_detector)/config/yolo_ros.yaml"/>
+	 
+	  <rosparam command="load" file="$(arg ros_param_file)"/>
+	  <!-- Start darknet and ros wrapper -->
+	  <node pkg="yolo_detector" type="rosnode_yolo" name="rosnode_yolo" output="screen" >
+	  </node>
+	<node name="rviz" pkg="rviz" type="rviz" args="-d $(find onboard_detector)/rviz/detector.rviz"/>
+</launch>

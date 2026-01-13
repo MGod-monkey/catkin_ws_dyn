@@ -1,0 +1,11 @@
+# DBSCAN Position Extractor Parameters
+# Extract moving object position from DBSCAN detection boxes
+
+# Minimum size of the moving object (meters)
+# Adjust based on your target size
+min_size: 0.05
+
+# Maximum size of the moving object (meters)
+# Adjust based on your target size
+# Note: Set to a large value to capture all objects, then filter by selecting the smallest
+max_size: 10.0

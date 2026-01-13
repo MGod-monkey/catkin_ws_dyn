@@ -1,0 +1,96 @@
+localization_mode: 1 # 0: pose (default) 1: odom
+
+# depth_image_topic: /camera/depth/image_rect_raw
+depth_image_topic: /camera/depth_aligned_to_color_and_infra1/image_raw
+# aligned_depth_image_topic: /camera/depth/image_rect_raw
+aligned_depth_image_topic: /camera/depth_aligned_to_color_and_infra1/image_raw
+pose_topic: /vins_fusion/camera_pose
+# odom_topic: /vins_fusion/imu_propagate
+odom_topic: /mavros/local_position/odom
+color_image_topic: /camera/color/image_raw
+
+
+# Camera Parameters
+depth_intrinsics: [343.4963684082031, 343.4963684082031, 320.0, 180.0] # fx,  fy, cx, cy realsense
+color_intrinsics: [343.4963684082031, 343.4963684082031, 320.0, 180.0] # fx,  fy, cx, cy realsense
+depth_scale_factor: 1000 # 1000 for Intel Realsense Camera
+depth_min_value: 0.5
+depth_max_value: 5.0
+depth_filter_margin: 5 # filter
+depth_skip_pixel: 1  # filter
+image_cols: 640
+image_rows: 360
+body_to_camera: [
+    -0.01421917, -0.12494983, 0.99206116, 0.06316019, 
+    -0.99977771, 0.01722393, -0.01216042, 0.07729912, 
+    -0.01556774, -0.99201355, -0.12516697, 0.18025802, 
+    0.00000000, 0.00000000, 0.00000000, 1.00000000
+]
+body_to_camera_color: [
+    -0.00974776, -0.12523504, 0.99207921, 0.05728115, 
+    -0.99982770, 0.01689443, -0.00769123, -0.01410141, 
+    -0.01579741, -0.99198325, -0.12537814, 0.17821764, 
+    0.00000000, 0.00000000, 0.00000000, 1.00000000
+]
+
+
+# Raycasting (最大深度)
+raycast_max_length: 5.0
+
+# 时间差异
+time_difference: 0.033
+
+# sensor data processing
+voxel_occupied_thresh: 5 # 体素过滤器中占用体素的最小点数（即点云中至少多少个点可作为一个障碍物）
+
+# dbscan
+ground_height: 0.1 # 移除地面点的地面高度
+dbscan_min_points_cluster: 10 # 20：4.0米范围；30：3.5米范围 40：3.0米范围
+dbscan_search_range_epsilon: 0.15 # 搜索范围半径
+
+# 边界框过滤
+filtering_BBox_IOU_threshold: 0.03
+yolo_overwrite_distance: 10
+
+# 跟踪和数据关联
+history_size: 100 # 跟踪历史记录的大小。 History[0]是当前检测
+prediction_size: 30 # 预测大小
+similarity_threshold: 0.025 # 数据关联匹配比较的相似阈值
+retrack_similarity_threshold: 0.01 # similiary threshold for retracking
+fix_size_history_threshold: 5 # 
+fix_size_dimension_threshold: 0.2 # 用于固定框大小的 Histdimension 阈值（比例大小）
+
+e_p: 0.25 # 协方差参数
+e_q_pos: 0.02 # 位置预测噪声
+e_q_vel: 0.1 # 速度预测噪声
+e_q_acc: 0.05 # 加速度预测噪声
+e_r_pos: 0.02 # 位置测量噪声
+e_r_vel: 0.15 # 速度测量噪声
+e_r_acc: 0.6  # 加速度测量噪声
+
+kalman_filter_averaging_frames: 5
+
+# 分类
+frame_skip: 5 # 比较 2 个点云时跳过的帧数
+dynamic_velocity_threshold: 0.08
+dynamic_voting_threshold: 0.8
+maximum_skip_ratio: 0.5 # 被分类为动态的跳过（之前的 FOV）点的上限
+frames_force_dynamic: 10 # 盒子历史中搜索动态障碍物的范围
+frames_force_dynamic_check_range: 30 # 强制动态障碍的阈值
+dynamic_consistency_threshold: 5 # 连续 k 帧被投票为动态的障碍物有资格被归类为动态
+
+# 限制尺寸
+constrain_size: true
+target_object_size: [0.5, 0.5, 1.5, 0.07, 0.07, 0.07]
+
+# 目标检测来源选择
+ball_detection_source: "yolo"  # 可选值: "auto", "ball_pose", "yolo"
+# auto: 自动选择（有球体位置信息时使用球体位置，否则使用YOLO）
+# ball_pose: 仅使用订阅的球体位置信息
+
+# 检测框融合控制
+enable_fusion: false  # true: 融合UV和DBSCAN检测框; false: 仅使用DBSCAN检测框
+# yolo: 仅使用YOLO检测结果
+
+# Constant Velocity Kalman Filter Comparison
+enable_velocity_kf_comparison: false  # 启用恒速KF对比实验

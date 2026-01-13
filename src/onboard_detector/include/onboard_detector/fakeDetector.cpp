@@ -5,6 +5,7 @@
 */
 
 #include <onboard_detector/fakeDetector.h>
+#include <algorithm> // for std::transform
 
 namespace onboardDetector{
 	fakeDetector::fakeDetector(const ros::NodeHandle& nh) : nh_(nh){
@@ -30,9 +31,13 @@ namespace onboardDetector{
 			cout << "[Fake Detector]: No color distance param. Use default value: 5.0m." << endl;
 		}
 
-		if (not this->nh_.getParam("color_distance", this->colorDistance_)){
-			this->colorDistance_ = 5.0; // change color for obstacles in meter distance
-			cout << "[Fake Detector]: No color distance param. Use default value: 5.0m." << endl;
+		// 是否只显示视野范围内的障碍物（RViz Marker）
+		if (not this->nh_.getParam("filter_markers_by_range", this->filterMarkersByRange_)){
+			this->filterMarkersByRange_ = false;
+			cout << "[Fake Detector]: No filter_markers_by_range param. Use default value: false." << endl;
+		}
+		else{
+			cout << "[Fake Detector]: filter_markers_by_range is set to: " << (this->filterMarkersByRange_ ? "true" : "false") << endl;
 		}
 
 		std::string odomTopicName;
@@ -65,6 +70,10 @@ namespace onboardDetector{
 		this->histTimer_ = this->nh_.createTimer(ros::Duration(0.033), &fakeDetector::histCB, this);
 		this->visPub_ = this->nh_.advertise<visualization_msgs::MarkerArray>("onboard_detector/GT_obstacle_bbox", 10);
 		this->visTimer_ = this->nh_.createTimer(ros::Duration(0.05), &fakeDetector::visCB, this);
+	
+		// 新增：发布 obj_state_msgs/ObjectsStates 和 visualization_msgs/MarkerArray
+		this->statesPub_ = this->nh_.advertise<obj_state_msgs::ObjectsStates>("onboard_detector/states", 10);
+		this->statesMarkerPub_ = this->nh_.advertise<visualization_msgs::MarkerArray>("onboard_detector/states_markers", 10);
 	
 		// get dynamic obstacle service
 		this->getDynamicObstacleServer_ = this->nh_.advertiseService("fake_detector/getDynamicObstacles", &fakeDetector::getDynamicObstacles, this);
@@ -129,6 +138,8 @@ namespace onboardDetector{
 	void fakeDetector::visCB(const ros::TimerEvent&){
 		this->publishHistoryTraj();
 		this->publishVisualization();
+		this->publishStates();
+		this->publishStatesMarkers();
 	}
 
 	void fakeDetector::stateCB(const gazebo_msgs::ModelStatesConstPtr& allStates){
@@ -146,10 +157,13 @@ namespace onboardDetector{
 			// 1. get position and velocity
 			p = allStates->pose[this->targetIndex_[i]];
 			tw = allStates->twist[this->targetIndex_[i]];
-			ob.x = p.position.x;
+		ob.x = p.position.x;
 			ob.y = p.position.y;
-			if (name.size() >= 6 and name.compare(0, 6, "person") == 0){
-				ob.z = p.position.z + 0.9;
+			// 检查名称中是否包含 "person"（不区分大小写）
+			std::string nameLower = name;
+			std::transform(nameLower.begin(), nameLower.end(), nameLower.begin(), ::tolower);
+			if (nameLower.find("person") != std::string::npos){
+				ob.z = p.position.z + 0.9;  // person 模型中心在脚底，需要上移
 			}
 			else{
 				ob.z = p.position.z;
@@ -206,17 +220,43 @@ namespace onboardDetector{
 			}
 			// 2. get size (gazebo name contains size):
 			double xsize, ysize, zsize;
-			int xsizeStartIdx = name.size() - 1 - 1 - 3 * 3;
-			std::string xsizeStr = name.substr(xsizeStartIdx, 3);
-			xsize = std::stod(xsizeStr);
+			try {
+				// 尝试从名称中解析尺寸（格式如 person1_0.5_0.5_1.8）
+				int xsizeStartIdx = name.size() - 1 - 1 - 3 * 3;
+				if (xsizeStartIdx < 0) throw std::invalid_argument("Name too short");
+				std::string xsizeStr = name.substr(xsizeStartIdx, 3);
+				xsize = std::stod(xsizeStr);
 
-			int ysizeStartIdx = name.size() - 1 - 3 * 2;
-			std::string ysizeStr = name.substr(ysizeStartIdx, 3);
-			ysize = std::stod(ysizeStr);
+				int ysizeStartIdx = name.size() - 1 - 3 * 2;
+				std::string ysizeStr = name.substr(ysizeStartIdx, 3);
+				ysize = std::stod(ysizeStr);
 
-			int zsizeStartIdx = name.size() - 3;
-			std::string zsizeStr = name.substr(zsizeStartIdx, 3);
-			zsize = std::stod(zsizeStr);
+				int zsizeStartIdx = name.size() - 3;
+				std::string zsizeStr = name.substr(zsizeStartIdx, 3);
+				zsize = std::stod(zsizeStr);
+			} catch (const std::exception& e) {
+				// 名称中不包含尺寸信息，使用默认尺寸
+				std::string nameLower = name;
+				std::transform(nameLower.begin(), nameLower.end(), nameLower.begin(), ::tolower);
+				
+				if (nameLower.find("person") != std::string::npos) {
+					// 人物默认尺寸: 0.5 x 0.5 x 1.8
+					xsize = 0.5;
+					ysize = 0.5;
+					zsize = 1.8;
+				} else if (nameLower.find("sphere") != std::string::npos || 
+				           nameLower.find("ball") != std::string::npos) {
+					// 球体默认尺寸: 直径 0.4
+					xsize = 0.4;
+					ysize = 0.4;
+					zsize = 0.4;
+				} else {
+					// 其他障碍物默认尺寸
+					xsize = 0.5;
+					ysize = 0.5;
+					zsize = 0.5;
+				}
+			}
 			
 			ob.x_width = xsize;
 			ob.y_width = ysize;
@@ -322,11 +362,13 @@ namespace onboardDetector{
 
 	std::vector<int>& fakeDetector::findTargetIndex(const std::vector<std::string>& modelNames){
 		static std::vector<int> targetIndex;
+		this->targetNames_.clear(); // 清空目标名称列表
 		int countID = 0;
 		for (std::string name : modelNames){
 			for (std::string targetName : this->targetObstacle_){
 				if (name.compare(0, targetName.size(), targetName) == 0){
 					targetIndex.push_back(countID);
+					this->targetNames_.push_back(name); // 存储目标名称
 				}
 			}
 			++countID;
@@ -338,6 +380,14 @@ namespace onboardDetector{
 		std::vector<visualization_msgs::Marker> bboxVec;
 		int obIdx = 0;
 		for (const onboardDetector:: box3D& obstacle : this->obstacleMsg_){
+
+			// 如果启用了过滤，只显示视野范围内的障碍物
+			if (this->filterMarkersByRange_){
+				if (!this->isObstacleInSensorRange(obstacle, PI_const)){
+					++obIdx;
+					continue; // 跳过不在视野范围内的障碍物
+				}
+			}
 
 			// 12 lines for each obstacle
 			geometry_msgs::Point p1, p2, p3, p4, p5, p6, p7, p8;
@@ -418,30 +468,38 @@ namespace onboardDetector{
 			visualization_msgs::MarkerArray trajMsg;
 			int countMarker = 0;
 			for (size_t i=0; i<this->obstacleHist_.size(); ++i){
-				if (this->isObstacleInSensorRange(this->obstacleHist_[i][0],2*M_PI)){
-					visualization_msgs::Marker traj;
-					traj.header.frame_id = "world";
-					traj.header.stamp = ros::Time::now();
-					traj.ns = "fake_detector";
-					traj.id = countMarker;
-					traj.type = visualization_msgs::Marker::LINE_STRIP;
-					traj.scale.x = 0.1;
-					traj.scale.y = 0.1;
-					traj.scale.z = 0.1;
-					traj.color.a = 1.0; 
-					traj.color.r = 0.0;
-					traj.color.g = 1.0;
-					traj.color.b = 0.0;
-					for (size_t j=0; j<this->obstacleHist_[i].size(); ++j){
-						geometry_msgs::Point p1;
-						onboardDetector::box3D box1 = this->obstacleHist_[i][j];
-						p1.x = box1.x; p1.y = box1.y; p1.z = box1.z;
-						traj.points.push_back(p1);
+				// 如果启用了过滤，只显示视野范围内的障碍物历史轨迹
+				if (this->filterMarkersByRange_){
+					if (!this->isObstacleInSensorRange(this->obstacleHist_[i][0], PI_const)){
+						continue;
 					}
-
-					++countMarker;
-					trajMsg.markers.push_back(traj);
 				}
+				else if (!this->isObstacleInSensorRange(this->obstacleHist_[i][0],2*M_PI)){
+					continue;
+				}
+				
+				visualization_msgs::Marker traj;
+				traj.header.frame_id = "world";
+				traj.header.stamp = ros::Time::now();
+				traj.ns = "fake_detector";
+				traj.id = countMarker;
+				traj.type = visualization_msgs::Marker::LINE_STRIP;
+				traj.scale.x = 0.1;
+				traj.scale.y = 0.1;
+				traj.scale.z = 0.1;
+				traj.color.a = 1.0; 
+				traj.color.r = 0.0;
+				traj.color.g = 1.0;
+				traj.color.b = 0.0;
+				for (size_t j=0; j<this->obstacleHist_[i].size(); ++j){
+					geometry_msgs::Point p1;
+					onboardDetector::box3D box1 = this->obstacleHist_[i][j];
+					p1.x = box1.x; p1.y = box1.y; p1.z = box1.z;
+					traj.points.push_back(p1);
+				}
+
+				++countMarker;
+				trajMsg.markers.push_back(traj);
 			}
 			this->historyTrajPub_.publish(trajMsg);
 		}
@@ -524,5 +582,212 @@ namespace onboardDetector{
 				}
             }
         }
+	}
+
+	// 判断是否为人物类型（person）
+	bool fakeDetector::isPersonType(const std::string& name){
+		std::string nameLower = name;
+		std::transform(nameLower.begin(), nameLower.end(), nameLower.begin(), ::tolower);
+		return nameLower.find("person") != std::string::npos;
+	}
+
+	// 发布 obj_state_msgs/ObjectsStates 消息
+	void fakeDetector::publishStates(){
+		if (this->obstacleMsg_.empty()) return;
+
+		obj_state_msgs::ObjectsStates statesMsg;
+		statesMsg.header.stamp = ros::Time::now();
+		statesMsg.header.frame_id = "world";
+
+		for (size_t i = 0; i < this->obstacleMsg_.size(); ++i){
+			const onboardDetector::box3D& ob = this->obstacleMsg_[i];
+			
+			obj_state_msgs::State state;
+			state.header.stamp = ros::Time::now();
+			state.header.frame_id = "world";
+
+			// 尺寸
+			state.size.x = ob.x_width;
+			state.size.y = ob.y_width;
+			state.size.z = ob.z_width;
+
+			// 位置
+			state.position.x = ob.x;
+			state.position.y = ob.y;
+			state.position.z = ob.z;
+
+			// 速度
+			state.velocity.x = ob.Vx;
+			state.velocity.y = ob.Vy;
+			state.velocity.z = ob.Vz;
+
+			// 加速度
+			state.acceleration.x = ob.Ax;
+			state.acceleration.y = ob.Ay;
+			state.acceleration.z = ob.Az;
+
+			// 位置协方差（仿真中精确，设为0）
+			state.poscov.x = 0.0;
+			state.poscov.y = 0.0;
+			state.poscov.z = 0.0;
+
+			statesMsg.states.push_back(state);
+		}
+
+		this->statesPub_.publish(statesMsg);
+	}
+
+	// 发布 visualization_msgs/MarkerArray 用于 RViz 可视化
+	void fakeDetector::publishStatesMarkers(){
+		if (this->obstacleMsg_.empty()) return;
+
+		visualization_msgs::MarkerArray markerArray;
+
+		// 定义不同障碍物的颜色
+		std::vector<std::vector<double>> colors = {
+			{1.0, 0.0, 0.0},   // 红色
+			{0.0, 1.0, 0.0},   // 绿色
+			{0.0, 0.0, 1.0},   // 蓝色
+			{1.0, 1.0, 0.0},   // 黄色
+			{1.0, 0.0, 1.0},   // 紫色
+			{0.0, 1.0, 1.0},   // 青色
+			{1.0, 0.5, 0.0},   // 橙色
+			{0.5, 0.0, 1.0}    // 紫蓝色
+		};
+
+		for (size_t i = 0; i < this->obstacleMsg_.size(); ++i){
+			const onboardDetector::box3D& ob = this->obstacleMsg_[i];
+			
+			// 如果启用了过滤，只显示视野范围内的障碍物
+			if (this->filterMarkersByRange_){
+				if (!this->isObstacleInSensorRange(ob, PI_const)){
+					continue; // 跳过不在视野范围内的障碍物
+				}
+			}
+			
+			std::vector<double> color = colors[i % colors.size()];
+			
+			// 判断是否为人物类型
+			bool isPerson = false;
+			if (i < this->targetNames_.size()) {
+				isPerson = this->isPersonType(this->targetNames_[i]);
+			}
+
+			// ============ 物体形状 Marker (球体或长方体) ============
+			visualization_msgs::Marker shapeMarker;
+			shapeMarker.header.frame_id = "world";
+			shapeMarker.header.stamp = ros::Time::now();
+			shapeMarker.ns = "obstacles";
+			shapeMarker.id = static_cast<int>(i * 5);
+			shapeMarker.type = isPerson ? visualization_msgs::Marker::CUBE : visualization_msgs::Marker::SPHERE;
+			shapeMarker.action = visualization_msgs::Marker::ADD;
+
+			// 位置
+			shapeMarker.pose.position.x = ob.x;
+			shapeMarker.pose.position.y = ob.y;
+			shapeMarker.pose.position.z = ob.z;
+			shapeMarker.pose.orientation.x = 0.0;
+			shapeMarker.pose.orientation.y = 0.0;
+			shapeMarker.pose.orientation.z = 0.0;
+			shapeMarker.pose.orientation.w = 1.0;
+
+			// 大小（实际体积）
+			shapeMarker.scale.x = ob.x_width;
+			shapeMarker.scale.y = ob.y_width;
+			shapeMarker.scale.z = ob.z_width;
+
+			// 颜色
+			shapeMarker.color.r = color[0];
+			shapeMarker.color.g = color[1];
+			shapeMarker.color.b = color[2];
+			shapeMarker.color.a = 0.5;
+
+			shapeMarker.lifetime = ros::Duration(0.5);
+			markerArray.markers.push_back(shapeMarker);
+
+			// ============ 速度箭头 Marker ============
+			double velMag = std::sqrt(ob.Vx * ob.Vx + ob.Vy * ob.Vy + ob.Vz * ob.Vz);
+			if (velMag > 0.01){
+				visualization_msgs::Marker arrowMarker;
+				arrowMarker.header.frame_id = "world";
+				arrowMarker.header.stamp = ros::Time::now();
+				arrowMarker.ns = "velocities";
+				arrowMarker.id = static_cast<int>(i * 5 + 1);
+				arrowMarker.type = visualization_msgs::Marker::ARROW;
+				arrowMarker.action = visualization_msgs::Marker::ADD;
+
+				// 设置四元数
+				arrowMarker.pose.orientation.x = 0.0;
+				arrowMarker.pose.orientation.y = 0.0;
+				arrowMarker.pose.orientation.z = 0.0;
+				arrowMarker.pose.orientation.w = 1.0;
+
+				// 起点
+				geometry_msgs::Point startPoint;
+				startPoint.x = ob.x;
+				startPoint.y = ob.y;
+				startPoint.z = ob.z;
+				arrowMarker.points.push_back(startPoint);
+
+				// 终点
+				double velocityArrowScale = 0.3;
+				geometry_msgs::Point endPoint;
+				endPoint.x = ob.x + ob.Vx * velocityArrowScale;
+				endPoint.y = ob.y + ob.Vy * velocityArrowScale;
+				endPoint.z = ob.z + ob.Vz * velocityArrowScale;
+				arrowMarker.points.push_back(endPoint);
+
+				// 大小
+				arrowMarker.scale.x = 0.08;
+				arrowMarker.scale.y = 0.15;
+				arrowMarker.scale.z = 0.15;
+
+				// 颜色（绿色）
+				arrowMarker.color.r = 0.0;
+				arrowMarker.color.g = 1.0;
+				arrowMarker.color.b = 0.0;
+				arrowMarker.color.a = 0.8;
+
+				arrowMarker.lifetime = ros::Duration(0.5);
+				markerArray.markers.push_back(arrowMarker);
+			}
+
+			// ============ 速度文本 Marker ============
+			visualization_msgs::Marker textMarker;
+			textMarker.header.frame_id = "world";
+			textMarker.header.stamp = ros::Time::now();
+			textMarker.ns = "info_text";
+			textMarker.id = static_cast<int>(i * 5 + 2);
+			textMarker.type = visualization_msgs::Marker::TEXT_VIEW_FACING;
+			textMarker.action = visualization_msgs::Marker::ADD;
+
+			// 位置（在物体上方）
+			textMarker.pose.position.x = ob.x;
+			textMarker.pose.position.y = ob.y;
+			textMarker.pose.position.z = ob.z + ob.z_width / 2.0 + 0.3;
+			textMarker.pose.orientation.x = 0.0;
+			textMarker.pose.orientation.y = 0.0;
+			textMarker.pose.orientation.z = 0.0;
+			textMarker.pose.orientation.w = 1.0;
+
+			// 大小
+			textMarker.scale.z = 0.25;
+
+			// 文本内容
+			char buffer[50];
+			snprintf(buffer, sizeof(buffer), "v=%.2fm/s", velMag);
+			textMarker.text = buffer;
+
+			// 颜色（红色）
+			textMarker.color.r = 1.0;
+			textMarker.color.g = 0.0;
+			textMarker.color.b = 0.0;
+			textMarker.color.a = 1.0;
+
+			textMarker.lifetime = ros::Duration(0.5);
+			markerArray.markers.push_back(textMarker);
+		}
+
+		this->statesMarkerPub_.publish(markerArray);
 	}
 }

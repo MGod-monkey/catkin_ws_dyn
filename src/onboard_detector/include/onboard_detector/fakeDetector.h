@@ -15,6 +15,8 @@
 #include <nav_msgs/Odometry.h>
 #include <nav_msgs/Path.h>
 #include <onboard_detector/GetDynamicObstacles.h>
+#include <obj_state_msgs/ObjectsStates.h>
+#include <obj_state_msgs/State.h>
 #include <thread>
 #include <mutex>
 #include <deque>
@@ -32,6 +34,8 @@ namespace onboardDetector{
 		ros::Subscriber mocapSub_;
 		ros::Publisher visPub_; // publish bounding box
 		ros::Publisher historyTrajPub_; //publish obstacle history
+		ros::Publisher statesPub_; // publish obj_state_msgs/ObjectsStates
+		ros::Publisher statesMarkerPub_; // publish visualization_msgs/MarkerArray for RViz
 		ros::Subscriber odomSub_;
 		ros::ServiceServer getDynamicObstacleServer_;
 
@@ -47,10 +51,12 @@ namespace onboardDetector{
 		std::vector<std::vector<double>> lastTimeVel_;
 		std::vector<std::vector<double>> lastTimeAcc_;
 		std::vector<std::deque<onboardDetector::box3D>> obstacleHist_;
+		std::vector<std::string> targetNames_; // 存储目标障碍物名称，用于类型判断
 
 		// visualization:
 		nav_msgs::Odometry odom_;
 		double colorDistance_;
+		bool filterMarkersByRange_; // 是否只在 RViz 中显示视野范围内的障碍物
 		visualization_msgs::MarkerArray visMsg_;
 
 	public:
@@ -69,6 +75,9 @@ namespace onboardDetector{
 		void publishObstacles();
 		void publishVisualization();
 		void publishHistoryTraj();
+		void publishStates(); // 发布 obj_state_msgs/ObjectsStates 消息
+		void publishStatesMarkers(); // 发布 visualization_msgs/MarkerArray 用于 RViz 可视化
+		bool isPersonType(const std::string& name); // 判断是否为人物类型
 		bool isObstacleInSensorRange(const onboardDetector::box3D& ob, double fov);
 		void getObstacles(std::vector<onboardDetector::box3D>& obstacles, const Eigen::Vector3d &robotSize = Eigen::Vector3d(0.0,0.0,0.0));
 		void getObstaclesInSensorRange(double fov, std::vector<onboardDetector::box3D>& obstacles, const Eigen::Vector3d &robotSize = Eigen::Vector3d(0.0,0.0,0.0));

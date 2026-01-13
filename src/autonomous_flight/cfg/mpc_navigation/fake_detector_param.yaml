@@ -1,0 +1,7 @@
+# this is only used in simulation
+color_distance: 5.0
+target_obstacle:
+  ["person", "dynamic_box", "dynamic_cylinder", "sphere", "actor"]
+# odom_topic: "mavros/local_position/odom"
+odom_topic: "/mavros/local_position/odom"
+history_size: 100

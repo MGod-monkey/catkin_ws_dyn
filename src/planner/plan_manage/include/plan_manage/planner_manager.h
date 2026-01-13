@@ -11,7 +11,7 @@
 #include <traj_utils/planning_visualization.h>
 #include <optimizer/poly_traj_utils.hpp>
 
-namespace fapp_planner
+namespace ego_planner
 {
 
   // Fast Planner Manager
@@ -51,7 +51,6 @@ namespace fapp_planner
     bool checkCollision(int drone_id);
     bool setLocalTrajFromOpt(const poly_traj::MinJerkOpt &opt, const bool touch_goal);
     inline double getSwarmClearance(void) { return ploy_traj_opt_->get_swarm_clearance_(); }
-    inline double getDynObjClearance(void) { return ploy_traj_opt_->get_dyn_obj_clearance_(); }
     inline int getCpsNumPrePiece(void) { return ploy_traj_opt_->get_cps_num_prePiece_(); }
     // inline PtsChk_t getPtsCheck(void) { return ploy_traj_opt_->get_pts_check_(); }
 
@@ -65,12 +64,16 @@ namespace fapp_planner
     PolyTrajOptimizer::Ptr ploy_traj_opt_;
 
     int continous_failures_count_{0};
+    double last_plan_time_{0.0};  // 上次规划耗时 (秒)
 
   public:
     typedef unique_ptr<EGOPlannerManager> Ptr;
+    
+    // 获取上次规划耗时 (秒)
+    inline double getLastPlanTime(void) { return last_plan_time_; }
 
     // !SECTION
   };
-} // namespace fapp_planner
+} // namespace ego_planner
 
 #endif

@@ -14,7 +14,7 @@ quadrotor_msgs::PositionCommand cmd;
 // double pos_gain[3] = {0, 0, 0};
 // double vel_gain[3] = {0, 0, 0};
 
-#define FLIP_YAW_AT_END 0
+#define FLIP_YAW_AT_END 1
 #define TURN_YAW_TO_CENTER_AT_END 0
 
 bool receive_traj_ = false;
@@ -25,12 +25,10 @@ int traj_id_;
 ros::Time heartbeat_time_(0);
 Eigen::Vector3d last_pos_;
 
-double odom_yaw,fix_yaw;
-int num = 0;
-
 // yaw control
 double last_yaw_, last_yawdot_, slowly_flip_yaw_target_, slowly_turn_to_center_target_;
 double time_forward_;
+bool use_fixed_yaw_ = false;
 
 void heartbeatCallback(std_msgs::EmptyPtr msg)
 {
@@ -50,11 +48,6 @@ void polyTrajCallback(traj_utils::PolyTrajPtr msg)
     return;
   }
 
-  if (num == 0)
-  {
-    fix_yaw = odom_yaw;
-    num = 1;
-  }
   int piece_nums = msg->duration.size();
   std::vector<double> dura(piece_nums);
   std::vector<poly_traj::CoefficientMat> cMats(piece_nums);
@@ -89,11 +82,10 @@ std::pair<double, double> calculate_yaw(double t_cur, Eigen::Vector3d &pos, doub
   Eigen::Vector3d dir = t_cur + time_forward_ <= traj_duration_
                             ? traj_->getPos(t_cur + time_forward_) - pos
                             : traj_->getPos(traj_duration_) - pos;
-  // double yaw_temp = dir.norm() > 0.1
-  //                       ? atan2(dir(1), dir(0))
-  //                       : last_yaw_;
+  
+  // Dynamic yaw mode: follow motion direction
+  double yaw_temp = dir.norm() > 0.1 ? atan2(dir(1), dir(0)) : last_yaw_;
 
-  double yaw_temp = fix_yaw;
   double yawdot = 0;
   double d_yaw = yaw_temp - last_yaw_;
   if (d_yaw >= M_PI)
@@ -162,8 +154,20 @@ void publish_cmd(Vector3d p, Vector3d v, Vector3d a, Vector3d j, double y, doubl
   cmd.jerk.x = j(0);
   cmd.jerk.y = j(1);
   cmd.jerk.z = j(2);
-  cmd.yaw = 0;
-  cmd.yaw_dot = 0;
+  
+  if (use_fixed_yaw_)
+  {
+    // Fixed yaw mode: publish zero yaw and yaw_dot
+    cmd.yaw = 0;
+    cmd.yaw_dot = 0;
+  }
+  else
+  {
+    // Dynamic yaw mode: publish calculated yaw
+    cmd.yaw = y;
+    cmd.yaw_dot = yd;
+  }
+  
   pos_cmd_pub.publish(cmd);
 
   last_pos_ = p;
@@ -317,17 +321,6 @@ void cmdCallback(const ros::TimerEvent &e)
 #endif
 }
 
-void odomCallback(const nav_msgs::OdometryConstPtr &msg)
-{
-  Eigen::Quaterniond Q = Eigen::Quaterniond(msg->pose.pose.orientation.w, 
-                                            msg->pose.pose.orientation.x, 
-                                            msg->pose.pose.orientation.y,
-                                            msg->pose.pose.orientation.z);
-  Eigen::Vector3d eulerAngle;
-  eulerAngle = Q.matrix().eulerAngles(0,1,2);
-  odom_yaw = eulerAngle(2);
-}
-
 int main(int argc, char **argv)
 {
   ros::init(argc, argv, "traj_server");
@@ -337,13 +330,21 @@ int main(int argc, char **argv)
   ros::Subscriber poly_traj_sub = nh.subscribe("planning/trajectory", 10, polyTrajCallback);
   ros::Subscriber heartbeat_sub = nh.subscribe("heartbeat", 10, heartbeatCallback);
 
-  ros::Subscriber odom_sub = nh.subscribe("odom", 10, odomCallback);
-
   pos_cmd_pub = nh.advertise<quadrotor_msgs::PositionCommand>("/position_cmd", 50);
 
   ros::Timer cmd_timer = nh.createTimer(ros::Duration(0.01), cmdCallback);
 
   nh.param("traj_server/time_forward", time_forward_, -1.0);
+  nh.param("traj_server/use_fixed_yaw", use_fixed_yaw_, false);
+  
+  if (use_fixed_yaw_)
+  {
+    ROS_INFO("[Traj server]: Using FIXED yaw mode (yaw will be set to 0)");
+  }
+  else
+  {
+    ROS_INFO("[Traj server]: Using DYNAMIC yaw mode (follow motion direction)");
+  }
   last_yaw_ = 0.0;
   last_yawdot_ = 0.0;
 

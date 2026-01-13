@@ -1,18 +1,16 @@
 
 #include <plan_manage/ego_replan_fsm.h>
 
-namespace fapp_planner
+namespace ego_planner
 {
 
   void EGOReplanFSM::init(ros::NodeHandle &nh)
   {
     exec_state_ = FSM_EXEC_STATE::INIT;
-    have_trigger_ = true;
     have_target_ = false;
     have_odom_ = false;
     have_recv_pre_agent_ = false;
     flag_escape_emergency_ = true;
-    flag_hover_avoid = false;
     mandatory_stop_ = false;
 
     /*  fsm param  */
@@ -20,9 +18,14 @@ namespace fapp_planner
     nh.param("fsm/thresh_replan_time", replan_thresh_, -1.0);
     nh.param("fsm/planning_horizon", planning_horizen_, -1.0);
     nh.param("fsm/emergency_time", emergency_time_, 1.0);
+    nh.param("fsm/dynamic_obj_clearance", dynamic_obj_clearance_, 1.4);
     nh.param("fsm/realworld_experiment", flag_realworld_experiment_, false);
     nh.param("fsm/fail_safe", enable_fail_safe_, true);
     nh.param("fsm/ground_height_measurement", enable_ground_height_measurement_, false);
+    nh.param("fsm/perf_metrics", enable_perf_metrics_, true);  // 性能指标统计开关
+
+    // 初始化性能指标变量
+    resetMetrics();
 
     nh.param("fsm/waypoint_num", waypoint_num_, -1);
     for (int i = 0; i < waypoint_num_; i++)
@@ -43,7 +46,7 @@ namespace fapp_planner
 
     /* callback */
     exec_timer_ = nh.createTimer(ros::Duration(0.01), &EGOReplanFSM::execFSMCallback, this);
-    safety_timer_ = nh.createTimer(ros::Duration(0.01), &EGOReplanFSM::checkCollisionCallback, this);
+    safety_timer_ = nh.createTimer(ros::Duration(0.05), &EGOReplanFSM::checkCollisionCallback, this);
 
     odom_sub_ = nh.subscribe("odom_world", 1, &EGOReplanFSM::odometryCallback, this);
     mandatory_stop_sub_ = nh.subscribe("mandatory_stop", 1, &EGOReplanFSM::mandatoryStopCallback, this);
@@ -64,7 +67,7 @@ namespace fapp_planner
 
     if (target_type_ == TARGET_TYPE::MANUAL_TARGET)
     {
-      waypoint_sub_ = nh.subscribe("/goal", 1, &EGOReplanFSM::waypointCallback, this);
+      waypoint_sub_ = nh.subscribe("/move_base_simple/goal", 1, &EGOReplanFSM::waypointCallback, this);
     }
     else if (target_type_ == TARGET_TYPE::PRESET_TARGET)
     {
@@ -113,10 +116,7 @@ namespace fapp_planner
     case WAIT_TARGET:
     {
       if (!have_target_ || !have_trigger_)
-      {
-        hover_pos_ = odom_pos_;
         goto force_return; // return;
-      }
       else
       {
         changeFSMExecState(SEQUENTIAL_START, "FSM");
@@ -186,6 +186,14 @@ namespace fapp_planner
       const PtsChk_t* chk_ptr = &planner_manager_->traj_.local_traj.pts_chk;
       bool close_to_current_traj_end = (chk_ptr->size() >= 1 && chk_ptr->back().size() >= 1) ? chk_ptr->back().back().first - t_cur < emergency_time_ : 0; // In case of empty vector
 
+      /* 累积 jerk 用于计算 EA 指标 */
+      if (enable_perf_metrics_ && t_cur >= 0 && t_cur < info->duration)
+      {
+        Eigen::Vector3d jer = info->traj.getJer(t_cur);
+        jerk_sum_abs_ += fabs(jer(0)) + fabs(jer(1)) + fabs(jer(2));
+        jerk_sample_count_++;
+      }
+
       if (mondifyInCollisionFinalGoal()) // case 1: find that current goal is in obstacles
       {
         // pass
@@ -202,9 +210,10 @@ namespace fapp_planner
         have_target_ = false;
         have_trigger_ = false;
 
-        if (final_goal_ == hover_pos_)
+        /* 输出性能指标汇总 */
+        if (enable_perf_metrics_)
         {
-          flag_hover_avoid = false;
+          printMetrics();
         }
 
         if (target_type_ == TARGET_TYPE::PRESET_TARGET)
@@ -212,30 +221,14 @@ namespace fapp_planner
           // prepare for next round
           wpt_id_ = 0;
           planNextWaypoint(wps_[wpt_id_]);
-          changeFSMExecState(WAIT_TARGET, "FSM");
-        }
-        else if (flag_hover_avoid)
-        {
-          planNextWaypoint(hover_pos_);
-          // flag_hover_avoid = false;
-        }
-        else
-        {
-          changeFSMExecState(WAIT_TARGET, "FSM");
         }
 
         /* The navigation task completed */
-        // changeFSMExecState(WAIT_TARGET, "FSM");
+        changeFSMExecState(WAIT_TARGET, "FSM");
       }
       else if (t_cur > replan_thresh_ || (!touch_the_goal && close_to_current_traj_end)) // case 3: time to perform next replan
       {
         changeFSMExecState(REPLAN_TRAJ, "FSM");
-      }
-      else if (flag_hover_avoid) {
-        if ((odom_pos_ - hover_pos_).norm()>0.4) {
-          planNextWaypoint(hover_pos_);
-          flag_hover_avoid = false;
-        }
       }
       // ROS_ERROR("AAAA");
 
@@ -329,61 +322,10 @@ namespace fapp_planner
     /* --------- collision check data ---------- */
     LocalTrajData *info = &planner_manager_->traj_.local_traj;
     auto map = planner_manager_->grid_map_;
-    const double t_now = ros::Time::now().toSec();
+    const double t_cur = ros::Time::now().toSec() - info->start_time;
     PtsChk_t pts_chk = info->pts_chk;
 
-    // if (exec_state_ == WAIT_TARGET)
-    // {
-    //   bool need_avoid = false;
-    //   double t_step = 0.1; 
-    //   Eigen::Vector3d hover_pt = odom_pos_;
-    //   Eigen::Vector3d mid_pt;
-    //   mid_pt.setZero();
-    //   for (auto state : planner_manager_->traj_.objs.states)
-    //   {
-    //     double t_gap = t_now - state.header.stamp.toSec() + 0.1;
-    //     Eigen::Vector3d obj_pos(state.position.x, state.position.y, state.position.z);
-    //     Eigen::Vector3d obj_vel(state.velocity.x, state.velocity.y, 0);
-    //     obj_pos += obj_vel * t_gap;
-    //     for (int k = 0; k < 15; ++k) 
-    //     {
-    //       obj_pos += t_step * obj_vel;
-    //       if ((hover_pos_ - obj_pos).dot(obj_vel) > 0 &&
-    //           (obj_pos - odom_pos_).head(2).norm() < 1.4)
-    //       {
-    //         Eigen::Vector3d direction = hover_pos_ - obj_pos;
-    //         Eigen::Vector3d v_inter;
-    //         v_inter << obj_vel(0)*10, obj_vel(1)*10, 0;
-    //         // if (v_inter.dot(direction) < 0)
-    //         //   v_inter << obj_vel(1), -obj_vel(0), 0;
-            
-    //         // v_inter.normalize();
-    //         // mid_pt += v_inter;
-
-    //         // if (v_inter.dot(direction) > 0)
-    //           mid_pt += v_inter.dot(direction)/(direction.norm() * direction.norm()) * direction;
-    //         // mid_pt << -obj_vel(1), obj_vel(0), -obj_vel(2);
-    //         // if (mid_pt.dot(direction) < 0)
-    //         //   mid_pt << obj_vel(1), -obj_vel(0), -obj_vel(2);
-    //         need_avoid = true;
-    //         break;
-    //       }
-    //     }
-    //     // if (need_avoid)
-    //     //   break;
-    //   }
-      
-    //   if (need_avoid)
-    //   {
-    //     mid_pt.normalize();
-    //     mid_pt *= 0.6;
-    //     mid_pt += hover_pt;
-    //     planHovering(mid_pt);
-    //   }
-    //   return;
-    // }
-
-    if (info->traj_id <= 0)
+    if (exec_state_ == WAIT_TARGET || info->traj_id <= 0)
       return;
 
     /* ---------- check lost of depth ---------- */
@@ -395,7 +337,6 @@ namespace fapp_planner
     }
 
     /* ---------- check trajectory ---------- */
-    const double t_cur = ros::Time::now().toSec() - info->start_time;
     double t_temp = t_cur; // t_temp will be changed in the next function!
     int i_start = info->traj.locatePieceIdx(t_temp);
 
@@ -460,15 +401,13 @@ namespace fapp_planner
           Eigen::Vector3d obj_vel(state.velocity.x, state.velocity.y, state.velocity.z);
           obj_pos += (t + t_gap) * obj_vel;
           double dist = (p - obj_pos).norm();
-          double dyn_clearance = planner_manager_->getDynObjClearance();
-          if (dist < dyn_clearance)
+          if (dist < dynamic_obj_clearance_)
           {
-            ROS_WARN("drone %d detect collision with objects, dist=%f, clearance=%f", planner_manager_->pp_.drone_id, dist, dyn_clearance);
+            ROS_WARN("drone %d detect collision with objects, dist=%f", planner_manager_->pp_.drone_id, dist);
             dangerous = true;
             break;
           }
         }
-
 
         if (dangerous)
         {
@@ -532,6 +471,13 @@ namespace fapp_planner
 
     if (plan_success)
     {
+      /* 记录规划时间用于计算 tplan 指标 */
+      if (enable_perf_metrics_)
+      {
+        planning_time_sum_ += planner_manager_->getLastPlanTime();
+        planning_count_++;
+      }
+
       traj_utils::PolyTraj poly_msg;
       traj_utils::MINCOTraj MINCO_msg;
       polyTraj2ROSMsg(poly_msg, MINCO_msg);
@@ -597,43 +543,6 @@ namespace fapp_planner
 
     return true;
   }
-
-  bool EGOReplanFSM::planHovering(const Eigen::Vector3d mid_pt)
-  {
-    bool success = false;
-    std::vector<Eigen::Vector3d> one_pt_wps;
-    Eigen::Vector3d next_wp = mid_pt;
-
-    Eigen::Vector3d next_wp2 = hover_pos_;
-    next_wp2(2) += 0.5;
-    // next_wp(2) += 0.3; 
-    one_pt_wps.push_back(next_wp);
-    // one_pt_wps.push_back(next_wp2);
-    
-    success = planner_manager_->planGlobalTrajWaypoints(
-        odom_pos_, odom_vel_, Eigen::Vector3d::Zero(),
-        one_pt_wps, Eigen::Vector3d::Zero(), Eigen::Vector3d::Zero());
-    if (success)
-    {
-      final_goal_ = next_wp;
-      have_target_ = true;
-      have_new_target_ = true;
-      flag_hover_avoid = true;
-
-      /*** FSM ***/
-      if (exec_state_ == WAIT_TARGET)
-      {
-        changeFSMExecState(GEN_NEW_TRAJ, "TRIG");
-      }
-    }
-    else
-    {
-      ROS_ERROR("Unable to generate global trajectory!");
-    }
-
-    return success;
-  }
-
 
   bool EGOReplanFSM::planNextWaypoint(const Eigen::Vector3d next_wp)
   {
@@ -713,15 +622,17 @@ namespace fapp_planner
     return false;
   }
 
-  void EGOReplanFSM::waypointCallback(const quadrotor_msgs::GoalSetPtr &msg)
+  // void EGOReplanFSM::waypointCallback(const quadrotor_msgs::GoalSetPtr &msg)
+  void EGOReplanFSM::waypointCallback(const geometry_msgs::PoseStampedPtr &msg)
   {
-    if (msg->drone_id != planner_manager_->pp_.drone_id || msg->goal[2] < -0.1)
+    // if (msg->drone_id != planner_manager_->pp_.drone_id || msg->goal[2] < -0.1)
+    //   return;
+    if (msg->pose.position.z < -0.1)
       return;
 
-    msg->goal[2] = 1.5;
-    ROS_INFO("Received goal: %f, %f, %f", msg->goal[0], msg->goal[1], msg->goal[2]);
+    ROS_INFO("Received goal: %f, %f, %f", msg->pose.position.x, msg->pose.position.y, 1.0);
 
-    Eigen::Vector3d end_wp(msg->goal[0], msg->goal[1], msg->goal[2]);
+    Eigen::Vector3d end_wp(msg->pose.position.x, msg->pose.position.y, 1.0);
     if (planNextWaypoint(end_wp))
     {
       have_trigger_ = true;
@@ -780,11 +691,6 @@ namespace fapp_planner
   {
     have_trigger_ = true;
     cout << "Triggered!" << endl;
-  }
-  
-  void EGOReplanFSM::objectCallback(const obj_state_msgs::ObjectsStatesConstPtr &msg)
-  {
-    planner_manager_->traj_.objs = *msg;
   }
 
   void EGOReplanFSM::RecvBroadcastMINCOTrajCallback(const traj_utils::MINCOTrajConstPtr &msg)
@@ -1024,4 +930,38 @@ namespace fapp_planner
 
     return false;
   }
-} // namespace fapp_planner
+
+  void EGOReplanFSM::objectCallback(const obj_state_msgs::ObjectsStatesConstPtr &msg)
+  {
+    planner_manager_->traj_.objs = *msg;
+  }
+
+  void EGOReplanFSM::resetMetrics()
+  {
+    jerk_sum_abs_ = 0.0;
+    jerk_sample_count_ = 0;
+    planning_time_sum_ = 0.0;
+    planning_count_ = 0;
+    metrics_start_time_ = ros::Time::now();
+  }
+
+  void EGOReplanFSM::printMetrics()
+  {
+    double flight_duration = (ros::Time::now() - metrics_start_time_).toSec();
+    
+    double ea = (jerk_sample_count_ > 0) ? jerk_sum_abs_ / jerk_sample_count_ : 0.0;
+    double tplan_ms = (planning_count_ > 0) ? planning_time_sum_ / planning_count_ * 1000.0 : 0.0;
+
+    ROS_INFO("\n============ Performance Metrics ============");
+    ROS_INFO("Total flight duration: %.2f s", flight_duration);
+    ROS_INFO("Average planning time (tplan): %.3f ms", tplan_ms);
+    ROS_INFO("Planning count: %d", planning_count_);
+    ROS_INFO("Average absolute jerk (EA): %.4f m/s^3", ea);
+    ROS_INFO("Jerk samples: %d", jerk_sample_count_);
+    ROS_INFO("==============================================\n");
+
+    // 重置指标以便下一次任务
+    resetMetrics();
+  }
+
+} // namespace ego_planner

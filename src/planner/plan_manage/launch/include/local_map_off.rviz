@@ -269,7 +269,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_0_fapp_planner_node/goal_point
+              Marker Topic: /drone_0_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -277,7 +277,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_0_fapp_planner_node/global_list
+              Marker Topic: /drone_0_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -285,7 +285,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_0_fapp_planner_node/optimal_list
+              Marker Topic: /drone_0_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 "": true
@@ -293,7 +293,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_0_fapp_planner_node/failed_list
+              Marker Topic: /drone_0_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -301,7 +301,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -309,7 +309,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_0_fapp_planner_node/init_list
+              Marker Topic: /drone_0_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -368,7 +368,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_0_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_0_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -407,7 +407,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone__fapp_planner_node/goal_point
+              Marker Topic: /drone__ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -415,7 +415,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -423,7 +423,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_1_fapp_planner_node/optimal_list
+              Marker Topic: /drone_1_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 "": true
@@ -431,7 +431,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -439,7 +439,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_1_fapp_planner_node/init_list
+              Marker Topic: /drone_1_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -498,7 +498,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_1_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_1_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -537,7 +537,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_2_fapp_planner_node/goal_point
+              Marker Topic: /drone_2_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -545,7 +545,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -553,7 +553,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_2_fapp_planner_node/optimal_list
+              Marker Topic: /drone_2_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 "": true
@@ -561,7 +561,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -569,7 +569,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_2_fapp_planner_node/init_list
+              Marker Topic: /drone_2_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -628,7 +628,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_2_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_2_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -667,7 +667,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_3_fapp_planner_node/goal_point
+              Marker Topic: /drone_3_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -675,7 +675,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -683,7 +683,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_3_fapp_planner_node/optimal_list
+              Marker Topic: /drone_3_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 "": true
@@ -691,7 +691,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -699,7 +699,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_3_fapp_planner_node/init_list
+              Marker Topic: /drone_3_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -758,7 +758,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_3_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_3_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -797,7 +797,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_4_fapp_planner_node/goal_point
+              Marker Topic: /drone_4_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -805,7 +805,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -813,7 +813,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_4_fapp_planner_node/optimal_list
+              Marker Topic: /drone_4_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 "": true
@@ -821,7 +821,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -829,7 +829,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_4_fapp_planner_node/init_list
+              Marker Topic: /drone_4_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -888,7 +888,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_4_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_4_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -927,7 +927,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_5_fapp_planner_node/goal_point
+              Marker Topic: /drone_5_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -935,7 +935,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -943,7 +943,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_5_fapp_planner_node/optimal_list
+              Marker Topic: /drone_5_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 "": true
@@ -951,7 +951,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -959,7 +959,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_5_fapp_planner_node/init_list
+              Marker Topic: /drone_5_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -1018,7 +1018,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_5_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_5_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -1057,7 +1057,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_6_fapp_planner_node/goal_point
+              Marker Topic: /drone_6_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -1065,7 +1065,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -1073,7 +1073,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_6_fapp_planner_node/optimal_list
+              Marker Topic: /drone_6_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 "": true
@@ -1081,7 +1081,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -1089,7 +1089,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_6_fapp_planner_node/init_list
+              Marker Topic: /drone_6_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -1148,7 +1148,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_6_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_6_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -1187,7 +1187,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_7_fapp_planner_node/goal_point
+              Marker Topic: /drone_7_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -1195,7 +1195,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -1203,7 +1203,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_7_fapp_planner_node/optimal_list
+              Marker Topic: /drone_7_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 "": true
@@ -1211,7 +1211,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -1219,7 +1219,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_7_fapp_planner_node/init_list
+              Marker Topic: /drone_7_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -1278,7 +1278,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_7_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_7_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -1317,7 +1317,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_8_fapp_planner_node/goal_point
+              Marker Topic: /drone_8_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -1325,7 +1325,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -1333,7 +1333,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_8_fapp_planner_node/optimal_list
+              Marker Topic: /drone_8_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 "": true
@@ -1341,7 +1341,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -1349,7 +1349,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_8_fapp_planner_node/init_list
+              Marker Topic: /drone_8_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -1408,7 +1408,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_8_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_8_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -1447,7 +1447,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/goal_point
+              Marker Topic: /drone_9_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -1455,7 +1455,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -1463,7 +1463,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_9_fapp_planner_node/optimal_list
+              Marker Topic: /drone_9_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 "": true
@@ -1471,7 +1471,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -1479,7 +1479,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -1538,7 +1538,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_9_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_9_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -1577,7 +1577,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/goal_point
+              Marker Topic: /drone_9_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -1585,7 +1585,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -1593,7 +1593,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_10_fapp_planner_node/optimal_list
+              Marker Topic: /drone_10_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -1601,7 +1601,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -1609,7 +1609,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -1668,7 +1668,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_10_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_10_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -1707,7 +1707,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/goal_point
+              Marker Topic: /drone_9_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -1715,7 +1715,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -1723,7 +1723,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_11_fapp_planner_node/optimal_list
+              Marker Topic: /drone_11_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -1731,7 +1731,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -1739,7 +1739,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -1798,7 +1798,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_11_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_11_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -1837,7 +1837,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/goal_point
+              Marker Topic: /drone_9_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -1845,7 +1845,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -1853,7 +1853,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_12_fapp_planner_node/optimal_list
+              Marker Topic: /drone_12_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -1861,7 +1861,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -1869,7 +1869,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -1928,7 +1928,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_12_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_12_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -1967,7 +1967,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/goal_point
+              Marker Topic: /drone_9_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -1975,7 +1975,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -1983,7 +1983,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_13_fapp_planner_node/optimal_list
+              Marker Topic: /drone_13_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -1991,7 +1991,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -1999,7 +1999,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -2058,7 +2058,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_9_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_9_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -2097,7 +2097,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/goal_point
+              Marker Topic: /drone_9_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -2105,7 +2105,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -2113,7 +2113,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_14_fapp_planner_node/optimal_list
+              Marker Topic: /drone_14_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -2121,7 +2121,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -2129,7 +2129,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -2188,7 +2188,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_14_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_14_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -2227,7 +2227,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/goal_point
+              Marker Topic: /drone_9_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -2235,7 +2235,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -2243,7 +2243,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_15_fapp_planner_node/optimal_list
+              Marker Topic: /drone_15_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -2251,7 +2251,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -2259,7 +2259,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -2318,7 +2318,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_15_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_15_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -2357,7 +2357,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/goal_point
+              Marker Topic: /drone_9_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -2365,7 +2365,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -2373,7 +2373,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_16_fapp_planner_node/optimal_list
+              Marker Topic: /drone_16_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -2381,7 +2381,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -2389,7 +2389,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -2448,7 +2448,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_16_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_16_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -2487,7 +2487,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/goal_point
+              Marker Topic: /drone_9_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -2495,7 +2495,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -2503,7 +2503,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_17_fapp_planner_node/optimal_list
+              Marker Topic: /drone_17_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -2511,7 +2511,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -2519,7 +2519,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -2578,7 +2578,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_17_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_17_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -2617,7 +2617,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/goal_point
+              Marker Topic: /drone_9_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -2625,7 +2625,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -2633,7 +2633,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_18_fapp_planner_node/optimal_list
+              Marker Topic: /drone_18_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -2641,7 +2641,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -2649,7 +2649,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -2708,7 +2708,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_18_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_18_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -2747,7 +2747,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_19_fapp_planner_node/goal_point
+              Marker Topic: /drone_19_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -2755,7 +2755,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -2763,7 +2763,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_19_fapp_planner_node/optimal_list
+              Marker Topic: /drone_19_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -2771,7 +2771,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -2779,7 +2779,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -2838,7 +2838,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_19_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_19_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -2877,7 +2877,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/goal_point
+              Marker Topic: /drone_9_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -2885,7 +2885,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/global_list
+              Marker Topic: /ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -2893,7 +2893,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_20_fapp_planner_node/optimal_list
+              Marker Topic: /drone_20_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -2901,7 +2901,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -2909,7 +2909,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_9_fapp_planner_node/init_list
+              Marker Topic: /drone_9_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -2968,7 +2968,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_20_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_20_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -3007,7 +3007,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_21_fapp_planner_node/goal_point
+              Marker Topic: /drone_21_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -3015,7 +3015,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_21_fapp_planner_node/global_list
+              Marker Topic: /drone_21_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -3023,7 +3023,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_21_fapp_planner_node/optimal_list
+              Marker Topic: /drone_21_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -3031,7 +3031,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_21_fapp_planner_node/failed_list
+              Marker Topic: /drone_21_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -3039,7 +3039,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -3047,7 +3047,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_21_fapp_planner_node/init_list
+              Marker Topic: /drone_21_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -3106,7 +3106,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_21_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_21_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -3145,7 +3145,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_22_fapp_planner_node/goal_point
+              Marker Topic: /drone_22_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -3153,7 +3153,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_22_fapp_planner_node/global_list
+              Marker Topic: /drone_22_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -3161,7 +3161,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_22_fapp_planner_node/optimal_list
+              Marker Topic: /drone_22_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -3169,7 +3169,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_22_fapp_planner_node/failed_list
+              Marker Topic: /drone_22_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -3177,7 +3177,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -3185,7 +3185,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_22_fapp_planner_node/init_list
+              Marker Topic: /drone_22_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -3244,7 +3244,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_22_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_22_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -3283,7 +3283,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_23_fapp_planner_node/goal_point
+              Marker Topic: /drone_23_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -3291,7 +3291,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_23_fapp_planner_node/global_list
+              Marker Topic: /drone_23_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -3299,7 +3299,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_23_fapp_planner_node/optimal_list
+              Marker Topic: /drone_23_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -3307,7 +3307,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_23_fapp_planner_node/failed_list
+              Marker Topic: /drone_23_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -3315,7 +3315,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -3323,7 +3323,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_23_fapp_planner_node/init_list
+              Marker Topic: /drone_23_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -3382,7 +3382,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_23_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_23_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -3421,7 +3421,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_24_fapp_planner_node/goal_point
+              Marker Topic: /drone_24_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -3429,7 +3429,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_24_fapp_planner_node/global_list
+              Marker Topic: /drone_24_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -3437,7 +3437,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_24_fapp_planner_node/optimal_list
+              Marker Topic: /drone_24_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -3445,7 +3445,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_24_fapp_planner_node/failed_list
+              Marker Topic: /drone_24_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -3453,7 +3453,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -3461,7 +3461,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_24_fapp_planner_node/init_list
+              Marker Topic: /drone_24_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -3520,7 +3520,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_24_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_24_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -3559,7 +3559,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_25_fapp_planner_node/goal_point
+              Marker Topic: /drone_25_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -3567,7 +3567,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_25_fapp_planner_node/global_list
+              Marker Topic: /drone_25_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -3575,7 +3575,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_25_fapp_planner_node/optimal_list
+              Marker Topic: /drone_25_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -3583,7 +3583,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_25_fapp_planner_node/failed_list
+              Marker Topic: /drone_25_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -3591,7 +3591,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -3599,7 +3599,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_25_fapp_planner_node/init_list
+              Marker Topic: /drone_25_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -3658,7 +3658,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_25_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_25_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -3697,7 +3697,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_26_fapp_planner_node/goal_point
+              Marker Topic: /drone_26_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -3705,7 +3705,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_26_fapp_planner_node/global_list
+              Marker Topic: /drone_26_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -3713,7 +3713,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_26_fapp_planner_node/optimal_list
+              Marker Topic: /drone_26_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -3721,7 +3721,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_26_fapp_planner_node/failed_list
+              Marker Topic: /drone_26_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -3729,7 +3729,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -3737,7 +3737,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_26_fapp_planner_node/init_list
+              Marker Topic: /drone_26_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -3796,7 +3796,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_26_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_26_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -3835,7 +3835,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_27_fapp_planner_node/goal_point
+              Marker Topic: /drone_27_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -3843,7 +3843,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_27_fapp_planner_node/global_list
+              Marker Topic: /drone_27_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -3851,7 +3851,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_27_fapp_planner_node/optimal_list
+              Marker Topic: /drone_27_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -3859,7 +3859,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_27_fapp_planner_node/failed_list
+              Marker Topic: /drone_27_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -3867,7 +3867,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -3875,7 +3875,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_27_fapp_planner_node/init_list
+              Marker Topic: /drone_27_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -3934,7 +3934,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_27_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_27_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -3973,7 +3973,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_28_fapp_planner_node/goal_point
+              Marker Topic: /drone_28_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -3981,7 +3981,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_28_fapp_planner_node/global_list
+              Marker Topic: /drone_28_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -3989,7 +3989,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_28_fapp_planner_node/optimal_list
+              Marker Topic: /drone_28_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -3997,7 +3997,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_28_fapp_planner_node/failed_list
+              Marker Topic: /drone_28_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -4005,7 +4005,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -4013,7 +4013,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_28_fapp_planner_node/init_list
+              Marker Topic: /drone_28_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -4072,7 +4072,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_28_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_28_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -4111,7 +4111,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_29_fapp_planner_node/goal_point
+              Marker Topic: /drone_29_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -4119,7 +4119,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_29_fapp_planner_node/global_list
+              Marker Topic: /drone_29_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -4127,7 +4127,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_29_fapp_planner_node/optimal_list
+              Marker Topic: /drone_29_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -4135,7 +4135,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_29_fapp_planner_node/failed_list
+              Marker Topic: /drone_29_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -4143,7 +4143,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -4151,7 +4151,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_29_fapp_planner_node/init_list
+              Marker Topic: /drone_29_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -4210,7 +4210,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_29_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_29_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -4249,7 +4249,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_30_fapp_planner_node/goal_point
+              Marker Topic: /drone_30_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -4257,7 +4257,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_30_fapp_planner_node/global_list
+              Marker Topic: /drone_30_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -4265,7 +4265,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_30_fapp_planner_node/optimal_list
+              Marker Topic: /drone_30_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -4273,7 +4273,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_30_fapp_planner_node/failed_list
+              Marker Topic: /drone_30_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -4281,7 +4281,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -4289,7 +4289,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_30_fapp_planner_node/init_list
+              Marker Topic: /drone_30_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -4348,7 +4348,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_30_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_30_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -4387,7 +4387,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_31_fapp_planner_node/goal_point
+              Marker Topic: /drone_31_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -4395,7 +4395,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_31_fapp_planner_node/global_list
+              Marker Topic: /drone_31_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -4403,7 +4403,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_31_fapp_planner_node/optimal_list
+              Marker Topic: /drone_31_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -4411,7 +4411,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_31_fapp_planner_node/failed_list
+              Marker Topic: /drone_31_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -4419,7 +4419,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -4427,7 +4427,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_31_fapp_planner_node/init_list
+              Marker Topic: /drone_31_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -4486,7 +4486,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_31_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_31_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -4525,7 +4525,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_32_fapp_planner_node/goal_point
+              Marker Topic: /drone_32_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -4533,7 +4533,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_32_fapp_planner_node/global_list
+              Marker Topic: /drone_32_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -4541,7 +4541,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_32_fapp_planner_node/optimal_list
+              Marker Topic: /drone_32_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -4549,7 +4549,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_32_fapp_planner_node/failed_list
+              Marker Topic: /drone_32_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -4557,7 +4557,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -4565,7 +4565,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_32_fapp_planner_node/init_list
+              Marker Topic: /drone_32_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -4624,7 +4624,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_32_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_32_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -4663,7 +4663,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_33_fapp_planner_node/goal_point
+              Marker Topic: /drone_33_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -4671,7 +4671,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_33_fapp_planner_node/global_list
+              Marker Topic: /drone_33_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -4679,7 +4679,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_33_fapp_planner_node/optimal_list
+              Marker Topic: /drone_33_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -4687,7 +4687,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_33_fapp_planner_node/failed_list
+              Marker Topic: /drone_33_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -4695,7 +4695,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -4703,7 +4703,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_33_fapp_planner_node/init_list
+              Marker Topic: /drone_33_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -4762,7 +4762,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_33_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_33_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -4801,7 +4801,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_34_fapp_planner_node/goal_point
+              Marker Topic: /drone_34_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -4809,7 +4809,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_34_fapp_planner_node/global_list
+              Marker Topic: /drone_34_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -4817,7 +4817,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_34_fapp_planner_node/optimal_list
+              Marker Topic: /drone_34_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -4825,7 +4825,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_34_fapp_planner_node/failed_list
+              Marker Topic: /drone_34_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -4833,7 +4833,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -4841,7 +4841,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_34_fapp_planner_node/init_list
+              Marker Topic: /drone_34_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -4900,7 +4900,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_34_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_34_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -4939,7 +4939,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_35_fapp_planner_node/goal_point
+              Marker Topic: /drone_35_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -4947,7 +4947,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_35_fapp_planner_node/global_list
+              Marker Topic: /drone_35_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -4955,7 +4955,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_35_fapp_planner_node/optimal_list
+              Marker Topic: /drone_35_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -4963,7 +4963,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_35_fapp_planner_node/failed_list
+              Marker Topic: /drone_35_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -4971,7 +4971,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -4979,7 +4979,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_35_fapp_planner_node/init_list
+              Marker Topic: /drone_35_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -5038,7 +5038,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_35_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_35_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -5077,7 +5077,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_36_fapp_planner_node/goal_point
+              Marker Topic: /drone_36_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -5085,7 +5085,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_36_fapp_planner_node/global_list
+              Marker Topic: /drone_36_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -5093,7 +5093,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_36_fapp_planner_node/optimal_list
+              Marker Topic: /drone_36_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -5101,7 +5101,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_36_fapp_planner_node/failed_list
+              Marker Topic: /drone_36_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -5109,7 +5109,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -5117,7 +5117,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_36_fapp_planner_node/init_list
+              Marker Topic: /drone_36_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -5176,7 +5176,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_36_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_36_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -5215,7 +5215,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_37_fapp_planner_node/goal_point
+              Marker Topic: /drone_37_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -5223,7 +5223,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_37_fapp_planner_node/global_list
+              Marker Topic: /drone_37_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -5231,7 +5231,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_37_fapp_planner_node/optimal_list
+              Marker Topic: /drone_37_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -5239,7 +5239,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_37_fapp_planner_node/failed_list
+              Marker Topic: /drone_37_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -5247,7 +5247,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -5255,7 +5255,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_37_fapp_planner_node/init_list
+              Marker Topic: /drone_37_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -5314,7 +5314,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_37_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_37_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -5353,7 +5353,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_38_fapp_planner_node/goal_point
+              Marker Topic: /drone_38_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -5361,7 +5361,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_38_fapp_planner_node/global_list
+              Marker Topic: /drone_38_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -5369,7 +5369,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_38_fapp_planner_node/optimal_list
+              Marker Topic: /drone_38_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -5377,7 +5377,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_38_fapp_planner_node/failed_list
+              Marker Topic: /drone_38_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -5385,7 +5385,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -5393,7 +5393,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_38_fapp_planner_node/init_list
+              Marker Topic: /drone_38_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -5452,7 +5452,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_38_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_38_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -5491,7 +5491,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_39_fapp_planner_node/goal_point
+              Marker Topic: /drone_39_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -5499,7 +5499,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_39_fapp_planner_node/global_list
+              Marker Topic: /drone_39_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -5507,7 +5507,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_39_fapp_planner_node/optimal_list
+              Marker Topic: /drone_39_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -5515,7 +5515,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_39_fapp_planner_node/failed_list
+              Marker Topic: /drone_39_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -5523,7 +5523,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -5531,7 +5531,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_39_fapp_planner_node/init_list
+              Marker Topic: /drone_39_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -5590,7 +5590,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_39_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_39_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -5629,7 +5629,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_40_fapp_planner_node/goal_point
+              Marker Topic: /drone_40_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -5637,7 +5637,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_40_fapp_planner_node/global_list
+              Marker Topic: /drone_40_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -5645,7 +5645,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_40_fapp_planner_node/optimal_list
+              Marker Topic: /drone_40_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -5653,7 +5653,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_40_fapp_planner_node/failed_list
+              Marker Topic: /drone_40_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -5661,7 +5661,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -5669,7 +5669,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_40_fapp_planner_node/init_list
+              Marker Topic: /drone_40_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -5728,7 +5728,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_40_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_40_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true
@@ -5767,7 +5767,7 @@ Visualization Manager:
           Displays:
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_40_fapp_planner_node/goal_point
+              Marker Topic: /drone_40_ego_planner_node/goal_point
               Name: goal_point
               Namespaces:
                 {}
@@ -5775,7 +5775,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_40_fapp_planner_node/global_list
+              Marker Topic: /drone_40_ego_planner_node/global_list
               Name: global_path
               Namespaces:
                 {}
@@ -5783,7 +5783,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: true
-              Marker Topic: /drone_41_fapp_planner_node/optimal_list
+              Marker Topic: /drone_41_ego_planner_node/optimal_list
               Name: optimal_traj
               Namespaces:
                 {}
@@ -5791,7 +5791,7 @@ Visualization Manager:
               Value: true
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_40_fapp_planner_node/failed_list
+              Marker Topic: /drone_40_ego_planner_node/failed_list
               Name: FailedList
               Namespaces:
                 {}
@@ -5799,7 +5799,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /fapp_planner_node/a_star_list
+              Marker Topic: /ego_planner_node/a_star_list
               Name: AStar
               Namespaces:
                 {}
@@ -5807,7 +5807,7 @@ Visualization Manager:
               Value: false
             - Class: rviz/Marker
               Enabled: false
-              Marker Topic: /drone_40_fapp_planner_node/init_list
+              Marker Topic: /drone_40_ego_planner_node/init_list
               Name: InitTraj
               Namespaces:
                 {}
@@ -5866,7 +5866,7 @@ Visualization Manager:
               Size (Pixels): 3
               Size (m): 0.10000000149011612
               Style: Flat Squares
-              Topic: /drone_41_fapp_planner_node/grid_map/occupancy_inflate
+              Topic: /drone_41_ego_planner_node/grid_map/occupancy_inflate
               Unreliable: false
               Use Fixed Frame: true
               Use rainbow: true

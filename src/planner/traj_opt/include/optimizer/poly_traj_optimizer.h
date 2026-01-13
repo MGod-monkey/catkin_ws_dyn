@@ -5,12 +5,12 @@
 #include <path_searching/dyn_a_star.h>
 #include <plan_env/grid_map.h>
 #include <ros/ros.h>
+#include <obj_state_msgs/ObjectsStates.h>
 #include "optimizer/lbfgs.hpp"
 #include <traj_utils/plan_container.hpp>
 #include "poly_traj_utils.hpp"
-#include <obj_state_msgs/ObjectsStates.h>
 
-namespace fapp_planner
+namespace ego_planner
 {
 
   class ConstraintPoints
@@ -70,7 +70,7 @@ namespace fapp_planner
     AStar::Ptr a_star_;
     poly_traj::MinJerkOpt jerkOpt_;
     SwarmTrajData *swarm_trajs_{NULL}; // Can not use shared_ptr and no need to free
-    obj_state_msgs::ObjectsStates *objects_{NULL};
+    obj_state_msgs::ObjectsStates *objects_{NULL}; // Dynamic obstacles
     ConstraintPoints cps_;
     // PtsChk_t pts_check_;
 
@@ -101,8 +101,8 @@ namespace fapp_planner
     double wei_sqrvar_;                                           // squared variance weight
     double wei_time_;                                             // time weight
     double obs_clearance_, obs_clearance_soft_, swarm_clearance_; // safe distance
-    double dyn_obj_clearance_;                                    // dynamic obstacle clearance distance
     double max_vel_, max_acc_, max_jer_;                          // dynamic limits
+    double dynamic_obj_clearance_sqr_;                            // squared clearance for dynamic obstacles
 
     double t_now_;
 
@@ -133,7 +133,6 @@ namespace fapp_planner
     inline const poly_traj::MinJerkOpt &getMinJerkOpt(void) { return jerkOpt_; }
     inline int get_cps_num_prePiece_(void) { return cps_num_prePiece_; }
     inline double get_swarm_clearance_(void) { return swarm_clearance_; }
-    inline double get_dyn_obj_clearance_(void) { return dyn_obj_clearance_; }
 
     /* main planning API */
     bool optimizeTrajectory(const Eigen::MatrixXd &iniState, const Eigen::MatrixXd &finState,
@@ -222,5 +221,5 @@ namespace fapp_planner
     typedef unique_ptr<PolyTrajOptimizer> Ptr;
   };
 
-} // namespace fapp_planner
+} // namespace ego_planner
 #endif

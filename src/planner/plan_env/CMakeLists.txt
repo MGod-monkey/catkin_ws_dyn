@@ -16,6 +16,7 @@ find_package(catkin REQUIRED COMPONENTS
   visualization_msgs
   cv_bridge
   message_filters
+  obj_state_msgs
 )
 
 find_package(Eigen3 REQUIRED)
@@ -24,7 +25,7 @@ find_package(PCL 1.7 REQUIRED)
 catkin_package(
  INCLUDE_DIRS include
  LIBRARIES plan_env
- CATKIN_DEPENDS roscpp std_msgs
+ CATKIN_DEPENDS roscpp std_msgs obj_state_msgs
 #  DEPENDS system_lib
 )
 
@@ -43,6 +44,9 @@ add_library( plan_env
     src/grid_map.cpp 
     src/raycast.cpp
     )
+
+# Ensure obj_state_msgs messages are generated before building plan_env
+add_dependencies(plan_env ${catkin_EXPORTED_TARGETS})
 
 target_link_libraries( plan_env
     ${catkin_LIBRARIES} 

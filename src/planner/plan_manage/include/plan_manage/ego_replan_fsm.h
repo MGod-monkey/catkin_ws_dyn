@@ -25,7 +25,7 @@
 
 using std::vector;
 
-namespace fapp_planner
+namespace ego_planner
 {
 
   class EGOReplanFSM
@@ -69,11 +69,11 @@ namespace fapp_planner
     int waypoint_num_, wpt_id_;
     double planning_horizen_;
     double emergency_time_;
+    double dynamic_obj_clearance_; // dynamic obstacle clearance for collision check
     bool flag_realworld_experiment_;
     bool enable_fail_safe_;
     bool enable_ground_height_measurement_;
     bool flag_escape_emergency_;
-    bool flag_hover_avoid;
 
     bool have_trigger_, have_target_, have_odom_, have_new_target_, have_recv_pre_agent_, touch_goal_, mandatory_stop_;
     FSM_EXEC_STATE exec_state_;
@@ -83,7 +83,6 @@ namespace fapp_planner
     Eigen::Vector3d final_goal_;                             // goal state
     Eigen::Vector3d local_target_pt_, local_target_vel_; // local target state
     Eigen::Vector3d odom_pos_, odom_vel_, odom_acc_;     // odometry state
-    Eigen::Vector3d hover_pos_;
     std::vector<Eigen::Vector3d> wps_;
 
     /* ROS utils */
@@ -108,9 +107,9 @@ namespace fapp_planner
     bool planFromLocalTraj(const int trial_times = 1);
 
     /* global trajectory */
-    void waypointCallback(const quadrotor_msgs::GoalSetPtr &msg);
+    // void waypointCallback(const quadrotor_msgs::GoalSetPtr &msg);
+    void waypointCallback(const geometry_msgs::PoseStampedPtr &msg);
     void readGivenWpsAndPlan();
-    bool planHovering(const Eigen::Vector3d hover_pt);
     bool planNextWaypoint(const Eigen::Vector3d next_wp);
     bool mondifyInCollisionFinalGoal();
 
@@ -119,14 +118,24 @@ namespace fapp_planner
     void odometryCallback(const nav_msgs::OdometryConstPtr &msg);
     void triggerCallback(const geometry_msgs::PoseStampedPtr &msg);
     void RecvBroadcastMINCOTrajCallback(const traj_utils::MINCOTrajConstPtr &msg);
-    void polyTraj2ROSMsg(traj_utils::PolyTraj &poly_msg, traj_utils::MINCOTraj &MINCO_msg);
-
     void objectCallback(const obj_state_msgs::ObjectsStatesConstPtr &msg);
+    void polyTraj2ROSMsg(traj_utils::PolyTraj &poly_msg, traj_utils::MINCOTraj &MINCO_msg);
 
     /* ground height measurement */
     bool measureGroundHeight(double &height);
+
+    /* ---------- performance metrics ---------- */
+    bool enable_perf_metrics_;           // 是否启用性能指标统计
+    double jerk_sum_abs_;                // 累积 jerk 绝对值
+    int jerk_sample_count_;              // jerk 采样次数
+    double planning_time_sum_;           // 累积规划时间 (秒)
+    int planning_count_;                 // 规划次数
+    ros::Time metrics_start_time_;       // 统计开始时间
+
+    void resetMetrics();                 // 重置所有指标
+    void printMetrics();                 // 输出性能指标汇总
   };
 
-} // namespace fapp_planner
+} // namespace ego_planner
 
 #endif

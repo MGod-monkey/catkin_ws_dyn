@@ -3,7 +3,7 @@
 #include <thread>
 #include "visualization_msgs/Marker.h" // zx-todo
 
-namespace fapp_planner
+namespace ego_planner
 {
 
   // SECTION interfaces for setup and query
@@ -171,6 +171,9 @@ namespace fapp_planner
       //      << "\033[0m,init:" << t_init.toSec()
       //      << ",optimize:" << t_opt.toSec()
       //      << ",avg_time=" << sum_time / count_success << endl;
+
+      // 保存本次规划耗时用于性能指标统计
+      last_plan_time_ = (t_init + t_opt).toSec();
 
       setLocalTrajFromOpt(best_MJO, touch_goal);
       cstr_pts = best_MJO.getInitConstraintPoints(ploy_traj_opt_->get_cps_num_prePiece_());
@@ -492,4 +495,4 @@ namespace fapp_planner
     return true;
   }
 
-} // namespace fapp_planner
+} // namespace ego_planner

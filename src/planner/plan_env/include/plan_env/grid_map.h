@@ -12,10 +12,14 @@
 #include <ros/ros.h>
 #include <tuple>
 #include <visualization_msgs/Marker.h>
+#include <obj_state_msgs/ObjectsStates.h>
+#include <mutex>
 
 #include <pcl/point_cloud.h>
 #include <pcl/point_types.h>
 #include <pcl_conversions/pcl_conversions.h>
+#include <pcl/io/pcd_io.h>
+#include <pcl/common/common.h>
 
 #include <message_filters/subscriber.h>
 #include <message_filters/sync_policies/approximate_time.h>
@@ -230,6 +234,26 @@ private:
   uniform_real_distribution<double> rand_noise_;
   normal_distribution<double> rand_noise2_;
   default_random_engine eng_;
+
+  // Dynamic obstacle removal
+  ros::Subscriber dyn_obj_sub_;
+  obj_state_msgs::ObjectsStates dyn_objs_;
+  std::mutex dyn_objs_mutex_;
+  bool enable_dyn_obj_removal_;
+  double dyn_obj_inflation_;
+  string dyn_obj_topic_;
+
+  void dynObjCallback(const obj_state_msgs::ObjectsStatesConstPtr &msg);
+  void clearDynamicObstacles();
+
+  // Prebuilt PCD map
+  bool use_prebuilt_map_;
+  string prebuilt_map_path_;
+  pcl::PointCloud<pcl::PointXYZ>::Ptr prebuilt_cloud_;
+
+  void loadPrebuiltMap();
+  void initPrebuiltMapBuffer();  // Populate occupancy buffer from PCD
+  void applyPrebuiltMapToBuffer();
 };
 
 /* ============================== definition of inline function

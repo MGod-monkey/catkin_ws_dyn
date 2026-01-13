@@ -7,7 +7,7 @@ using namespace std;
   if (VERBOSE_OUTPUT)         \
   printf(STR, __VA_ARGS__)
 
-namespace fapp_planner
+namespace ego_planner
 {
   /* main planning API */
   bool PolyTrajOptimizer::optimizeTrajectory(
@@ -1260,7 +1260,6 @@ namespace fapp_planner
 
     // int innerLoop;
     double t = 0;
-    double curT = 0;
     for (int i = 0; i < N; ++i)
     {
 
@@ -1315,26 +1314,28 @@ namespace fapp_planner
           }
           costs(1) += omg * step * costp;
         }
-        
-        // objects
+
+        // objects (dynamic obstacles)
         gradp.setZero();
         costp = 0;
         gradt = 0;
         grad_prev_t = 0;
-        for (auto state : objects_->states)
+        if (objects_ != NULL && objects_->states.size() > 0)
         {
-          double t_gap_ = t_now_ - state.header.stamp.toSec() + 0.12;
-          Eigen::Vector3d obj_pos(state.position.x, state.position.y, state.position.z);
-          Eigen::Vector3d obj_vel(state.velocity.x, state.velocity.y, state.velocity.z);
-          obj_pos += (curT + t_gap_) * obj_vel;
-          double dyn_obj_clearance_sq = dyn_obj_clearance_ * dyn_obj_clearance_;  // squared clearance distance
-          double dist  = dyn_obj_clearance_sq - (pos - obj_pos).head(2).squaredNorm();
-          if (dist > 0)
+          for (auto state : objects_->states)
           {
-            costp += 8000 * dist * dist * dist;
-            gradp += 8000 * 3 * dist * dist * (-2) * (pos - obj_pos);
-            gradt += 8000 * 3 * dist * dist * (-2) * (pos - obj_pos).dot(vel - obj_vel);
-            grad_prev_t += 8000 * 3 * dist * dist * (-2) * ((pos - obj_pos).head(2)).dot(-(obj_vel).head(2));
+            double t_gap_ = t_now_ - state.header.stamp.toSec() + 0.12;
+            Eigen::Vector3d obj_pos(state.position.x, state.position.y, state.position.z);
+            Eigen::Vector3d obj_vel(state.velocity.x, state.velocity.y, state.velocity.z);
+            obj_pos += (t + step * j + t_gap_) * obj_vel;
+            double dist = dynamic_obj_clearance_sqr_ - (pos - obj_pos).head(2).squaredNorm();
+            if (dist > 0)
+            {
+              costp += 8000 * dist * dist * dist;
+              gradp += 8000 * 3 * dist * dist * (-2) * (pos - obj_pos);
+              gradt += 8000 * 3 * dist * dist * (-2) * (pos - obj_pos).dot(vel - obj_vel);
+              grad_prev_t += 8000 * 3 * dist * dist * (-2) * ((pos - obj_pos).head(2)).dot(-(obj_vel).head(2));
+            }
           }
         }
         gradp(2) = 0;
@@ -1379,7 +1380,6 @@ namespace fapp_planner
         // printf("L\n");
 
         s1 += step;
-        curT += step;
         if (j != K || (j == K && i == N - 1))
         {
           ++i_dp;
@@ -1426,7 +1426,7 @@ namespace fapp_planner
         }
       }
     }
-    // std::cout << "costs(1): " << costs(1) << std::endl;
+
     costs(3) += var;
   }
 
@@ -1662,7 +1662,10 @@ namespace fapp_planner
     nh.param("optimization/max_vel", max_vel_, -1.0);
     nh.param("optimization/max_acc", max_acc_, -1.0);
     nh.param("optimization/max_jer", max_jer_, -1.0);
-    nh.param("optimization/dyn_obj_clearance", dyn_obj_clearance_, 1.4);  // dynamic obstacle clearance distance
+    
+    double dynamic_obj_clearance = 1.4;
+    nh.param("optimization/dynamic_obj_clearance", dynamic_obj_clearance, 1.4);
+    dynamic_obj_clearance_sqr_ = dynamic_obj_clearance * dynamic_obj_clearance;
   }
 
   void PolyTrajOptimizer::setEnvironment(const GridMap::Ptr &map)
@@ -1679,6 +1682,7 @@ namespace fapp_planner
   }
 
   void PolyTrajOptimizer::setSwarmTrajs(SwarmTrajData *swarm_trajs_ptr) { swarm_trajs_ = swarm_trajs_ptr; }
+
   void PolyTrajOptimizer::setObjects(obj_state_msgs::ObjectsStates *objs_ptr) { objects_ = objs_ptr; }
 
   void PolyTrajOptimizer::setDroneId(const int drone_id) { drone_id_ = drone_id; }
@@ -1689,4 +1693,4 @@ namespace fapp_planner
 
   void PolyTrajOptimizer::setUseMultitopologyTrajs(bool use_multitopology_trajs) { multitopology_data_.use_multitopology_trajs = use_multitopology_trajs; }
 
-} // namespace fapp_planner
+} // namespace ego_planner

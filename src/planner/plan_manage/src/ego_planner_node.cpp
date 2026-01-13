@@ -4,7 +4,7 @@
 
 // #include <plan_manage/ego_replan_fsm.h>
 
-// using namespace fapp_planner;
+// using namespace ego_planner;
 
 // void SignalHandler(int signal) {
 //   if(ros::isInitialized() && ros::isStarted() && ros::ok() && !ros::isShuttingDown()){
@@ -17,7 +17,7 @@
 //   signal(SIGINT, SignalHandler);
 //   signal(SIGTERM,SignalHandler);
 
-//   ros::init(argc, argv, "fapp_planner_node", ros::init_options::NoSigintHandler);
+//   ros::init(argc, argv, "ego_planner_node", ros::init_options::NoSigintHandler);
 //   ros::NodeHandle nh("~");
 
 //   EGOReplanFSM rebo_replan;
@@ -37,12 +37,12 @@
 
 #include <plan_manage/ego_replan_fsm.h>
 
-using namespace fapp_planner;
+using namespace ego_planner;
 
 int main(int argc, char **argv)
 {
 
-  ros::init(argc, argv, "fapp_planner_node");
+  ros::init(argc, argv, "ego_planner_node");
   ros::NodeHandle nh("~");
 
   EGOReplanFSM rebo_replan;

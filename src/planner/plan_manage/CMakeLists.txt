@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 2.8.3)
-project(fapp_planner)
+project(ego_planner)
 
 set(CMAKE_BUILD_TYPE "Release")
 ADD_COMPILE_OPTIONS(-std=c++11 )
@@ -14,7 +14,6 @@ find_package(catkin REQUIRED COMPONENTS
   std_msgs
   geometry_msgs
   quadrotor_msgs
-  obj_state_msgs
   plan_env
   path_searching
   traj_opt
@@ -26,7 +25,7 @@ find_package(catkin REQUIRED COMPONENTS
 # catkin_package(CATKIN_DEPENDS message_runtime)
 catkin_package(
  INCLUDE_DIRS include
- LIBRARIES fapp_planner
+ LIBRARIES ego_planner
  CATKIN_DEPENDS plan_env path_searching traj_opt traj_utils 
 #  DEPENDS system_lib
 )
@@ -40,15 +39,15 @@ include_directories(
 )
 
 
-add_executable(fapp_planner_node
+add_executable(ego_planner_node
   src/ego_planner_node.cpp 
   src/ego_replan_fsm.cpp
   src/planner_manager.cpp
   )
-target_link_libraries(fapp_planner_node 
+target_link_libraries(ego_planner_node 
   ${catkin_LIBRARIES}
   )
-#add_dependencies(fapp_planner_node ${${PROJECT_NAME}_EXPORTED_TARGETS})
+#add_dependencies(ego_planner_node ${${PROJECT_NAME}_EXPORTED_TARGETS})
 
 add_executable(traj_server src/traj_server.cpp)
 target_link_libraries(traj_server ${catkin_LIBRARIES})

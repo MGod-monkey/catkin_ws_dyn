@@ -2,7 +2,7 @@
 
 using std::cout;
 using std::endl;
-namespace fapp_planner
+namespace ego_planner
 {
   PlanningVisualization::PlanningVisualization(ros::NodeHandle &nh)
   {
@@ -392,4 +392,4 @@ namespace fapp_planner
   }
 
   // PlanningVisualization::
-} // namespace fapp_planner
+} // namespace ego_planner

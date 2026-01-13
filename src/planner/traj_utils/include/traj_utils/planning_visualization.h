@@ -11,7 +11,7 @@
 #include <stdlib.h>
 
 using std::vector;
-namespace fapp_planner
+namespace ego_planner
 {
   class PlanningVisualization
   {
@@ -60,7 +60,7 @@ namespace fapp_planner
     
     void displayIntermediatePt(std::string type, Eigen::MatrixXd &pts, int id, Eigen::Vector4d color);
     void displayIntermediateGrad(std::string type, Eigen::MatrixXd &pts, Eigen::MatrixXd &grad, int id, Eigen::Vector4d color);
-    // void displayNewArrow(ros::Publisher& guide_vector_pub, fapp_planner::PolyTrajOptimizer::Ptr optimizer);
+    // void displayNewArrow(ros::Publisher& guide_vector_pub, ego_planner::PolyTrajOptimizer::Ptr optimizer);
   };
-} // namespace fapp_planner
+} // namespace ego_planner
 #endif

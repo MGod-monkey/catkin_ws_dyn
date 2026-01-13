@@ -10,7 +10,7 @@
 
 using std::vector;
 
-namespace fapp_planner
+namespace ego_planner
 {
 
   typedef std::vector<std::vector<std::pair<double, Eigen::Vector3d>>> PtsChk_t;
@@ -104,6 +104,6 @@ namespace fapp_planner
     double time_adjust_ = 0.0;
   };
 
-} // namespace fapp_planner
+} // namespace ego_planner
 
 #endif

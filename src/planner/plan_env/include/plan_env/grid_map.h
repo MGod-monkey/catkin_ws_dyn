@@ -242,9 +242,12 @@ private:
   bool enable_dyn_obj_removal_;
   double dyn_obj_inflation_;
   string dyn_obj_topic_;
+  bool enable_dyn_obj_fov_filter_;  // Whether to enable FOV filter for dynamic obstacle removal
+  double dyn_obj_fov_;              // Field of view angle (radians) for dynamic obstacle filtering
 
   void dynObjCallback(const obj_state_msgs::ObjectsStatesConstPtr &msg);
   void clearDynamicObstacles();
+  inline bool isInSensorFOV(const Eigen::Vector3d &obj_pos); // Check if obstacle is within sensor FOV
 
   // Prebuilt PCD map
   bool use_prebuilt_map_;

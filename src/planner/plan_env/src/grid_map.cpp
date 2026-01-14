@@ -156,12 +156,15 @@ void GridMap::initMap(ros::NodeHandle &nh)
   node_.param("grid_map/enable_dyn_obj_removal", enable_dyn_obj_removal_, false);
   node_.param("grid_map/dyn_obj_inflation", dyn_obj_inflation_, 0.1);
   node_.param("grid_map/dyn_obj_topic", dyn_obj_topic_, string("/onboard_detector/states"));
+  node_.param("grid_map/enable_dyn_obj_fov_filter", enable_dyn_obj_fov_filter_, true);
+  node_.param("grid_map/dyn_obj_fov", dyn_obj_fov_, 1.57);  // Default FOV = 90 degrees (1.57 rad)
 
   if (enable_dyn_obj_removal_)
   {
     dyn_obj_sub_ = node_.subscribe<obj_state_msgs::ObjectsStates>(
         dyn_obj_topic_, 10, &GridMap::dynObjCallback, this);
-    ROS_INFO("[GridMap] Dynamic obstacle removal enabled, subscribing to: %s", dyn_obj_topic_.c_str());
+    ROS_INFO("[GridMap] Dynamic obstacle removal enabled, subscribing to: %s, FOV filter: %s (%.2f rad)", 
+             dyn_obj_topic_.c_str(), enable_dyn_obj_fov_filter_ ? "ON" : "OFF", dyn_obj_fov_);
   }
 
   // Prebuilt PCD map initialization (params already read above)
@@ -1137,11 +1140,33 @@ void GridMap::clearDynamicObstacles()
   if (dyn_objs_.states.empty())
     return;
 
+  // Get camera heading direction for FOV filtering (only if odom is available)
+  Eigen::Vector3d camera_heading = Eigen::Vector3d::UnitX();  // Default heading
+  bool fov_filter_active = enable_dyn_obj_fov_filter_ && md_.has_odom_;
+  
+  if (fov_filter_active)
+  {
+    camera_heading = (md_.camera_r_m_ * md_.cam2body_.block<3, 3>(0, 0).transpose()).block<3, 1>(0, 0);
+  }
+
   for (const auto &obj : dyn_objs_.states)
   {
     // Calculate bounding box with additional inflation
     // Include mp_.obstacles_inflation_ to match the grid map's inflation of static obstacles
     Eigen::Vector3d pos(obj.position.x, obj.position.y, obj.position.z);
+
+    // FOV filter: only clear obstacles within sensor field of view
+    if (fov_filter_active)
+    {
+      Eigen::Vector3d relative_dir = (pos - md_.camera_pos_).normalized();
+      double cos_angle = camera_heading.dot(relative_dir);
+      double half_fov_cos = cos(dyn_obj_fov_ / 2.0);
+      
+      // If obstacle is outside FOV, skip it
+      if (cos_angle < half_fov_cos)
+        continue;
+    }
+
     double total_inflation = dyn_obj_inflation_ + mp_.obstacles_inflation_;
     Eigen::Vector3d half_size(
         obj.size.x / 2.0 + total_inflation,
@@ -1179,6 +1204,21 @@ void GridMap::clearDynamicObstacles()
       }
     }
   }
+}
+
+inline bool GridMap::isInSensorFOV(const Eigen::Vector3d &obj_pos)
+{
+  // Get camera heading direction
+  Eigen::Vector3d camera_heading = (md_.camera_r_m_ * md_.cam2body_.block<3, 3>(0, 0).transpose()).block<3, 1>(0, 0);
+  
+  // Calculate relative direction from camera to object
+  Eigen::Vector3d relative_dir = (obj_pos - md_.camera_pos_).normalized();
+  
+  // Calculate angle between camera heading and object direction
+  double cos_angle = camera_heading.dot(relative_dir);
+  double half_fov_cos = cos(dyn_obj_fov_ / 2.0);
+  
+  return cos_angle >= half_fov_cos;
 }
 
 void GridMap::loadPrebuiltMap()

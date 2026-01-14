@@ -117,6 +117,8 @@
         <param name="grid_map/enable_dyn_obj_removal" value="true"/>
         <param name="grid_map/dyn_obj_inflation" value="0.1"/>
         <param name="grid_map/dyn_obj_topic" value="/onboard_detector/states"/>
+        <param name="grid_map/enable_dyn_obj_fov_filter" value="true"/>  <!-- Enable FOV filter for dynamic obstacle removal -->
+        <param name="grid_map/dyn_obj_fov" value="1.57"/>  <!-- FOV angle in radians (default: 90 degrees) -->
         <!-- prebuilt PCD map (set use_prebuilt_map to true and provide path to enable) -->
         <param name="grid_map/use_prebuilt_map" value="false"/>
         <param name="grid_map/prebuilt_map_path" value="$(find ego_planner)/maps/demo_map.pcd"/>

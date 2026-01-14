@@ -50,6 +50,14 @@ namespace onboardDetector{
             std::cout << "[Fake Detector]: The history for tracking is set to: " << this->histSize_ << std::endl;
         }  
 
+		// filter markers by range param
+		if (not this->nh_.getParam("filter_markers_by_range", this->filterMarkersByRange_)){
+			this->filterMarkersByRange_ = false;
+			std::cout << "[Fake Detector]: No filter_markers_by_range param. Use default: false." << std::endl;
+		}
+		else{
+			std::cout << "[Fake Detector]: Filter markers by range is set to: " << (this->filterMarkersByRange_ ? "true" : "false") << std::endl;
+		}
 
 		this->firstTime_ = true;
 		if (this->useMocap_){
@@ -65,6 +73,10 @@ namespace onboardDetector{
 		this->histTimer_ = this->nh_.createTimer(ros::Duration(0.033), &fakeDetector::histCB, this);
 		this->visPub_ = this->nh_.advertise<visualization_msgs::MarkerArray>("onboard_detector/GT_obstacle_bbox", 10);
 		this->visTimer_ = this->nh_.createTimer(ros::Duration(0.05), &fakeDetector::visCB, this);
+		
+		// ObjectsStates and markers publishers
+		this->statesPub_ = this->nh_.advertise<obj_state_msgs::ObjectsStates>("onboard_detector/states", 10);
+		this->statesMarkersPub_ = this->nh_.advertise<visualization_msgs::MarkerArray>("onboard_detector/states_markers", 10);
 	
 		// get dynamic obstacle service
 		this->getDynamicObstacleServer_ = this->nh_.advertiseService("fake_detector/getDynamicObstacles", &fakeDetector::getDynamicObstacles, this);
@@ -129,6 +141,7 @@ namespace onboardDetector{
 	void fakeDetector::visCB(const ros::TimerEvent&){
 		this->publishHistoryTraj();
 		this->publishVisualization();
+		this->publishStates();
 	}
 
 	void fakeDetector::stateCB(const gazebo_msgs::ModelStatesConstPtr& allStates){
@@ -148,8 +161,8 @@ namespace onboardDetector{
 			tw = allStates->twist[this->targetIndex_[i]];
 			ob.x = p.position.x;
 			ob.y = p.position.y;
-			if (name.size() >= 6 and name.compare(0, 6, "person") == 0){
-				ob.z = p.position.z + 0.9;
+			if (name.find("person") != std::string::npos){
+				ob.z = p.position.z + 0.9;  // Person center is at half height (1.8/2 = 0.9)
 			}
 			else{
 				ob.z = p.position.z;
@@ -206,17 +219,34 @@ namespace onboardDetector{
 			}
 			// 2. get size (gazebo name contains size):
 			double xsize, ysize, zsize;
-			int xsizeStartIdx = name.size() - 1 - 1 - 3 * 3;
-			std::string xsizeStr = name.substr(xsizeStartIdx, 3);
-			xsize = std::stod(xsizeStr);
+			try {
+				int xsizeStartIdx = name.size() - 1 - 1 - 3 * 3;
+				std::string xsizeStr = name.substr(xsizeStartIdx, 3);
+				xsize = std::stod(xsizeStr);
 
-			int ysizeStartIdx = name.size() - 1 - 3 * 2;
-			std::string ysizeStr = name.substr(ysizeStartIdx, 3);
-			ysize = std::stod(ysizeStr);
+				int ysizeStartIdx = name.size() - 1 - 3 * 2;
+				std::string ysizeStr = name.substr(ysizeStartIdx, 3);
+				ysize = std::stod(ysizeStr);
 
-			int zsizeStartIdx = name.size() - 3;
-			std::string zsizeStr = name.substr(zsizeStartIdx, 3);
-			zsize = std::stod(zsizeStr);
+				int zsizeStartIdx = name.size() - 3;
+				std::string zsizeStr = name.substr(zsizeStartIdx, 3);
+				zsize = std::stod(zsizeStr);
+			} catch (const std::exception& e) {
+				// Default sizes based on obstacle type (check if name contains keyword)
+				if (name.find("person") != std::string::npos || name.find("actor") != std::string::npos) {
+					xsize = 0.5;
+					ysize = 0.5;
+					zsize = 1.8;
+				} else if (name.find("sphere") != std::string::npos || name.find("ball") != std::string::npos) {
+					xsize = 0.4;
+					ysize = 0.4;
+					zsize = 0.4;
+				} else {
+					xsize = 0.5;
+					ysize = 0.5;
+					zsize = 0.5;
+				}
+			}
 			
 			ob.x_width = xsize;
 			ob.y_width = ysize;
@@ -338,6 +368,11 @@ namespace onboardDetector{
 		std::vector<visualization_msgs::Marker> bboxVec;
 		int obIdx = 0;
 		for (const onboardDetector:: box3D& obstacle : this->obstacleMsg_){
+			// Skip obstacles outside sensor range if filtering is enabled
+			if (this->filterMarkersByRange_ && !this->isObstacleInSensorRange(obstacle, PI_const)){
+				++obIdx;
+				continue;
+			}
 
 			// 12 lines for each obstacle
 			geometry_msgs::Point p1, p2, p3, p4, p5, p6, p7, p8;
@@ -524,5 +559,169 @@ namespace onboardDetector{
 				}
             }
         }
+	}
+
+	void fakeDetector::publishStates(){
+		if (this->obstacleMsg_.empty()) return;
+
+		// Create ObjectsStates message
+		obj_state_msgs::ObjectsStates statesMsg;
+		statesMsg.header.stamp = ros::Time::now();
+		statesMsg.header.frame_id = "world";
+
+		// Create MarkerArray for visualization
+		visualization_msgs::MarkerArray statesMarkerArray;
+
+		// Colors for different obstacles
+		std::vector<std::array<float, 3>> colors = {
+			{1.0f, 0.0f, 0.0f},   // red
+			{0.0f, 1.0f, 0.0f},   // green
+			{0.0f, 0.0f, 1.0f},   // blue
+			{1.0f, 1.0f, 0.0f},   // yellow
+			{1.0f, 0.0f, 1.0f},   // magenta
+			{0.0f, 1.0f, 1.0f},   // cyan
+		};
+
+		for (size_t i = 0; i < this->obstacleMsg_.size(); ++i) {
+			const auto& ob = this->obstacleMsg_[i];
+			
+			// Skip obstacles outside sensor range if filtering is enabled
+			if (this->filterMarkersByRange_ && !this->isObstacleInSensorRange(ob, PI_const)){
+				continue;
+			}
+			
+			auto color = colors[i % colors.size()];
+
+			// Create State message
+			obj_state_msgs::State state;
+			state.header.stamp = ros::Time::now();
+			state.header.frame_id = "world";
+
+			// Size
+			state.size.x = ob.x_width;
+			state.size.y = ob.y_width;
+			state.size.z = ob.z_width;
+
+			// Position
+			state.position.x = ob.x;
+			state.position.y = ob.y;
+			state.position.z = ob.z;
+
+			// Velocity
+			state.velocity.x = ob.Vx;
+			state.velocity.y = ob.Vy;
+			state.velocity.z = ob.Vz;
+
+			// Acceleration
+			state.acceleration.x = ob.Ax;
+			state.acceleration.y = ob.Ay;
+			state.acceleration.z = ob.Az;
+
+			// Position covariance (0 for ground truth)
+			state.poscov.x = 0.0;
+			state.poscov.y = 0.0;
+			state.poscov.z = 0.0;
+
+			statesMsg.states.push_back(state);
+
+			// === Create Visualization Markers ===
+
+			// 1. Cube/Sphere marker for obstacle volume
+			visualization_msgs::Marker shapeMarker;
+			shapeMarker.header.frame_id = "world";
+			shapeMarker.header.stamp = ros::Time::now();
+			shapeMarker.ns = "obstacles";
+			shapeMarker.id = i * 3;
+			shapeMarker.type = visualization_msgs::Marker::CUBE;
+			shapeMarker.action = visualization_msgs::Marker::ADD;
+
+			shapeMarker.pose.position.x = ob.x;
+			shapeMarker.pose.position.y = ob.y;
+			shapeMarker.pose.position.z = ob.z;
+			shapeMarker.pose.orientation.w = 1.0;
+
+			shapeMarker.scale.x = ob.x_width;
+			shapeMarker.scale.y = ob.y_width;
+			shapeMarker.scale.z = ob.z_width;
+
+			shapeMarker.color.r = color[0];
+			shapeMarker.color.g = color[1];
+			shapeMarker.color.b = color[2];
+			shapeMarker.color.a = 0.5;
+
+			shapeMarker.lifetime = ros::Duration(0.2);
+			statesMarkerArray.markers.push_back(shapeMarker);
+
+			// 2. Arrow marker for velocity
+			double velMag = std::sqrt(ob.Vx * ob.Vx + ob.Vy * ob.Vy + ob.Vz * ob.Vz);
+			if (velMag > 0.01) {
+				visualization_msgs::Marker arrowMarker;
+				arrowMarker.header.frame_id = "world";
+				arrowMarker.header.stamp = ros::Time::now();
+				arrowMarker.ns = "velocities";
+				arrowMarker.id = i * 3 + 1;
+				arrowMarker.type = visualization_msgs::Marker::ARROW;
+				arrowMarker.action = visualization_msgs::Marker::ADD;
+				arrowMarker.pose.orientation.w = 1.0;
+
+				// Start point
+				geometry_msgs::Point startPt;
+				startPt.x = ob.x;
+				startPt.y = ob.y;
+				startPt.z = ob.z;
+				arrowMarker.points.push_back(startPt);
+
+				// End point (velocity scaled by 0.5)
+				geometry_msgs::Point endPt;
+				endPt.x = ob.x + ob.Vx * 0.5;
+				endPt.y = ob.y + ob.Vy * 0.5;
+				endPt.z = ob.z + ob.Vz * 0.5;
+				arrowMarker.points.push_back(endPt);
+
+				arrowMarker.scale.x = 0.08;
+				arrowMarker.scale.y = 0.15;
+				arrowMarker.scale.z = 0.15;
+
+				arrowMarker.color.r = 0.0;
+				arrowMarker.color.g = 1.0;
+				arrowMarker.color.b = 0.0;
+				arrowMarker.color.a = 0.8;
+
+				arrowMarker.lifetime = ros::Duration(0.2);
+				statesMarkerArray.markers.push_back(arrowMarker);
+
+				// 3. Text marker for velocity magnitude
+				visualization_msgs::Marker textMarker;
+				textMarker.header.frame_id = "world";
+				textMarker.header.stamp = ros::Time::now();
+				textMarker.ns = "velocities_text";
+				textMarker.id = i * 3 + 2;
+				textMarker.type = visualization_msgs::Marker::TEXT_VIEW_FACING;
+				textMarker.action = visualization_msgs::Marker::ADD;
+
+				textMarker.pose.position.x = ob.x;
+				textMarker.pose.position.y = ob.y;
+				textMarker.pose.position.z = ob.z + ob.z_width / 2.0 + 0.3;
+				textMarker.pose.orientation.w = 1.0;
+
+				textMarker.scale.z = 0.25;
+
+				char velText[50];
+				snprintf(velText, sizeof(velText), "v=%.2fm/s", velMag);
+				textMarker.text = velText;
+
+				textMarker.color.r = 1.0;
+				textMarker.color.g = 0.0;
+				textMarker.color.b = 0.0;
+				textMarker.color.a = 1.0;
+
+				textMarker.lifetime = ros::Duration(0.2);
+				statesMarkerArray.markers.push_back(textMarker);
+			}
+		}
+
+		// Publish messages
+		this->statesPub_.publish(statesMsg);
+		this->statesMarkersPub_.publish(statesMarkerArray);
 	}
 }

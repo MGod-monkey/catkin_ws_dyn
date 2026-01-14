@@ -15,6 +15,8 @@
 #include <nav_msgs/Odometry.h>
 #include <nav_msgs/Path.h>
 #include <onboard_detector/GetDynamicObstacles.h>
+#include <obj_state_msgs/ObjectsStates.h>
+#include <obj_state_msgs/State.h>
 #include <thread>
 #include <mutex>
 #include <deque>
@@ -32,6 +34,8 @@ namespace onboardDetector{
 		ros::Subscriber mocapSub_;
 		ros::Publisher visPub_; // publish bounding box
 		ros::Publisher historyTrajPub_; //publish obstacle history
+		ros::Publisher statesPub_; // publish ObjectsStates
+		ros::Publisher statesMarkersPub_; // publish states markers
 		ros::Subscriber odomSub_;
 		ros::ServiceServer getDynamicObstacleServer_;
 
@@ -51,6 +55,7 @@ namespace onboardDetector{
 		// visualization:
 		nav_msgs::Odometry odom_;
 		double colorDistance_;
+		bool filterMarkersByRange_;
 		visualization_msgs::MarkerArray visMsg_;
 
 	public:
@@ -69,6 +74,7 @@ namespace onboardDetector{
 		void publishObstacles();
 		void publishVisualization();
 		void publishHistoryTraj();
+		void publishStates(); // publish /onboard_detector/states and /states_markers
 		bool isObstacleInSensorRange(const onboardDetector::box3D& ob, double fov);
 		void getObstacles(std::vector<onboardDetector::box3D>& obstacles, const Eigen::Vector3d &robotSize = Eigen::Vector3d(0.0,0.0,0.0));
 		void getObstaclesInSensorRange(double fov, std::vector<onboardDetector::box3D>& obstacles, const Eigen::Vector3d &robotSize = Eigen::Vector3d(0.0,0.0,0.0));

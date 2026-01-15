@@ -80,6 +80,7 @@ docker-compose.override.yml
 # Ignore compiled shared libraries
 *.so
 *.o
+.catkin_tools/
 
 # Ignore version files
 */tensordict/version.py

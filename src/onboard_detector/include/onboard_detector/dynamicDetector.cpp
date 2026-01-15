@@ -1333,13 +1333,14 @@ namespace onboardDetector{
                         ROS_WARN_THROTTLE(2.0, "Invalid YOLO 3D bounding box detected, skipping");
                     }
                 }
-            } else {
-                if (!this->targetDetected_) {
-                    ROS_INFO_THROTTLE(2.0, "No target detected by YOLO");
-                } else if (this->yoloDetectionResults_.detections.empty()) {
-                    ROS_INFO_THROTTLE(2.0, "YOLO detections list is empty");
-                }
             }
+            //  else {
+            //     if (!this->targetDetected_) {
+            //         ROS_INFO_THROTTLE(2.0, "No target detected by YOLO");
+            //     } else if (this->yoloDetectionResults_.detections.empty()) {
+            //         ROS_INFO_THROTTLE(2.0, "YOLO detections list is empty");
+            //     }
+            // }
         } else {
             // 自动模式 (默认行为)
             // 如果接收到球体位置信息，则使用它来创建3D边界框
@@ -1400,7 +1401,7 @@ namespace onboardDetector{
             }
         }
         
-        ROS_INFO_THROTTLE(2.0, "Generated %zu YOLO 3D bounding boxes", yoloBBoxesTemp.size());
+        // ROS_INFO_THROTTLE(2.0, "Generated %zu YOLO 3D bounding boxes", yoloBBoxesTemp.size());
         this->yoloBBoxes_ = yoloBBoxesTemp;
     }
 

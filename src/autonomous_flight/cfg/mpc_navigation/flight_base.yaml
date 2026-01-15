@@ -1,5 +1,5 @@
-simulation: true
-use_fake_detector: false
+simulation: false
+use_fake_detector: true
 use_predictor: true
 takeoff_height: 1.0 # m
 use_global_planner: false

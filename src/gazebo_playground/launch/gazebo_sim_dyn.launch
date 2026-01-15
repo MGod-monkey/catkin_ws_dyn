@@ -29,7 +29,8 @@
     <!-- <arg name="world" default="$(find mavlink_sitl_gazebo)/worlds/corridor/corridor_dy_6person.world"/> -->
    <!-- <arg name="world" default="$(find mavlink_sitl_gazebo)/worlds/corridor/corridor_dy_6sphere.world"/> -->
    <!-- <arg name="world" default="$(find mavlink_sitl_gazebo)/worlds/corridor/corridor_dy_6person.world"/> -->
-   <arg name="world" default="$(find gazebo_sim)/gazebo/worlds/corridor/corridor_dy_3person_3sphere.world"/>
+   <!-- <arg name="world" default="$(find gazebo_sim)/gazebo/worlds/corridor/corridor_dy_3person_3sphere.world"/> -->
+   <arg name="world" default="$(find gazebo_sim)/gazebo/worlds/generated_env/generated_env1.world"/>
      <!--<arg name="world" default="$(find mavlink_sitl_gazebo)/worlds/tunnel/tunnel_basic_dynamic_5.world"/> -->
     <arg name="sdf" default="$(find gazebo_sim)/gazebo/models/$(arg my_vehicle)/$(arg my_vehicle).sdf"/>
 

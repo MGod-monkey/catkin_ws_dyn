@@ -13,7 +13,7 @@ color_image_topic: /camera/color/image_raw
 # Camera Parameters
 depth_intrinsics: [343.4963684082031, 343.4963684082031, 320.0, 180.0] # fx,  fy, cx, cy realsense
 color_intrinsics: [343.4963684082031, 343.4963684082031, 320.0, 180.0] # fx,  fy, cx, cy realsense
-depth_scale_factor: 1000 # 1000 for Intel Realsense Camera
+depth_scale_factor: 10 # 1000 for Intel Realsense Camera
 depth_min_value: 0.5
 depth_max_value: 5.0
 depth_filter_margin: 5 # filter

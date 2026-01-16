@@ -37,6 +37,9 @@ namespace fapp_planner
     visualization_.reset(new PlanningVisualization(nh));
     planner_manager_.reset(new EGOPlannerManager);
     planner_manager_->initPlanModules(nh, visualization_);
+    
+    /* initialize performance logger */
+    perf_logger_.init(nh);
 
     have_trigger_ = !flag_realworld_experiment_;
     no_replan_thresh_ = 0.5 * emergency_time_ * planner_manager_->pp_.max_vel_;
@@ -194,6 +197,8 @@ namespace fapp_planner
                (wpt_id_ < waypoint_num_ - 1) &&
                (final_goal_ - pos).norm() < no_replan_thresh_) // case 2: assign the next waypoint
       {
+        // Mark current goal as reached before moving to next
+        perf_logger_.goalReached(wpt_id_);
         wpt_id_++;
         planNextWaypoint(wps_[wpt_id_]);
       }
@@ -209,6 +214,10 @@ namespace fapp_planner
 
         if (target_type_ == TARGET_TYPE::PRESET_TARGET)
         {
+          // Mark final goal as reached and output summary
+          perf_logger_.goalReached(wpt_id_);
+          perf_logger_.allGoalsCompleted();
+          
           // prepare for next round
           wpt_id_ = 0;
           planNextWaypoint(wps_[wpt_id_]);
@@ -221,6 +230,8 @@ namespace fapp_planner
         }
         else
         {
+          // For manual target, also log goal reached
+          perf_logger_.goalReached(wpt_id_);
           changeFSMExecState(WAIT_TARGET, "FSM");
         }
 
@@ -529,6 +540,18 @@ namespace fapp_planner
         flag_randomPolyTraj, touch_goal_);
 
     have_new_target_ = false;
+    
+    // Log performance metrics
+    double planning_time_ms = planner_manager_->getLastPlanningTimeMs();
+    double avg_jerk_ea = 0.0;
+    double traj_duration = 0.0;
+    if (plan_success)
+    {
+      const auto& traj = planner_manager_->traj_.local_traj.traj;
+      avg_jerk_ea = planner_manager_->calculateAverageJerk(traj);
+      traj_duration = traj.getTotalDuration();
+    }
+    perf_logger_.logReplan(planning_time_ms, avg_jerk_ea, traj_duration, plan_success);
 
     if (plan_success)
     {
@@ -649,6 +672,9 @@ namespace fapp_planner
     if (success)
     {
       final_goal_ = next_wp;
+      
+      // Start tracking metrics for this goal
+      perf_logger_.startNewGoal(wpt_id_, next_wp);
 
       /*** display ***/
       constexpr double step_size_t = 0.1;

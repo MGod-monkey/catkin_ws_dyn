@@ -54,6 +54,10 @@ namespace fapp_planner
     inline double getDynObjClearance(void) { return ploy_traj_opt_->get_dyn_obj_clearance_(); }
     inline int getCpsNumPrePiece(void) { return ploy_traj_opt_->get_cps_num_prePiece_(); }
     // inline PtsChk_t getPtsCheck(void) { return ploy_traj_opt_->get_pts_check_(); }
+    
+    // Performance metrics helpers
+    double calculateAverageJerk(const poly_traj::Trajectory &traj);
+    double getLastPlanningTimeMs() const { return last_planning_time_ms_; }
 
     PlanParameters pp_;
     GridMap::Ptr grid_map_;
@@ -65,6 +69,7 @@ namespace fapp_planner
     PolyTrajOptimizer::Ptr ploy_traj_opt_;
 
     int continous_failures_count_{0};
+    double last_planning_time_ms_{0.0};
 
   public:
     typedef unique_ptr<EGOPlannerManager> Ptr;

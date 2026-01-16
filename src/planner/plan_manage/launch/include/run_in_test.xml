@@ -8,7 +8,7 @@
     <arg name="init_y"/>
     <arg name="init_z"/>
     <arg name="flight_type" default="2"/>
-    <arg name="point_num" default="1"/>
+    <arg name="point_num" default="5"/>
     <arg name="target0_x" default="0.0"/>
     <arg name="target0_y" default="0.0"/>
     <arg name="target0_z" default="0.0"/>

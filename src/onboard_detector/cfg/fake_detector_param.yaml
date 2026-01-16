@@ -1,6 +1,19 @@
 # this is only used in simulation
-color_distance: 5.0
-target_obstacle: ["person", "dynamic_box", "dynamic_cylinder"]
+use_mocap: false # 使用 Gazebo 仿真，不使用 mocap
+color_distance: 6.0
+target_obstacle:
+  [
+    "person",
+    "dynamic_box",
+    "dynamic_cylinder",
+    "sphere",
+    "actor",
+    "dynamic_sphere",
+    "dynamic_person",
+  ]
 # odom_topic: "mavros/local_position/odom"
 odom_topic: "/mavros/local_position/odom"
 history_size: 100
+
+# RViz 可视化过滤：true = 只显示视野范围内的障碍物，false = 显示所有障碍物
+filter_markers_by_range: true

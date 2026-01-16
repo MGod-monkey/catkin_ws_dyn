@@ -19,6 +19,7 @@
 #include <quadrotor_msgs/GoalSet.h>
 #include <traj_utils/DataDisp.h>
 #include <plan_manage/planner_manager.h>
+#include <plan_manage/performance_logger.h>
 #include <traj_utils/planning_visualization.h>
 #include <traj_utils/PolyTraj.h>
 #include <traj_utils/MINCOTraj.h>
@@ -125,6 +126,9 @@ namespace fapp_planner
 
     /* ground height measurement */
     bool measureGroundHeight(double &height);
+    
+    /* performance metrics */
+    PerformanceLogger perf_logger_;
   };
 
 } // namespace fapp_planner

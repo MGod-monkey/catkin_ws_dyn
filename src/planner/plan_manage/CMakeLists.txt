@@ -44,6 +44,7 @@ add_executable(fapp_planner_node
   src/ego_planner_node.cpp 
   src/ego_replan_fsm.cpp
   src/planner_manager.cpp
+  src/performance_logger.cpp
   )
 target_link_libraries(fapp_planner_node 
   ${catkin_LIBRARIES}

@@ -159,6 +159,10 @@ namespace fapp_planner
 
     /*** STEP 3: Store and display results ***/
     cout << "Success=" << (flag_success ? "yes" : "no") << endl;
+    
+    // Store planning time for metrics
+    last_planning_time_ms_ = (t_init + t_opt).toSec() * 1000.0;
+    
     if (flag_success)
     {
       static double sum_time = 0;
@@ -492,4 +496,22 @@ namespace fapp_planner
     return true;
   }
 
+  double EGOPlannerManager::calculateAverageJerk(const poly_traj::Trajectory &traj)
+  {
+    double dt = 0.02;  // 50Hz sampling
+    double total_duration = traj.getTotalDuration();
+    double sum_jerk_norm = 0.0;
+    int sample_count = 0;
+    
+    for (double t = 0.0; t < total_duration; t += dt)
+    {
+      Eigen::Vector3d jerk = traj.getJer(t);
+      sum_jerk_norm += jerk.norm();
+      sample_count++;
+    }
+    
+    return sample_count > 0 ? sum_jerk_norm / sample_count : 0.0;
+  }
+
 } // namespace fapp_planner
+

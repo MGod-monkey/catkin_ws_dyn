@@ -89,11 +89,10 @@ std::pair<double, double> calculate_yaw(double t_cur, Eigen::Vector3d &pos, doub
   Eigen::Vector3d dir = t_cur + time_forward_ <= traj_duration_
                             ? traj_->getPos(t_cur + time_forward_) - pos
                             : traj_->getPos(traj_duration_) - pos;
-  // double yaw_temp = dir.norm() > 0.1
-  //                       ? atan2(dir(1), dir(0))
-  //                       : last_yaw_;
-
-  double yaw_temp = fix_yaw;
+  // Calculate yaw based on flight direction
+  double yaw_temp = dir.norm() > 0.1
+                        ? atan2(dir(1), dir(0))
+                        : last_yaw_;
   double yawdot = 0;
   double d_yaw = yaw_temp - last_yaw_;
   if (d_yaw >= M_PI)
@@ -162,8 +161,8 @@ void publish_cmd(Vector3d p, Vector3d v, Vector3d a, Vector3d j, double y, doubl
   cmd.jerk.x = j(0);
   cmd.jerk.y = j(1);
   cmd.jerk.z = j(2);
-  cmd.yaw = 0;
-  cmd.yaw_dot = 0;
+  cmd.yaw = y;
+  cmd.yaw_dot = yd;
   pos_cmd_pub.publish(cmd);
 
   last_pos_ = p;

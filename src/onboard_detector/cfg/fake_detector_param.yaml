@@ -4,3 +4,9 @@ target_obstacle: ["person", "dynamic_box", "dynamic_cylinder"]
 # odom_topic: "mavros/local_position/odom"
 odom_topic: "/mavros/local_position/odom"
 history_size: 100
+
+# 速度更新阈值 (秒)：控制速度计算的最小时间间隔
+vel_update_threshold: 0.02 # 默认 0.02s = 50Hz
+
+# 可视化/状态发布频率 (Hz)
+vis_pub_rate: 50.0 # 默认 50Hz

@@ -56,6 +56,8 @@ namespace onboardDetector{
 		nav_msgs::Odometry odom_;
 		double colorDistance_;
 		bool filterMarkersByRange_;
+		double velUpdateThreshold_;  // Velocity update time threshold (seconds)
+		double visPubRate_;          // Visualization/states publish rate (Hz)
 		visualization_msgs::MarkerArray visMsg_;
 
 	public:

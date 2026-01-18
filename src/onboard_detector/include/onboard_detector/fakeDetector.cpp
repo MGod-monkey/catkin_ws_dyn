@@ -59,6 +59,24 @@ namespace onboardDetector{
 			std::cout << "[Fake Detector]: Filter markers by range is set to: " << (this->filterMarkersByRange_ ? "true" : "false") << std::endl;
 		}
 
+		// velocity update threshold param (seconds)
+		if (not this->nh_.getParam("vel_update_threshold", this->velUpdateThreshold_)){
+			this->velUpdateThreshold_ = 0.02; // default 50Hz
+			std::cout << "[Fake Detector]: No vel_update_threshold param. Use default: 0.02s (50Hz)." << std::endl;
+		}
+		else{
+			std::cout << "[Fake Detector]: Velocity update threshold is set to: " << this->velUpdateThreshold_ << "s." << std::endl;
+		}
+
+		// visualization/states publish rate param (Hz)
+		if (not this->nh_.getParam("vis_pub_rate", this->visPubRate_)){
+			this->visPubRate_ = 50.0; // default 50Hz
+			std::cout << "[Fake Detector]: No vis_pub_rate param. Use default: 50Hz." << std::endl;
+		}
+		else{
+			std::cout << "[Fake Detector]: Visualization/states publish rate is set to: " << this->visPubRate_ << "Hz." << std::endl;
+		}
+
 		this->firstTime_ = true;
 		if (this->useMocap_){
 			this->mocapSub_ = this->nh_.subscribe("/mocap/model_states",10, &fakeDetector::posCB, this);
@@ -72,7 +90,7 @@ namespace onboardDetector{
 		this->historyTrajPub_ = this->nh_.advertise<visualization_msgs::MarkerArray>("onboard_detector/history_trajectories", 10);
 		this->histTimer_ = this->nh_.createTimer(ros::Duration(0.033), &fakeDetector::histCB, this);
 		this->visPub_ = this->nh_.advertise<visualization_msgs::MarkerArray>("onboard_detector/GT_obstacle_bbox", 10);
-		this->visTimer_ = this->nh_.createTimer(ros::Duration(0.05), &fakeDetector::visCB, this);
+		this->visTimer_ = this->nh_.createTimer(ros::Duration(1.0 / this->visPubRate_), &fakeDetector::visCB, this);
 		
 		// ObjectsStates and markers publishers
 		this->statesPub_ = this->nh_.advertise<obj_state_msgs::ObjectsStates>("onboard_detector/states", 10);
@@ -184,7 +202,7 @@ namespace onboardDetector{
 			else{
 				ros::Time currTime = ros::Time::now();
 				double dT = (currTime.toSec() - this->lastTimeVec_[i].toSec());
-				if (dT >= 0.1){
+				if (dT >= this->velUpdateThreshold_){
 					double vx = (ob.x - this->lastObVec_[i].x)/dT;
 					double vy = (ob.y - this->lastObVec_[i].y)/dT;
 					double vz = (ob.z - this->lastObVec_[i].z)/dT;
@@ -289,7 +307,7 @@ namespace onboardDetector{
 			else{
 				ros::Time currTime = ros::Time::now();
 				double dT = (currTime.toSec() - this->lastTimeVec_[i].toSec());
-				if (dT >= 0.1){
+				if (dT >= this->velUpdateThreshold_){
 					double vx = (ob.x - this->lastObVec_[i].x)/dT;
 					double vy = (ob.y - this->lastObVec_[i].y)/dT;
 					double vz = (ob.z - this->lastObVec_[i].z)/dT;

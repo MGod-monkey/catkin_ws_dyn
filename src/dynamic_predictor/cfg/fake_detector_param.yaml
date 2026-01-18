@@ -17,3 +17,9 @@ history_size: 100
 
 # RViz 可视化过滤：true = 只显示视野范围内的障碍物，false = 显示所有障碍物
 filter_markers_by_range: true
+
+# 速度更新阈值 (秒)：控制速度计算的最小时间间隔，值越小更新越频繁
+vel_update_threshold: 0.02 # 默认 0.02s = 50Hz
+
+# 可视化/状态发布频率 (Hz)：控制 /onboard_detector/states 话题的更新频率
+vis_pub_rate: 50.0 # 默认 50Hz

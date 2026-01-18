@@ -9,22 +9,22 @@
     <!-- 偏航角控制: false=动态偏航角(跟随运动方向), true=固定偏航角(保持初始方向) -->
     <arg name="use_fixed_yaw" default="false"/>
     <!--航点数量-->
-    <arg name="point_num" default="1"/>
-    <arg name="target0_x" default="15.0"/>
+    <arg name="point_num" default="5"/>
+    <arg name="target0_x" default="12.0"/>
     <arg name="target0_y" default="0.0"/>
     <arg name="target0_z" default="1.0"/>
-    <arg name="target1_x" default="0.0"/>
+    <arg name="target1_x" default="-12.0"/>
     <arg name="target1_y" default="0.0"/>
-    <arg name="target1_z" default="0.0"/>
+    <arg name="target1_z" default="1.0"/>
     <arg name="target2_x" default="0.0"/>
     <arg name="target2_y" default="0.0"/>
-    <arg name="target2_z" default="0.0"/>
+    <arg name="target2_z" default="1.0"/>
     <arg name="target3_x" default="0.0"/>
-    <arg name="target3_y" default="0.0"/>
-    <arg name="target3_z" default="0.0"/>
-    <arg name="target4_x" default="0.0"/>
-    <arg name="target4_y" default="0.0"/>
-    <arg name="target4_z" default="0.0"/>
+    <arg name="target3_y" default="12.0"/>
+    <arg name="target3_z" default="1.0"/>
+    <arg name="target4_x" default="1.0"/>
+    <arg name="target4_y" default="-12.0"/>
+    <arg name="target4_z" default="1.0"/>
     <!-- topic of your odometry such as VIO or LIO -->
     <arg name="odom_topic" value="/mavros/local_position/odom"/>
     <arg name="depth_topic" value="/camera/depth_aligned_to_color_and_infra1/image_raw"/>
@@ -50,8 +50,8 @@
         <arg name="fx" value="343.4963684082031"/>
         <arg name="fy" value="343.4963684082031"/>
         <!-- maximum velocity, acceleration and jerk the drone will reach -->
-        <arg name="max_vel" value="2.0" />
-        <arg name="max_acc" value="3.0" />
+        <arg name="max_vel" value="1.5" />
+        <arg name="max_acc" value="1.5" />
         <arg name="max_jer" value="20.0" />
         <!--always set to 1.5 times grater than sensing horizen-->
         <arg name="planning_horizon" value="7.5" />

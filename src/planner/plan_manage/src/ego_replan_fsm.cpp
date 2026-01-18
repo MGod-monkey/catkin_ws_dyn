@@ -26,6 +26,10 @@ namespace ego_planner
 
     // 初始化性能指标变量
     resetMetrics();
+    current_goal_id_ = 0;  // 初始化目标点 ID
+
+    // 初始化性能日志记录器
+    perf_logger_.init(nh);
 
     nh.param("fsm/waypoint_num", waypoint_num_, -1);
     for (int i = 0; i < waypoint_num_; i++)
@@ -64,6 +68,7 @@ namespace ego_planner
     data_disp_pub_ = nh.advertise<traj_utils::DataDisp>("planning/data_display", 100);
     heartbeat_pub_ = nh.advertise<std_msgs::Empty>("planning/heartbeat", 10);
     ground_height_pub_ = nh.advertise<std_msgs::Float64>("/ground_height_measurement", 10);
+    fsm_state_pub_ = nh.advertise<std_msgs::Int32>("planning/fsm_state", 10);  // FSM 状态话题
 
     if (target_type_ == TARGET_TYPE::MANUAL_TARGET)
     {
@@ -92,6 +97,11 @@ namespace ego_planner
     exec_timer_.stop(); // To avoid blockage
     std_msgs::Empty heartbeat_msg;
     heartbeat_pub_.publish(heartbeat_msg);
+
+    // 发布 FSM 状态 (0=INIT, 1=WAIT_TARGET, 2=GEN_NEW_TRAJ, 3=REPLAN_TRAJ, 4=EXEC_TRAJ, 5=EMERGENCY_STOP, 6=SEQUENTIAL_START)
+    std_msgs::Int32 fsm_state_msg;
+    fsm_state_msg.data = static_cast<int>(exec_state_);
+    fsm_state_pub_.publish(fsm_state_msg);
 
     static int fsm_num = 0;
     fsm_num++;
@@ -202,6 +212,12 @@ namespace ego_planner
                (wpt_id_ < waypoint_num_ - 1) &&
                (final_goal_ - pos).norm() < no_replan_thresh_) // case 2: assign the next waypoint
       {
+        // 记录当前目标到达到性能日志 (中间航点)
+        if (enable_perf_metrics_)
+        {
+          perf_logger_.goalReached(current_goal_id_);
+        }
+        
         wpt_id_++;
         planNextWaypoint(wps_[wpt_id_]);
       }
@@ -209,6 +225,12 @@ namespace ego_planner
       {
         have_target_ = false;
         have_trigger_ = false;
+
+        /* 记录目标到达到性能日志 */
+        if (enable_perf_metrics_)
+        {
+          perf_logger_.goalReached(current_goal_id_);
+        }
 
         /* 输出性能指标汇总 */
         if (enable_perf_metrics_)
@@ -218,6 +240,15 @@ namespace ego_planner
 
         if (target_type_ == TARGET_TYPE::PRESET_TARGET)
         {
+          // Check if all goals completed
+          if (wpt_id_ >= waypoint_num_ - 1)
+          {
+            // All preset waypoints completed
+            if (enable_perf_metrics_)
+            {
+              perf_logger_.allGoalsCompleted();
+            }
+          }
           // prepare for next round
           wpt_id_ = 0;
           planNextWaypoint(wps_[wpt_id_]);
@@ -469,6 +500,22 @@ namespace ego_planner
 
     have_new_target_ = false;
 
+    // 记录本次规划到 CSV 日志
+    if (enable_perf_metrics_)
+    {
+      double planning_time_ms = planner_manager_->getLastPlanTime() * 1000.0;
+      double avg_jerk_ea = 0.0;
+      double traj_duration = 0.0;
+      
+      if (plan_success)
+      {
+        traj_duration = planner_manager_->traj_.local_traj.duration;
+        avg_jerk_ea = computeAvgJerkEA(traj_duration);
+      }
+      
+      perf_logger_.logReplan(planning_time_ms, avg_jerk_ea, traj_duration, plan_success);
+    }
+
     if (plan_success)
     {
       /* 记录规划时间用于计算 tplan 指标 */
@@ -558,6 +605,13 @@ namespace ego_planner
     if (success)
     {
       final_goal_ = next_wp;
+
+      // 记录新目标点到性能日志
+      if (enable_perf_metrics_)
+      {
+        current_goal_id_++;
+        perf_logger_.startNewGoal(current_goal_id_, next_wp);
+      }
 
       /*** display ***/
       constexpr double step_size_t = 0.1;
@@ -962,6 +1016,28 @@ namespace ego_planner
 
     // 重置指标以便下一次任务
     resetMetrics();
+  }
+
+  double EGOReplanFSM::computeAvgJerkEA(double duration, int sample_count)
+  {
+    if (planner_manager_->traj_.local_traj.traj_id <= 0 || duration <= 0)
+      return 0.0;
+    
+    auto& traj = planner_manager_->traj_.local_traj.traj;
+    double sum = 0.0;
+    double dt = duration / sample_count;
+    
+    for (int i = 0; i < sample_count; i++)
+    {
+      double t = i * dt;
+      if (t < duration)
+      {
+        Eigen::Vector3d jer = traj.getJer(t);
+        sum += fabs(jer(0)) + fabs(jer(1)) + fabs(jer(2));
+      }
+    }
+    
+    return sum / sample_count;
   }
 
 } // namespace ego_planner

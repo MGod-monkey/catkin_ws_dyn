@@ -9,6 +9,7 @@
 #include <ros/ros.h>
 #include <std_msgs/Empty.h>
 #include <std_msgs/Float64.h>
+#include <std_msgs/Int32.h>
 #include <vector>
 #include <visualization_msgs/Marker.h>
 #include <obj_state_msgs/ObjectsStates.h>
@@ -19,6 +20,7 @@
 #include <quadrotor_msgs/GoalSet.h>
 #include <traj_utils/DataDisp.h>
 #include <plan_manage/planner_manager.h>
+#include <plan_manage/performance_logger.h>
 #include <traj_utils/planning_visualization.h>
 #include <traj_utils/PolyTraj.h>
 #include <traj_utils/MINCOTraj.h>
@@ -90,6 +92,7 @@ namespace ego_planner
     ros::Timer exec_timer_, safety_timer_;
     ros::Subscriber waypoint_sub_, odom_sub_, trigger_sub_, broadcast_ploytraj_sub_, mandatory_stop_sub_, obj_sub_;
     ros::Publisher poly_traj_pub_, data_disp_pub_, broadcast_ploytraj_pub_, heartbeat_pub_, ground_height_pub_;
+    ros::Publisher fsm_state_pub_;  // FSM 状态发布器
 
     /* state machine functions */
     void execFSMCallback(const ros::TimerEvent &e);
@@ -134,6 +137,11 @@ namespace ego_planner
 
     void resetMetrics();                 // 重置所有指标
     void printMetrics();                 // 输出性能指标汇总
+
+    /* ---------- performance logger (CSV output) ---------- */
+    PerformanceLogger perf_logger_;      // 性能日志记录器
+    int current_goal_id_;                // 当前目标点 ID
+    double computeAvgJerkEA(double duration, int sample_count = 100);  // 计算轨迹平均 jerk
   };
 
 } // namespace ego_planner

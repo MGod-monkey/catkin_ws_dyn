@@ -1,0 +1,37 @@
+# World to PCD Converter Configuration
+# Configuration file for extracting static obstacles from Gazebo world files
+
+# Model name prefixes to identify as static obstacles
+# Models with names starting with these prefixes will be processed (if also static)
+static_model_prefixes:
+  - "box_"
+  - "cylinder_"
+  - "corridor"
+  - "corrior" # Handle typo in some world files
+  - "wall_"
+  - "Wall"
+  - "pillar_" # Pillars in corridor worlds
+  - "oak_tree_"
+  - "pine_tree"
+  - "pine_tree_"
+
+# Model name prefixes to EXCLUDE (dynamic objects)
+# Models with names starting with these prefixes will be skipped
+excluded_model_prefixes:
+  - "dynamic_"
+  - "person_"
+  - "sphere_"
+  - "actor_"
+
+# Models to exclude from processing (exact match)
+excluded_models:
+  - "ground_plane"
+  - "sun"
+
+# Point cloud sampling resolution (meters)
+# Smaller values generate denser point clouds
+point_resolution: 0.1
+
+# Default output directory for PCD files
+# "default" means same directory as the world file
+output_directory: "/home/laohanba/catkin_ws_dyn/src/planner/plan_manage/maps"

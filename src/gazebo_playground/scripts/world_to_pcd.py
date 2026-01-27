@@ -1,0 +1,332 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""
+World to PCD Converter
+
+This script parses Gazebo .world files (SDF format) and extracts static obstacles
+to generate PCD (Point Cloud Data) files.
+
+Usage:
+    python world_to_pcd.py --world <path_to_world_file> [--config <config_file>] [--output <output_pcd_path>]
+
+Example:
+    python world_to_pcd.py --world ../worlds/corridor/corridor_dy_2.world --output /tmp/corridor.pcd
+"""
+
+import argparse
+import os
+import yaml
+import numpy as np
+import xml.etree.ElementTree as ET
+from pathlib import Path
+import math
+
+
+class WorldToPcdConverter:
+    def __init__(self, config):
+        self.config = config
+        self.static_model_prefixes = config.get('static_model_prefixes', ['box_', 'cylinder_', 'corridor'])
+        self.excluded_model_prefixes = config.get('excluded_model_prefixes', ['dynamic_', 'person_', 'sphere_'])
+        self.excluded_models = config.get('excluded_models', ['ground_plane', 'sun'])
+        self.point_resolution = config.get('point_resolution', 0.1)
+        self.output_directory = config.get('output_directory', 'default')
+        self.use_state_positions = config.get('use_state_positions', True)  # Use <state> section positions
+        self.processed_models = set()
+        self.state_poses = {}  # Cache for state section poses
+        
+    def parse_world_file(self, world_path):
+        """Parse the .world file and extract static obstacle geometries."""
+        tree = ET.parse(world_path)
+        root = tree.getroot()
+        
+        points = []
+        self.processed_models.clear()
+        self.state_poses.clear()
+        
+        # Find the world element
+        world = root.find('.//world')
+        if world is None:
+            world = root
+        
+        # First, parse the <state> section to get actual positions
+        if self.use_state_positions:
+            self._parse_state_section(world)
+        
+        # Process models that are direct children of world, NOT inside <state>
+        for child in world:
+            if child.tag == 'model':
+                model_points = self._process_model(child)
+                points.extend(model_points)
+        
+        return np.array(points) if points else np.array([])
+    
+    def _parse_state_section(self, world):
+        """Parse the <state> section to extract actual model/link positions."""
+        state = world.find('state')
+        if state is None:
+            return
+        
+        for model in state.findall('model'):
+            model_name = model.get('name', '')
+            model_pose = self._parse_pose(model.find('pose'))
+            
+            # Store model pose
+            self.state_poses[model_name] = {
+                'pose': model_pose,
+                'links': {}
+            }
+            
+            # Store link poses (these are ABSOLUTE positions in <state> section)
+            for link in model.findall('link'):
+                link_name = link.get('name', '')
+                link_pose = self._parse_pose(link.find('pose'))
+                self.state_poses[model_name]['links'][link_name] = link_pose
+    
+    def _process_model(self, model):
+        """Process a single model and return its points."""
+        points = []
+        model_name = model.get('name', '')
+        
+        # Skip if already processed
+        if model_name in self.processed_models:
+            return points
+        
+        # Skip excluded models
+        if model_name in self.excluded_models:
+            return points
+        
+        # Skip excluded prefixes (dynamic objects)
+        if any(model_name.startswith(prefix) for prefix in self.excluded_model_prefixes):
+            print(f"Skipping dynamic model: {model_name}")
+            return points
+        
+        # Check if model is static
+        is_static = False
+        static_elem = model.find('static')
+        if static_elem is not None and static_elem.text in ['1', 'true', 'True']:
+            is_static = True
+        
+        # Check if model matches our static prefixes
+        matches_prefix = any(model_name.startswith(prefix) for prefix in self.static_model_prefixes)
+        
+        if not (is_static and matches_prefix):
+            return points
+            
+        print(f"Processing model: {model_name}")
+        self.processed_models.add(model_name)
+        
+        # Get model pose - prefer state section if available
+        if self.use_state_positions and model_name in self.state_poses:
+            model_pose = self.state_poses[model_name]['pose']
+            print(f"  Using state position: {model_pose[:3]}")
+        else:
+            model_pose = self._parse_pose(model.find('pose'))
+        
+        # Process all links in the model
+        for link in model.findall('link'):
+            link_name = link.get('name', '')
+            
+            # Get link pose - prefer state section if available (ABSOLUTE in state)
+            use_absolute_link_pose = False
+            if self.use_state_positions and model_name in self.state_poses:
+                if link_name in self.state_poses[model_name]['links']:
+                    # State section contains ABSOLUTE link positions
+                    link_absolute_pose = self.state_poses[model_name]['links'][link_name]
+                    use_absolute_link_pose = True
+            
+            if use_absolute_link_pose:
+                # Use absolute position from state section directly
+                combined_pose = link_absolute_pose
+            else:
+                # Combine model pose and relative link pose
+                link_pose = self._parse_pose(link.find('pose'))
+                combined_pose = self._combine_poses(model_pose, link_pose)
+            
+            # Process collision geometries
+            for collision in link.findall('collision'):
+                geom_pose = self._parse_pose(collision.find('pose'))
+                # Combine with link pose (collision pose is always relative to link)
+                final_pose = self._combine_poses(combined_pose, geom_pose)
+                
+                geometry = collision.find('geometry')
+                if geometry is None:
+                    continue
+                
+                # Extract box geometry
+                box = geometry.find('box')
+                if box is not None:
+                    size_elem = box.find('size')
+                    if size_elem is not None and size_elem.text:
+                        size = [float(x) for x in size_elem.text.split()]
+                        if len(size) == 3:
+                            box_points = self._generate_box_points(size, final_pose)
+                            points.extend(box_points)
+                            continue
+                
+                # Extract cylinder geometry
+                cylinder = geometry.find('cylinder')
+                if cylinder is not None:
+                    radius_elem = cylinder.find('radius')
+                    length_elem = cylinder.find('length')
+                    if radius_elem is not None and length_elem is not None:
+                        radius = float(radius_elem.text)
+                        length = float(length_elem.text)
+                        cylinder_points = self._generate_cylinder_points(radius, length, final_pose)
+                        points.extend(cylinder_points)
+                        continue
+        
+        return points
+    
+    def _parse_pose(self, pose_elem):
+        """Parse a pose element and return (x, y, z, roll, pitch, yaw)."""
+        if pose_elem is None or pose_elem.text is None:
+            return (0, 0, 0, 0, 0, 0)
+        values = [float(x) for x in pose_elem.text.split()]
+        if len(values) >= 6:
+            return tuple(values[:6])
+        elif len(values) >= 3:
+            return tuple(values[:3]) + (0, 0, 0)
+        return (0, 0, 0, 0, 0, 0)
+    
+    def _combine_poses(self, parent_pose, child_pose):
+        """Combine parent and child poses with rotation transformation."""
+        px, py, pz, pr, pp, pyw = parent_pose
+        cx, cy, cz, cr, cp, cyw = child_pose
+        
+        # Apply parent yaw rotation to child position
+        cos_yaw = math.cos(pyw)
+        sin_yaw = math.sin(pyw)
+        
+        rotated_cx = cx * cos_yaw - cy * sin_yaw
+        rotated_cy = cx * sin_yaw + cy * cos_yaw
+        
+        return (px + rotated_cx, py + rotated_cy, pz + cz, pr + cr, pp + cp, pyw + cyw)
+    
+    def _generate_box_points(self, size, pose):
+        """Generate point cloud for a box obstacle."""
+        points = []
+        x, y, z, roll, pitch, yaw = pose
+        width, depth, height = size
+        
+        cos_yaw = math.cos(yaw)
+        sin_yaw = math.sin(yaw)
+        
+        # Generate points with the specified resolution
+        for lx in np.arange(-width/2.0, width/2.0 + self.point_resolution, step=self.point_resolution):
+            for ly in np.arange(-depth/2.0, depth/2.0 + self.point_resolution, step=self.point_resolution):
+                for lz in np.arange(-height/2.0, height/2.0 + self.point_resolution, step=self.point_resolution):
+                    # Apply yaw rotation
+                    rotated_x = lx * cos_yaw - ly * sin_yaw
+                    rotated_y = lx * sin_yaw + ly * cos_yaw
+                    
+                    px = x + rotated_x
+                    py = y + rotated_y
+                    pz = z + lz
+                    points.append([px, py, pz])
+        
+        return points
+    
+    def _generate_cylinder_points(self, radius, length, pose):
+        """Generate point cloud for a cylinder obstacle."""
+        points = []
+        x, y, z, roll, pitch, yaw = pose
+        
+        start_z = z - length / 2.0
+        end_z = z + length / 2.0
+        
+        for px in np.arange(x - radius, x + radius + self.point_resolution, step=self.point_resolution):
+            for py in np.arange(y - radius, y + radius + self.point_resolution, step=self.point_resolution):
+                dist = math.sqrt((px - x) ** 2 + (py - y) ** 2)
+                if dist <= radius:
+                    for pz in np.arange(start_z, end_z + self.point_resolution, step=self.point_resolution):
+                        points.append([px, py, pz])
+        
+        return points
+    
+    def create_pcd(self, points, filename):
+        """Write points to PCD file format."""
+        if len(points) == 0:
+            print("Warning: No points to write!")
+            return False
+            
+        header = (
+            "# .PCD v0.7 - Point Cloud Data file format\n"
+            "VERSION 0.7\n"
+            "FIELDS x y z\n"
+            "SIZE 4 4 4\n"
+            "TYPE F F F\n"
+            "COUNT 1 1 1\n"
+            f"WIDTH {len(points)}\n"
+            "HEIGHT 1\n"
+            "VIEWPOINT 0 0 0 1 0 0 0\n"
+            f"POINTS {len(points)}\n"
+            "DATA ascii\n"
+        )
+
+        with open(filename, 'w') as file:
+            file.write(header)
+            for point in points:
+                file.write(f"{point[0]:.4f} {point[1]:.4f} {point[2]:.4f}\n")
+        
+        print(f"PCD file saved: {filename}")
+        print(f"Total points: {len(points)}")
+        return True
+    
+    def convert(self, world_path, output_path=None):
+        """Convert world file to PCD."""
+        print(f"Parsing world file: {world_path}")
+        points = self.parse_world_file(world_path)
+        
+        if len(points) == 0:
+            print("No static obstacles found in the world file.")
+            return False
+        
+        if output_path is None:
+            if self.output_directory == 'default':
+                world_dir = os.path.dirname(world_path)
+                world_name = os.path.splitext(os.path.basename(world_path))[0]
+                output_path = os.path.join(world_dir, f"{world_name}.pcd")
+            else:
+                world_name = os.path.splitext(os.path.basename(world_path))[0]
+                output_path = os.path.join(self.output_directory, f"{world_name}.pcd")
+        
+        os.makedirs(os.path.dirname(output_path) if os.path.dirname(output_path) else '.', exist_ok=True)
+        
+        return self.create_pcd(points, output_path)
+
+
+def load_config(config_path):
+    """Load configuration from YAML file."""
+    if config_path and os.path.exists(config_path):
+        with open(config_path, 'r') as f:
+            return yaml.safe_load(f)
+    return {}
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='Convert Gazebo .world files to PCD point cloud files'
+    )
+    parser.add_argument('--world', '-w', required=True, help='Path to the .world file')
+    parser.add_argument('--config', '-c', default=None, help='Path to YAML configuration file')
+    parser.add_argument('--output', '-o', default=None, help='Output PCD file path')
+    
+    args = parser.parse_args()
+    
+    if args.config is None:
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        default_config = os.path.join(script_dir, 'world_to_pcd_config.yaml')
+        if os.path.exists(default_config):
+            args.config = default_config
+    
+    config = load_config(args.config)
+    print(f"Config: {config}")
+    
+    converter = WorldToPcdConverter(config)
+    success = converter.convert(args.world, args.output)
+    
+    return 0 if success else 1
+
+
+if __name__ == "__main__":
+    exit(main())

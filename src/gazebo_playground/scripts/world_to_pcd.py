@@ -34,6 +34,14 @@ class WorldToPcdConverter:
         self.processed_models = set()
         self.state_poses = {}  # Cache for state section poses
         
+        # Mesh approximations for models without explicit geometry
+        self.mesh_approximations = config.get('mesh_approximations', {
+            'pine_tree': {'type': 'cylinder', 'radius': 0.3, 'height': 6.0},
+            'oak_tree': {'type': 'cylinder', 'radius': 0.5, 'height': 5.0},
+            'tree': {'type': 'cylinder', 'radius': 0.4, 'height': 5.0}
+        })
+        self.use_visual_geometry = config.get('use_visual_geometry', True)
+        
     def parse_world_file(self, world_path):
         """Parse the .world file and extract static obstacle geometries."""
         tree = ET.parse(world_path)
@@ -143,6 +151,7 @@ class WorldToPcdConverter:
                 combined_pose = self._combine_poses(model_pose, link_pose)
             
             # Process collision geometries
+            has_geometry = False
             for collision in link.findall('collision'):
                 geom_pose = self._parse_pose(collision.find('pose'))
                 # Combine with link pose (collision pose is always relative to link)
@@ -161,6 +170,7 @@ class WorldToPcdConverter:
                         if len(size) == 3:
                             box_points = self._generate_box_points(size, final_pose)
                             points.extend(box_points)
+                            has_geometry = True
                             continue
                 
                 # Extract cylinder geometry
@@ -173,9 +183,102 @@ class WorldToPcdConverter:
                         length = float(length_elem.text)
                         cylinder_points = self._generate_cylinder_points(radius, length, final_pose)
                         points.extend(cylinder_points)
+                        has_geometry = True
                         continue
+                
+                # Check for mesh geometry (approximate)
+                mesh = geometry.find('mesh')
+                if mesh is not None:
+                    # Try to infer dimensions from mesh or use defaults
+                    mesh_points = self._generate_mesh_approximation(model_name, combined_pose)
+                    if mesh_points:
+                        points.extend(mesh_points)
+                        has_geometry = True
+                        print(f"  Generated approximate geometry for collision mesh")
+                        continue
+            
+            # Also check visual geometry if no collision geometry found and enabled
+            if not has_geometry and self.use_visual_geometry:
+                for visual in link.findall('visual'):
+                    geom_pose = self._parse_pose(visual.find('pose'))
+                    final_pose = self._combine_poses(combined_pose, geom_pose)
+                    
+                    geometry = visual.find('geometry')
+                    if geometry is None:
+                        continue
+                    
+                    # Extract box from visual
+                    box = geometry.find('box')
+                    if box is not None:
+                        size_elem = box.find('size')
+                        if size_elem is not None and size_elem.text:
+                            size = [float(x) for x in size_elem.text.split()]
+                            if len(size) == 3:
+                                box_points = self._generate_box_points(size, final_pose)
+                                points.extend(box_points)
+                                has_geometry = True
+                                print(f"  Using visual geometry (box)")
+                                continue
+                    
+                    # Extract cylinder from visual
+                    cylinder = geometry.find('cylinder')
+                    if cylinder is not None:
+                        radius_elem = cylinder.find('radius')
+                        length_elem = cylinder.find('length')
+                        if radius_elem is not None and length_elem is not None:
+                            radius = float(radius_elem.text)
+                            length = float(length_elem.text)
+                            cylinder_points = self._generate_cylinder_points(radius, length, final_pose)
+                            points.extend(cylinder_points)
+                            has_geometry = True
+                            print(f"  Using visual geometry (cylinder)")
+                            continue
+                    
+                    # Check for mesh in visual
+                    mesh = geometry.find('mesh')
+                    if mesh is not None:
+                        mesh_points = self._generate_mesh_approximation(model_name, combined_pose)
+                        if mesh_points:
+                            points.extend(mesh_points)
+                            has_geometry = True
+                            print(f"  Generated approximate geometry for visual mesh")
+                            continue
+        
+        # If no geometry found at all, try to generate default geometry based on model name
+        if not points:
+            default_points = self._generate_mesh_approximation(model_name, model_pose)
+            if default_points:
+                points.extend(default_points)
+                print(f"  Using default mesh approximation")
         
         return points
+    
+    def _generate_mesh_approximation(self, model_name, pose):
+        """Generate approximate geometry for mesh models based on config."""
+        for key, params in self.mesh_approximations.items():
+            if key in model_name.lower():
+                geom_type = params.get('type', 'cylinder')
+                
+                if geom_type == 'cylinder':
+                    radius = params.get('radius', 0.4)
+                    height = params.get('height', 5.0)
+                    # Adjust pose to place cylinder on ground (z at half height)
+                    x, y, z, roll, pitch, yaw = pose
+                    adjusted_pose = (x, y, height / 2.0, roll, pitch, yaw)
+                    return self._generate_cylinder_points(radius, height, adjusted_pose)
+                
+                elif geom_type == 'box':
+                    size = params.get('size', [1.0, 1.0, 1.0])
+                    # Adjust pose to place box on ground (z at half height)
+                    x, y, z, roll, pitch, yaw = pose
+                    # Only adjust Z if it's very close to 0, otherwise assume pose is already center
+                    # For debris on ground, pose usually is center of mass, so we might not need adjustment
+                    # But if we assume pose is at bottom (standard for some), we need to shift up.
+                    # Gazebo 'state' usually gives CoM/Origin. Let's assume Origin.
+                    # For safety, let's just use the pose as center.
+                    return self._generate_box_points(size, pose)
+                    
+        return []
     
     def _parse_pose(self, pose_elem):
         """Parse a pose element and return (x, y, z, roll, pitch, yaw)."""

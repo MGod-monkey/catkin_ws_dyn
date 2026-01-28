@@ -11,6 +11,8 @@ static_model_prefixes:
   - "wall_"
   - "Wall"
   - "pillar_" # Pillars in corridor worlds
+  - "tunnel_" # Tunnel walls/pillars
+  - "debris_" # Stones/debris on ground
   - "oak_tree_"
   - "pine_tree"
   - "pine_tree_"
@@ -27,6 +29,25 @@ excluded_model_prefixes:
 excluded_models:
   - "ground_plane"
   - "sun"
+
+# Approximate geometry for models with Mesh collision (which cannot be read directly)
+# Keys are substrings to match in model name
+mesh_approximations:
+  "pine_tree":
+    type: "cylinder"
+    radius: 0.3
+    height: 6.0
+  "oak_tree":
+    type: "cylinder"
+    radius: 0.5
+    height: 5.0
+  "tree":
+    type: "cylinder"
+    radius: 0.4
+    height: 5.0
+  "debris":
+    type: "box"
+    size: [0.5, 0.5, 0.5]
 
 # Point cloud sampling resolution (meters)
 # Smaller values generate denser point clouds

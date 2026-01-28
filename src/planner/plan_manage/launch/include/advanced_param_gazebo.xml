@@ -33,6 +33,9 @@
     <arg name="flight_type"/>
     <arg name="use_multitopology_trajs"/>
     <arg name="drone_id"/>
+    <!-- prebuilt PCD map -->
+    <arg name="use_prebuilt_map"/>
+    <arg name="prebuilt_map_path"/>
     <!-- main node -->
     <!-- <node pkg="ego_planner" name="ego_planner_node" type="ego_planner_node" output="screen" launch-prefix="valgrind"> -->
     <node pkg="ego_planner" name="drone_$(arg drone_id)_ego_planner_node" type="ego_planner_node" output="screen">
@@ -120,8 +123,8 @@
         <param name="grid_map/enable_dyn_obj_fov_filter" value="true"/>  <!-- Enable FOV filter for dynamic obstacle removal -->
         <param name="grid_map/dyn_obj_fov" value="1.57"/>  <!-- FOV angle in radians (default: 90 degrees) -->
         <!-- prebuilt PCD map (set use_prebuilt_map to true and provide path to enable) -->
-        <param name="grid_map/use_prebuilt_map" value="false"/>
-        <param name="grid_map/prebuilt_map_path" value="$(find ego_planner)/maps/demo_map.pcd"/>
+        <param name="grid_map/use_prebuilt_map" value="$(arg use_prebuilt_map)"/>
+        <param name="grid_map/prebuilt_map_path" value="$(arg prebuilt_map_path)"/>
         <!-- planner manager -->
         <param name="manager/max_vel" value="$(arg max_vel)" type="double"/>
         <param name="manager/max_acc" value="$(arg max_acc)" type="double"/>

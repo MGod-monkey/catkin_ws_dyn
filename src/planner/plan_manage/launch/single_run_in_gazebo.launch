@@ -8,6 +8,9 @@
     <arg name="flight_type" default="1"/>
     <!-- 偏航角控制: false=动态偏航角(跟随运动方向), true=固定偏航角(保持初始方向) -->
     <arg name="use_fixed_yaw" default="false"/>
+    <!-- prebuilt PCD map settings -->
+    <arg name="use_prebuilt_map" default="false"/>
+    <arg name="prebuilt_map_path" default=""/>
     <!--航点数量-->
     <arg name="point_num" default="5"/>
     <arg name="target0_x" default="12.0"/>
@@ -77,6 +80,9 @@
         <arg name="point4_x" value="$(arg target4_x)" />
         <arg name="point4_y" value="$(arg target4_y)" />
         <arg name="point4_z" value="$(arg target4_z)" />
+        <!-- prebuilt PCD map -->
+        <arg name="use_prebuilt_map" value="$(arg use_prebuilt_map)" />
+        <arg name="prebuilt_map_path" value="$(arg prebuilt_map_path)" />
     </include>
     <!-- trajectory server -->
     <node pkg="ego_planner" name="drone_$(arg drone_id)_traj_server" type="traj_server" output="screen">

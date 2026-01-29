@@ -254,28 +254,63 @@ class WorldToPcdConverter:
         return points
     
     def _generate_mesh_approximation(self, model_name, pose):
-        """Generate approximate geometry for mesh models based on config."""
+        """Generate approximate geometry for mesh models based on config.
+        
+        Supports:
+        - cylinder: Simple cylinder (trunk only)
+        - box: Simple box
+        - cone: Cone shape
+        - composite: Trunk (cylinder) + Canopy (cone) for realistic tree representation
+        """
         for key, params in self.mesh_approximations.items():
             if key in model_name.lower():
                 geom_type = params.get('type', 'cylinder')
+                x, y, z, roll, pitch, yaw = pose
                 
-                if geom_type == 'cylinder':
+                if geom_type == 'composite':
+                    # Composite geometry: trunk (cylinder) + canopy (cone)
+                    points = []
+                    
+                    # Generate trunk (cylinder)
+                    trunk_params = params.get('trunk', {})
+                    trunk_radius = trunk_params.get('radius', 0.4)
+                    trunk_height = trunk_params.get('height', 2.5)
+                    trunk_pose = (x, y, trunk_height / 2.0, roll, pitch, yaw)
+                    trunk_points = self._generate_cylinder_points(trunk_radius, trunk_height, trunk_pose)
+                    points.extend(trunk_points)
+                    print(f"  Generated trunk: radius={trunk_radius}, height={trunk_height}")
+                    
+                    # Generate canopy (cone)
+                    canopy_params = params.get('canopy', {})
+                    bottom_radius = canopy_params.get('bottom_radius', 2.0)
+                    top_radius = canopy_params.get('top_radius', 0.2)
+                    canopy_height = canopy_params.get('height', 4.0)
+                    start_height = canopy_params.get('start_height', 1.5)
+                    # Canopy center is at start_height + canopy_height/2
+                    canopy_center_z = start_height + canopy_height / 2.0
+                    canopy_pose = (x, y, canopy_center_z, roll, pitch, yaw)
+                    canopy_points = self._generate_cone_points(bottom_radius, top_radius, canopy_height, canopy_pose)
+                    points.extend(canopy_points)
+                    print(f"  Generated canopy: bottom_r={bottom_radius}, top_r={top_radius}, height={canopy_height}, start_z={start_height}")
+                    
+                    return points
+                
+                elif geom_type == 'cylinder':
                     radius = params.get('radius', 0.4)
                     height = params.get('height', 5.0)
                     # Adjust pose to place cylinder on ground (z at half height)
-                    x, y, z, roll, pitch, yaw = pose
                     adjusted_pose = (x, y, height / 2.0, roll, pitch, yaw)
                     return self._generate_cylinder_points(radius, height, adjusted_pose)
                 
+                elif geom_type == 'cone':
+                    bottom_radius = params.get('bottom_radius', 1.0)
+                    top_radius = params.get('top_radius', 0.1)
+                    height = params.get('height', 3.0)
+                    adjusted_pose = (x, y, height / 2.0, roll, pitch, yaw)
+                    return self._generate_cone_points(bottom_radius, top_radius, height, adjusted_pose)
+                
                 elif geom_type == 'box':
                     size = params.get('size', [1.0, 1.0, 1.0])
-                    # Adjust pose to place box on ground (z at half height)
-                    x, y, z, roll, pitch, yaw = pose
-                    # Only adjust Z if it's very close to 0, otherwise assume pose is already center
-                    # For debris on ground, pose usually is center of mass, so we might not need adjustment
-                    # But if we assume pose is at bottom (standard for some), we need to shift up.
-                    # Gazebo 'state' usually gives CoM/Origin. Let's assume Origin.
-                    # For safety, let's just use the pose as center.
                     return self._generate_box_points(size, pose)
                     
         return []
@@ -342,6 +377,45 @@ class WorldToPcdConverter:
                 dist = math.sqrt((px - x) ** 2 + (py - y) ** 2)
                 if dist <= radius:
                     for pz in np.arange(start_z, end_z + self.point_resolution, step=self.point_resolution):
+                        points.append([px, py, pz])
+        
+        return points
+    
+    def _generate_cone_points(self, bottom_radius, top_radius, height, pose):
+        """Generate point cloud for a cone/truncated cone obstacle.
+        
+        Args:
+            bottom_radius: Radius at the bottom of the cone
+            top_radius: Radius at the top of the cone (0 for pointed cone)
+            height: Height of the cone
+            pose: (x, y, z, roll, pitch, yaw) - z is the center height
+        
+        The cone starts at z - height/2 with bottom_radius and ends at
+        z + height/2 with top_radius.
+        """
+        points = []
+        x, y, z, roll, pitch, yaw = pose
+        
+        start_z = z - height / 2.0
+        end_z = z + height / 2.0
+        
+        # Generate points layer by layer from bottom to top
+        for pz in np.arange(start_z, end_z + self.point_resolution, step=self.point_resolution):
+            # Calculate radius at this height (linear interpolation)
+            t = (pz - start_z) / height if height > 0 else 0
+            t = max(0, min(1, t))  # Clamp to [0, 1]
+            current_radius = bottom_radius * (1 - t) + top_radius * t
+            
+            if current_radius < self.point_resolution:
+                # Very small radius, just add center point
+                points.append([x, y, pz])
+                continue
+            
+            # Generate points in a circular cross-section at this height
+            for px in np.arange(x - current_radius, x + current_radius + self.point_resolution, step=self.point_resolution):
+                for py in np.arange(y - current_radius, y + current_radius + self.point_resolution, step=self.point_resolution):
+                    dist = math.sqrt((px - x) ** 2 + (py - y) ** 2)
+                    if dist <= current_radius:
                         points.append([px, py, pz])
         
         return points

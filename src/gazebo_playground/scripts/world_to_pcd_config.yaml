@@ -32,26 +32,48 @@ excluded_models:
 
 # Approximate geometry for models with Mesh collision (which cannot be read directly)
 # Keys are substrings to match in model name
+# Supported types: "cylinder", "box", "cone", "composite"
+# Composite type combines trunk (cylinder) and canopy (cone) for trees
+# NOTE: Keep canopy small since ego-planner will inflate the point cloud
 mesh_approximations:
   "pine_tree":
-    type: "cylinder"
-    radius: 0.3
-    height: 6.0
+    type: "composite"
+    trunk:
+      radius: 0.25
+      height: 2.0 # Trunk height
+    canopy:
+      bottom_radius: 1.2 # Reduced cone base radius (ego-planner will inflate)
+      top_radius: 0.1 # Cone top radius (small for pointed cone)
+      height: 3.5 # Reduced cone height
+      start_height: 1.5 # Height where canopy starts (above ground)
   "oak_tree":
-    type: "cylinder"
-    radius: 0.5
-    height: 5.0
+    type: "composite"
+    trunk:
+      radius: 0.4
+      height: 2.5
+    canopy:
+      bottom_radius: 1.8 # Reduced (was 3.5)
+      top_radius: 0.3 # More rounded top
+      height: 3.0 # Reduced (was 4.5)
+      start_height: 2.0
   "tree":
-    type: "cylinder"
-    radius: 0.4
-    height: 5.0
+    type: "composite"
+    trunk:
+      radius: 0.3
+      height: 2.0
+    canopy:
+      bottom_radius: 1.0 # Reduced (was 2.0)
+      top_radius: 0.15
+      height: 2.5 # Reduced (was 4.0)
+      start_height: 1.5
   "debris":
     type: "box"
     size: [0.5, 0.5, 0.5]
 
 # Point cloud sampling resolution (meters)
-# Smaller values generate denser point clouds
-point_resolution: 0.1
+# Larger values generate sparser point clouds (faster but less precise)
+# Recommended: 0.2-0.3 for trees with ego-planner inflation
+point_resolution: 0.25
 
 # Default output directory for PCD files
 # "default" means same directory as the world file

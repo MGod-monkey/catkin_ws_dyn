@@ -10,6 +10,7 @@ target_obstacle:
     "actor",
     "dynamic_sphere",
     "dynamic_person",
+    "dynamic_stone",
   ]
 # odom_topic: "mavros/local_position/odom"
 odom_topic: "/mavros/local_position/odom"

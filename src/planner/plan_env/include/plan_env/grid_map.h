@@ -20,6 +20,7 @@
 #include <pcl_conversions/pcl_conversions.h>
 #include <pcl/io/pcd_io.h>
 #include <pcl/common/common.h>
+#include <pcl/kdtree/kdtree_flann.h>
 
 #include <message_filters/subscriber.h>
 #include <message_filters/sync_policies/approximate_time.h>
@@ -253,6 +254,10 @@ private:
   bool use_prebuilt_map_;
   string prebuilt_map_path_;
   pcl::PointCloud<pcl::PointXYZ>::Ptr prebuilt_cloud_;
+  pcl::KdTreeFLANN<pcl::PointXYZ>::Ptr prebuilt_kdtree_;  // KD-tree for fast spatial lookup
+  sensor_msgs::PointCloud2 prebuilt_map_vis_msg_;  // Cached inflated visualization message
+  sensor_msgs::PointCloud2 prebuilt_occ_vis_msg_;  // Cached occupancy visualization message
+  bool prebuilt_map_vis_ready_;  // Flag to indicate visualization is ready
 
   void loadPrebuiltMap();
   void initPrebuiltMapBuffer();  // Populate occupancy buffer from PCD

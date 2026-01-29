@@ -95,6 +95,7 @@ void GridMap::initMap(ros::NodeHandle &nh)
   // Read prebuilt map config FIRST to decide whether to init depth subscribers
   node_.param("grid_map/use_prebuilt_map", use_prebuilt_map_, false);
   node_.param("grid_map/prebuilt_map_path", prebuilt_map_path_, string(""));
+  prebuilt_map_vis_ready_ = false;  // Initialize visualization cache flag
 
   /* init callback */
   // Only subscribe to depth/cloud topics if NOT using prebuilt map
@@ -139,7 +140,9 @@ void GridMap::initMap(ros::NodeHandle &nh)
     ROS_INFO("[GridMap] Prebuilt map mode: depth subscribers DISABLED");
   }
 
-  vis_timer_ = node_.createTimer(ros::Duration(0.125), &GridMap::visCallback, this);
+  // Visualization timer - use lower frequency for prebuilt map mode since map is static
+  double vis_interval = use_prebuilt_map_ ? 0.5 : 0.125;  // 2Hz for prebuilt, 8Hz for real-time
+  vis_timer_ = node_.createTimer(ros::Duration(vis_interval), &GridMap::visCallback, this);
 
   map_pub_ = node_.advertise<sensor_msgs::PointCloud2>("grid_map/occupancy", 10);
   map_inf_pub_ = node_.advertise<sensor_msgs::PointCloud2>("grid_map/occupancy_inflate", 10);
@@ -241,6 +244,58 @@ void GridMap::initMap(ros::NodeHandle &nh)
 
       // Populate buffer with PCD points
       initPrebuiltMapBuffer();
+
+      // Build cached visualization point cloud from INFLATED buffer (one-time generation)
+      ROS_INFO("[GridMap] Building visualization cache from inflated buffer...");
+      pcl::PointCloud<pcl::PointXYZ> vis_cloud;
+      
+      // Iterate through the inflated buffer and add all occupied voxels
+      double lbz = mp_.enable_virtual_walll_ ? max(md_.ringbuffer_inf_lowbound3d_(2), mp_.virtual_ground_) : md_.ringbuffer_inf_lowbound3d_(2);
+      double ubz = mp_.enable_virtual_walll_ ? min(md_.ringbuffer_inf_upbound3d_(2), mp_.virtual_ceil_) : md_.ringbuffer_inf_upbound3d_(2);
+      
+      for (double xd = md_.ringbuffer_inf_lowbound3d_(0) + mp_.resolution_ / 2; xd < md_.ringbuffer_inf_upbound3d_(0); xd += mp_.resolution_)
+      {
+        for (double yd = md_.ringbuffer_inf_lowbound3d_(1) + mp_.resolution_ / 2; yd < md_.ringbuffer_inf_upbound3d_(1); yd += mp_.resolution_)
+        {
+          for (double zd = lbz + mp_.resolution_ / 2; zd < ubz; zd += mp_.resolution_)
+          {
+            Eigen::Vector3d pos(xd, yd, zd);
+            if (isInInfBuf(pos))
+            {
+              int inf_buf_idx = globalIdx2InfBufIdx(pos2GlobalIdx(pos));
+              if (md_.occupancy_buffer_inflate_[inf_buf_idx] > 0)
+              {
+                vis_cloud.push_back(pcl::PointXYZ(xd, yd, zd));
+              }
+            }
+          }
+        }
+      }
+      
+      vis_cloud.width = vis_cloud.points.size();
+      vis_cloud.height = 1;
+      vis_cloud.is_dense = true;
+      vis_cloud.header.frame_id = mp_.frame_id_;
+      pcl::toROSMsg(vis_cloud, prebuilt_map_vis_msg_);
+      
+      // Also build cached occupancy visualization (raw point cloud, no inflation)
+      pcl::PointCloud<pcl::PointXYZ> occ_cloud;
+      for (const auto &pt : *prebuilt_cloud_)
+      {
+        Eigen::Vector3d p3d(pt.x, pt.y, pt.z);
+        if (isInBuf(p3d))
+        {
+          occ_cloud.push_back(pt);
+        }
+      }
+      occ_cloud.width = occ_cloud.points.size();
+      occ_cloud.height = 1;
+      occ_cloud.is_dense = true;
+      occ_cloud.header.frame_id = mp_.frame_id_;
+      pcl::toROSMsg(occ_cloud, prebuilt_occ_vis_msg_);
+      
+      prebuilt_map_vis_ready_ = true;
+      ROS_INFO("[GridMap] Visualization cache built: %lu inflated voxels, %lu occupancy points", vis_cloud.points.size(), occ_cloud.points.size());
 
       ROS_INFO("[GridMap] Prebuilt map initialized at center (%.2f, %.2f, %.2f)",
                map_center.x(), map_center.y(), map_center.z());
@@ -965,6 +1020,13 @@ void GridMap::publishMap()
   if (map_pub_.getNumSubscribers() <= 0)
     return;
 
+  // For prebuilt map mode, directly publish cached occupancy visualization (much faster)
+  if (use_prebuilt_map_ && prebuilt_map_vis_ready_)
+  {
+    map_pub_.publish(prebuilt_occ_vis_msg_);
+    return;
+  }
+
   Eigen::Vector3d heading = (md_.camera_r_m_ * md_.cam2body_.block<3, 3>(0, 0).transpose()).block<3, 1>(0, 0);
   pcl::PointCloud<pcl::PointXYZ> cloud;
   double lbz = mp_.enable_virtual_walll_ ? max(md_.ringbuffer_lowbound3d_(2), mp_.virtual_ground_) : md_.ringbuffer_lowbound3d_(2);
@@ -997,6 +1059,13 @@ void GridMap::publishMapInflate()
 
   if (map_inf_pub_.getNumSubscribers() <= 0)
     return;
+
+  // For prebuilt map mode, directly publish cached visualization (much faster)
+  if (use_prebuilt_map_ && prebuilt_map_vis_ready_)
+  {
+    map_inf_pub_.publish(prebuilt_map_vis_msg_);
+    return;
+  }
 
   Eigen::Vector3d heading = (md_.camera_r_m_ * md_.cam2body_.block<3, 3>(0, 0).transpose()).block<3, 1>(0, 0);
   pcl::PointCloud<pcl::PointXYZ> cloud;
@@ -1234,6 +1303,11 @@ void GridMap::loadPrebuiltMap()
 
   ROS_INFO("[GridMap] Prebuilt map loaded with %lu points from: %s",
            prebuilt_cloud_->size(), prebuilt_map_path_.c_str());
+
+  // Build KD-tree for fast spatial lookup
+  prebuilt_kdtree_.reset(new pcl::KdTreeFLANN<pcl::PointXYZ>);
+  prebuilt_kdtree_->setInputCloud(prebuilt_cloud_);
+  ROS_INFO("[GridMap] KD-tree built for prebuilt map");
 }
 
 void GridMap::initPrebuiltMapBuffer()
@@ -1290,16 +1364,37 @@ void GridMap::initPrebuiltMapBuffer()
 
 void GridMap::applyPrebuiltMapToBuffer()
 {
-  if (!use_prebuilt_map_ || prebuilt_cloud_ == nullptr || prebuilt_cloud_->empty())
+  if (!use_prebuilt_map_ || prebuilt_cloud_ == nullptr || prebuilt_cloud_->empty() || prebuilt_kdtree_ == nullptr)
     return;
 
-  int applied_count = 0;
+  // Use KD-tree radius search to find points within the local update range
+  // This is much faster than iterating all points for large point clouds
+  pcl::PointXYZ search_point;
+  search_point.x = md_.camera_pos_(0);
+  search_point.y = md_.camera_pos_(1);
+  search_point.z = md_.camera_pos_(2);
 
-  for (const auto &pt : *prebuilt_cloud_)
+  // Search radius: use the maximum of local update range dimensions
+  float search_radius = std::max({mp_.local_update_range3d_(0), 
+                                   mp_.local_update_range3d_(1), 
+                                   mp_.local_update_range3d_(2)});
+
+  std::vector<int> point_indices;
+  std::vector<float> point_distances;
+
+  // Perform radius search around camera position
+  int num_found = prebuilt_kdtree_->radiusSearch(search_point, search_radius, point_indices, point_distances);
+
+  if (num_found == 0)
+    return;
+
+  // Only process points found within the search radius
+  for (int i = 0; i < num_found; ++i)
   {
+    const pcl::PointXYZ& pt = prebuilt_cloud_->points[point_indices[i]];
     Eigen::Vector3d p3d(pt.x, pt.y, pt.z);
 
-    // Skip if point is outside current buffer
+    // Skip if point is outside current buffer (double check)
     if (!isInBuf(p3d))
       continue;
 
@@ -1318,7 +1413,6 @@ void GridMap::applyPrebuiltMapToBuffer()
       {
         changeInfBuf(true, inf_buf_id, idx);
       }
-      applied_count++;
     }
   }
 }

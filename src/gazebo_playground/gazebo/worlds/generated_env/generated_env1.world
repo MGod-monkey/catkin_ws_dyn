@@ -1249,16 +1249,15 @@
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_cylinder_20_0.2_0.2_1.4'>
+                            <model name='dynamic_box_0_0.1_0.1_1.4'>
                             <static>true</static>
-                            <pose>-2.871955595338246 -8.452591759265463 0.6991107631301368 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>-2.871955595338246 -8.452591759265463 0.7676042069984927 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
-                                        <cylinder>
-                                            <radius>0.12415570400399184</radius>
-                                            <length>1.3982215262602735</length>
-                                        </cylinder>
+                                        <box>
+                                            <size>0.14831140800798367 0.13380508122583226 1.3982215262602735</size> <!-- Width, Depth, Height -->
+                                        </box>
                                     </geometry>
                                     <material>
                                         <ambient>1 0 0 1</ambient> <!-- Red color -->
@@ -1272,22 +1271,21 @@
                                 <loop>0</loop>
                                 <velocity>0.4162163859344126</velocity>
                                 <path>
-                                <waypoint>-2.871955595338246 -8.452591759265463 0.6991107631301368</waypoint>
-                                <waypoint>3.7622870025800896 8.689502300428973 0.6991107631301368</waypoint>
+                                <waypoint>-2.871955595338246 -8.452591759265463 0.7676042069984927</waypoint>
+                                <waypoint>3.7622870025800896 8.689502300428973 0.7088365626089008</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_cylinder_21_0.4_0.4_1.8'>
+                            <model name='dynamic_box_1_0.1_0.2_1.3'>
                             <static>true</static>
-                            <pose>-7.943390252900129 8.629940074070916 0.8919849305369237 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>8.629940074070916 -10.59516186634659 0.7165446317739964 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
-                                        <cylinder>
-                                            <radius>0.18571249175045673</radius>
-                                            <length>1.7839698610738475</length>
-                                        </cylinder>
+                                        <box>
+                                            <size>0.12346311283663879 0.15425041535237283 1.3389650827643782</size> <!-- Width, Depth, Height -->
+                                        </box>
                                     </geometry>
                                     <material>
                                         <ambient>1 0 0 1</ambient> <!-- Red color -->
@@ -1299,24 +1297,23 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.38474127069109454</velocity>
+                                <velocity>0.47142498350091344</velocity>
                                 <path>
-                                <waypoint>-7.943390252900129 8.629940074070916 0.8919849305369237</waypoint>
-                                <waypoint>-0.705098305966251 -9.219983968778752 0.8919849305369237</waypoint>
+                                <waypoint>8.629940074070916 -10.59516186634659 0.7165446317739964</waypoint>
+                                <waypoint>-9.219983968778752 -1.0305897280471825 0.7674787740164201</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_cylinder_22_0.3_0.3_1.1'>
+                            <model name='dynamic_box_2_0.2_0.2_1.1'>
                             <static>true</static>
-                            <pose>-9.348549336198126 -2.279145280873202 0.5439137832250003 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>2.7486647954476986 -10.318987436528529 0.6264315182322668 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
-                                        <cylinder>
-                                            <radius>0.1703217496467216</radius>
-                                            <length>1.0878275664500006</length>
-                                        </cylinder>
+                                        <box>
+                                            <size>0.18107471656971122 0.16420859800864337 1.0883816887933957</size> <!-- Width, Depth, Height -->
+                                        </box>
                                     </geometry>
                                     <material>
                                         <ambient>1 0 0 1</ambient> <!-- Red color -->
@@ -1328,24 +1325,23 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.421261626609017</velocity>
+                                <velocity>0.38100712265938996</velocity>
                                 <path>
-                                <waypoint>-9.348549336198126 -2.279145280873202 0.5439137832250003</waypoint>
-                                <waypoint>-4.294968238962794 -11.281192202286014 0.5439137832250003</waypoint>
+                                <waypoint>2.7486647954476986 -10.318987436528529 0.6264315182322668</waypoint>
+                                <waypoint>3.6821078667272857 5.4322191460280465 0.5978831445049368</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_cylinder_23_0.3_0.3_1.7'>
+                            <model name='dynamic_box_3_0.3_0.1_1.8'>
                             <static>true</static>
-                            <pose>-9.95253784515112 -6.686485288973467 0.8425104718491128 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>-11.281192202286014 5.6941018223154565 0.8946353465974402 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
-                                        <cylinder>
-                                            <radius>0.15596824058234482</radius>
-                                            <length>1.6850209436982255</length>
-                                        </cylinder>
+                                        <box>
+                                            <size>0.27343343182103985 0.10583804696978266 1.7673138015823802</size> <!-- Width, Depth, Height -->
+                                        </box>
                                     </geometry>
                                     <material>
                                         <ambient>1 0 0 1</ambient> <!-- Red color -->
@@ -1357,24 +1353,23 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.3324240521417666</velocity>
+                                <velocity>0.3206596310170277</velocity>
                                 <path>
-                                <waypoint>-9.95253784515112 -6.686485288973467 0.8425104718491128</waypoint>
-                                <waypoint>-5.639047239252431 -10.412412909193087 0.8425104718491128</waypoint>
+                                <waypoint>-11.281192202286014 5.6941018223154565 0.8946353465974402</waypoint>
+                                <waypoint>2.551395193082044 4.877219915213178 0.9471355330845596</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_cylinder_24_0.4_0.4_1.3'>
+                            <model name='dynamic_box_4_0.2_0.2_1.1'>
                             <static>true</static>
-                            <pose>6.562933066776733 -1.0461704318624 0.6397761168194139 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>-10.425483186961785 8.550628310946767 0.5775595772146216 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
-                                        <cylinder>
-                                            <radius>0.17510216488563984</radius>
-                                            <length>1.2795522336388279</length>
-                                        </cylinder>
+                                        <box>
+                                            <size>0.18659684125623616 0.20564681783570715 1.1226951022874765</size> <!-- Width, Depth, Height -->
+                                        </box>
                                     </geometry>
                                     <material>
                                         <ambient>1 0 0 1</ambient> <!-- Red color -->
@@ -1386,24 +1381,23 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.45629592004693226</velocity>
+                                <velocity>0.3399192284240229</velocity>
                                 <path>
-                                <waypoint>6.562933066776733 -1.0461704318624 0.6397761168194139</waypoint>
-                                <waypoint>-7.209692589117256 -1.6083790492516634 0.6397761168194139</waypoint>
+                                <waypoint>-10.425483186961785 8.550628310946767 0.5775595772146216</waypoint>
+                                <waypoint>1.4323777397627513 6.562933066776733 0.6069885076776449</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_cylinder_25_0.2_0.2_1.1'>
+                            <model name='dynamic_box_5_0.2_0.3_1.3'>
                             <static>true</static>
-                            <pose>0.5851154658532796 -9.182872939906627 0.5714319872230625 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>-3.613432990835163 6.755510405631874 0.7321296802705002 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
-                                        <cylinder>
-                                            <radius>0.10813695988533054</radius>
-                                            <length>1.142863974446125</length>
-                                        </cylinder>
+                                        <box>
+                                            <size>0.2381569552313059 0.2974697514147936 1.3140550307697207</size> <!-- Width, Depth, Height -->
+                                        </box>
                                     </geometry>
                                     <material>
                                         <ambient>1 0 0 1</ambient> <!-- Red color -->
@@ -1415,24 +1409,51 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.42257335062339846</velocity>
+                                <velocity>0.4756744990759988</velocity>
                                 <path>
-                                <waypoint>0.5851154658532796 -9.182872939906627 0.5714319872230625</waypoint>
-                                <waypoint>-10.87664748690747 11.297554626495188 0.5714319872230625</waypoint>
+                                <waypoint>-3.613432990835163 6.755510405631874 0.7321296802705002</waypoint>
+                                <waypoint>10.25308337695483 -11.305138823352948 0.7465966445058807</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_cylinder_26_0.3_0.3_1.7'>
+                            <model name='dynamic_box_6_0.2_0.1_1.0'>
                             <static>true</static>
-                            <pose>-5.5870312353043525 9.05757094017887 0.8435109872927609 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>-5.343833488674155 0.5851154658532796 0.5132821700211602 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
-                                        <cylinder>
-                                            <radius>0.14445872878113009</radius>
-                                            <length>1.6870219745855217</length>
-                                        </cylinder>
+                                        <box>
+                                            <size>0.22257335062339845 0.11627391977066107 1.003088281208209</size> <!-- Width, Depth, Height -->
+                                        </box>
+                                    </geometry>
+                                    <material>
+                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
+                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
+                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
+                                    </material>
+                                </visual>
+                            </link>
+                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
+                                <orientation>false</orientation>
+                                <loop>0</loop>
+                                <velocity>0.33571599361153126</velocity>
+                                <path>
+                                <waypoint>-5.343833488674155 0.5851154658532796 0.5132821700211602</waypoint>
+                                <waypoint>-8.163713115499409 -10.87664748690747 0.5986172848811677</waypoint>
+                                </path>
+                            </plugin>
+                            </model> 
+                            
+                            <model name='dynamic_box_7_0.2_0.2_1.7'>
+                            <static>true</static>
+                            <pose>-5.5870312353043525 9.05757094017887 0.880702862144007 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <link name='link'>
+                                <visual name='visual'>
+                                    <geometry>
+                                        <box>
+                                            <size>0.18891745756226014 0.16722045327997748 1.6870219745855217</size> <!-- Width, Depth, Height -->
+                                        </box>
                                     </geometry>
                                     <material>
                                         <ambient>1 0 0 1</ambient> <!-- Red color -->
@@ -1446,22 +1467,21 @@
                                 <loop>0</loop>
                                 <velocity>0.391700633413289</velocity>
                                 <path>
-                                <waypoint>-5.5870312353043525 9.05757094017887 0.8435109872927609</waypoint>
-                                <waypoint>-11.966799600024022 -6.055559460184417 0.8435109872927609</waypoint>
+                                <waypoint>-5.5870312353043525 9.05757094017887 0.880702862144007</waypoint>
+                                <waypoint>-11.966799600024022 -6.055559460184417 0.8753343382104671</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_cylinder_27_0.4_0.4_1.4'>
+                            <model name='dynamic_box_8_0.1_0.2_1.6'>
                             <static>true</static>
-                            <pose>-6.122652493917614 -6.805025737338965 0.6975831335948894 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>-6.805025737338965 -8.014852211490105 0.9035442992026383 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
-                                        <cylinder>
-                                            <radius>0.18442349615530243</radius>
-                                            <length>1.3951662671897789</length>
-                                        </cylinder>
+                                        <box>
+                                            <size>0.12781454022972255 0.18538087204221473 1.6225372763602035</size> <!-- Width, Depth, Height -->
+                                        </box>
                                     </geometry>
                                     <material>
                                         <ambient>1 0 0 1</ambient> <!-- Red color -->
@@ -1473,24 +1493,23 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.4556343190900508</velocity>
+                                <velocity>0.46884699231060484</velocity>
                                 <path>
-                                <waypoint>-6.122652493917614 -6.805025737338965 0.6975831335948894</waypoint>
-                                <waypoint>10.146158645408768 -4.942160102804014 0.6975831335948894</waypoint>
+                                <waypoint>-6.805025737338965 -8.014852211490105 0.9035442992026383</waypoint>
+                                <waypoint>-4.942160102804014 -1.1257381092269174 0.8606644215788241</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_cylinder_28_0.4_0.4_1.3'>
+                            <model name='dynamic_box_9_0.2_0.1_1.3'>
                             <static>true</static>
-                            <pose>-2.596873474448021 -6.187713740973949 0.663321163335898 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>8.228517308050971 7.632799338140124 0.6801065769814788 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
-                                        <cylinder>
-                                            <radius>0.18093649714891985</radius>
-                                            <length>1.326642326671796</length>
-                                        </cylinder>
+                                        <box>
+                                            <size>0.213643518733969 0.14931138796223123 1.3397304022724743</size> <!-- Width, Depth, Height -->
+                                        </box>
                                     </geometry>
                                     <material>
                                         <ambient>1 0 0 1</ambient> <!-- Red color -->
@@ -1502,24 +1521,23 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.37548131451777744</velocity>
+                                <velocity>0.32152354102991637</velocity>
                                 <path>
-                                <waypoint>-2.596873474448021 -6.187713740973949 0.663321163335898</waypoint>
-                                <waypoint>-0.3985551551425921 -11.040172754382793 0.663321163335898</waypoint>
+                                <waypoint>8.228517308050971 7.632799338140124 0.6801065769814788</waypoint>
+                                <waypoint>-8.246799627168887 -4.699231401614212 0.6774011080445712</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_cylinder_29_0.2_0.2_1.4'>
+                            <model name='dynamic_box_10_0.3_0.3_1.8'>
                             <static>true</static>
-                            <pose>8.985598009796217 -9.30174438690453 0.7107629796208721 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>-11.040172754382793 3.3529225458030467 0.9225638169910514 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
-                                        <cylinder>
-                                            <radius>0.10005459648969957</radius>
-                                            <length>1.4215259592417442</length>
-                                        </cylinder>
+                                        <box>
+                                            <size>0.2795085529298811 0.2539934372500178 1.7634670523141538</size> <!-- Width, Depth, Height -->
+                                        </box>
                                     </geometry>
                                     <material>
                                         <ambient>1 0 0 1</ambient> <!-- Red color -->
@@ -1531,15 +1549,71 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.3975352647076415</velocity>
+                                <velocity>0.37038724809913814</velocity>
                                 <path>
-                                <waypoint>8.985598009796217 -9.30174438690453 0.7107629796208721</waypoint>
-                                <waypoint>-7.607200990081893 -2.3273759422970723 0.7107629796208721</waypoint>
+                                <waypoint>-11.040172754382793 3.3529225458030467 0.9225638169910514</waypoint>
+                                <waypoint>-2.9422422578667042 7.424759315740761 0.9526370721754059</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_box_0_0.3_0.1_1.7'>
+                            <model name='dynamic_box_11_0.2_0.2_1.1'>
+                            <static>true</static>
+                            <pose>-3.421808361726887 2.9199704748781876 0.602070312597138 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <link name='link'>
+                                <visual name='visual'>
+                                    <geometry>
+                                        <box>
+                                            <size>0.24904659200642582 0.20538148981043608 1.1464266336639368</size> <!-- Width, Depth, Height -->
+                                        </box>
+                                    </geometry>
+                                    <material>
+                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
+                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
+                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
+                                    </material>
+                                </visual>
+                            </link>
+                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
+                                <orientation>false</orientation>
+                                <loop>0</loop>
+                                <velocity>0.3806052004808577</velocity>
+                                <path>
+                                <waypoint>-3.421808361726887 2.9199704748781876 0.602070312597138</waypoint>
+                                <waypoint>8.985598009796217 -9.30174438690453 0.5944567529613725</waypoint>
+                                </path>
+                            </plugin>
+                            </model> 
+                            
+                            <model name='dynamic_box_12_0.3_0.1_1.2'>
+                            <static>true</static>
+                            <pose>-0.29576823508301864 -11.986896842472104 0.6286994542728007 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <link name='link'>
+                                <visual name='visual'>
+                                    <geometry>
+                                        <box>
+                                            <size>0.26057867431226683 0.13182924738844856 1.1723185634745905</size> <!-- Width, Depth, Height -->
+                                        </box>
+                                    </geometry>
+                                    <material>
+                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
+                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
+                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
+                                    </material>
+                                </visual>
+                            </link>
+                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
+                                <orientation>false</orientation>
+                                <loop>0</loop>
+                                <velocity>0.4716675277268525</velocity>
+                                <path>
+                                <waypoint>-0.29576823508301864 -11.986896842472104 0.6286994542728007</waypoint>
+                                <waypoint>-10.474709403932199 -7.001921949084388 0.6793986756333447</waypoint>
+                                </path>
+                            </plugin>
+                            </model> 
+                            
+                            <model name='dynamic_box_13_0.3_0.1_1.7'>
                             <static>true</static>
                             <pose>-5.2119155477740104 -3.84885494001122 0.909444017729438 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
@@ -1567,7 +1641,7 @@
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_box_1_0.3_0.1_1.6'>
+                            <model name='dynamic_box_14_0.3_0.1_1.6'>
                             <static>true</static>
                             <pose>3.7756539988114035 0.41582600438592365 0.8387259781564029 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
@@ -1595,14 +1669,14 @@
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_box_2_0.2_0.2_1.3'>
+                            <model name='dynamic_box_15_0.2_0.1_1.1'>
                             <static>true</static>
-                            <pose>-4.073591143274419 7.533123406095264 0.6721316931944694 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>-9.324094624830826 -0.9847233556303614 0.5599064173216176 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
                                         <box>
-                                            <size>0.24372527806823038 0.16719550846805104 1.3161865948290694</size> <!-- Width, Depth, Height -->
+                                            <size>0.24696275492611222 0.13529987777781202 1.0553461270339115</size> <!-- Width, Depth, Height -->
                                         </box>
                                     </geometry>
                                     <material>
@@ -1615,22 +1689,22 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.3621679954286632</velocity>
+                                <velocity>0.4758346675374809</velocity>
                                 <path>
-                                <waypoint>-4.073591143274419 7.533123406095264 0.6721316931944694</waypoint>
-                                <waypoint>-6.543301222139957 -10.347552852159026 0.7286643018134955</waypoint>
+                                <waypoint>-9.324094624830826 -0.9847233556303614 0.5599064173216176</waypoint>
+                                <waypoint>-4.403982109113446 -0.41797819890957655 0.6006558270698825</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_box_3_0.2_0.2_1.1'>
+                            <model name='dynamic_box_16_0.2_0.3_1.6'>
                             <static>true</static>
-                            <pose>5.466510557146034 7.564785487543524 0.5936844006791905 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>-6.867951676761923 6.509411111181844 0.7959583803666401 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
                                         <box>
-                                            <size>0.19601217756415112 0.2044351738004238 1.1438362326668332</size> <!-- Width, Depth, Height -->
+                                            <size>0.2029844403873537 0.28768240433887715 1.5894825293446284</size> <!-- Width, Depth, Height -->
                                         </box>
                                     </geometry>
                                     <material>
@@ -1643,22 +1717,22 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.36910113127126687</velocity>
+                                <velocity>0.3195352734895448</velocity>
                                 <path>
-                                <waypoint>5.466510557146034 7.564785487543524 0.5936844006791905</waypoint>
-                                <waypoint>11.3716487243036 -8.103409250095996 0.6010022069990909</waypoint>
+                                <waypoint>-6.867951676761923 6.509411111181844 0.7959583803666401</waypoint>
+                                <waypoint>-4.2520910988458995 -6.490381327393205 0.8454275605210455</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_box_4_0.3_0.1_1.8'>
+                            <model name='dynamic_box_17_0.3_0.1_1.4'>
                             <static>true</static>
-                            <pose>-0.41797819890957655 5.51586325270242 0.8825826295141871 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>3.6509902762113366 8.477903427804307 0.7410336241019027 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
                                         <box>
-                                            <size>0.299961715623393 0.13945189486014753 1.7513287272698963</size> <!-- Width, Depth, Height -->
+                                            <size>0.26474353440463383 0.1465545344362224 1.387002291761389</size> <!-- Width, Depth, Height -->
                                         </box>
                                     </geometry>
                                     <material>
@@ -1671,127 +1745,15 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.4012624448046777</velocity>
+                                <velocity>0.35122275900400357</velocity>
                                 <path>
-                                <waypoint>-0.41797819890957655 5.51586325270242 0.8825826295141871</waypoint>
-                                <waypoint>9.100160104497707 5.635530591133467 0.8933143025238541</waypoint>
+                                <waypoint>3.6509902762113366 8.477903427804307 0.7410336241019027</waypoint>
+                                <waypoint>11.260940921224446 -5.6248188590052655 0.6948520165433664</waypoint>
                                 </path>
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_box_5_0.2_0.1_1.2'>
-                            <static>true</static>
-                            <pose>-6.490381327393205 0.1647110036955226 0.6651439365612568 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.2185760541562315 0.10201273913121867 1.1829172407863564</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.4354282288222848</velocity>
-                                <path>
-                                <waypoint>-6.490381327393205 0.1647110036955226 0.6651439365612568</waypoint>
-                                <waypoint>-9.655767181254621 0.3581328464824409 0.6852998225626168</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_6_0.2_0.1_1.6'>
-                            <static>true</static>
-                            <pose>2.1273360070076777 6.0777628702122435 0.8348938893291411 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.19808398168725502 0.13706971739587656 1.622620933837155</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.4696690539580012</velocity>
-                                <path>
-                                <waypoint>2.1273360070076777 6.0777628702122435 0.8348938893291411</waypoint>
-                                <waypoint>2.8919976067197055 3.3509338311297974 0.9061644970314616</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_7_0.2_0.2_1.2'>
-                            <static>true</static>
-                            <pose>-11.41745508907053 -1.6772163749582418 0.6714654785007929 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.19675057294034723 0.1512227590040036 1.2125060380331578</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.3027017413253438</velocity>
-                                <path>
-                                <waypoint>-11.41745508907053 -1.6772163749582418 0.6714654785007929</waypoint>
-                                <waypoint>8.477903427804307 -0.5922052269100213 0.7031736061883475</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_8_0.1_0.3_1.7'>
-                            <static>true</static>
-                            <pose>-11.872558857247974 -11.727476915707378 0.8947232346205921 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.1001328437180409 0.2883335590779513 1.6872021117264469</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.3304054454419139</velocity>
-                                <path>
-                                <waypoint>-11.872558857247974 -11.727476915707378 0.8947232346205921</waypoint>
-                                <waypoint>-10.001016486744017 -10.774188475937837 0.9401527197769708</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_9_0.3_0.3_1.2'>
+                            <model name='dynamic_box_18_0.3_0.3_1.2'>
                             <static>true</static>
                             <pose>-11.59054832978166 11.209318033853268 0.667868052998226 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
@@ -1819,14 +1781,14 @@
                             </plugin>
                             </model> 
                             
-                            <model name='dynamic_box_10_0.2_0.3_1.8'>
+                            <model name='dynamic_box_19_0.3_0.1_1.4'>
                             <static>true</static>
-                            <pose>-11.95044874621388 -7.226127967995369 0.9747410708006319 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
+                            <pose>-1.4070205600203316 -5.692801048212263 0.7732387750724282 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
                             <link name='link'>
                                 <visual name='visual'>
                                     <geometry>
                                         <box>
-                                            <size>0.16593023151628253 0.25835228423607415 1.7582575096892716</size> <!-- Width, Depth, Height -->
+                                            <size>0.2924790147621601 0.12210445881053211 1.4420650660084036</size> <!-- Width, Depth, Height -->
                                         </box>
                                     </geometry>
                                     <material>
@@ -1839,542 +1801,10 @@
                             <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
                                 <orientation>false</orientation>
                                 <loop>0</loop>
-                                <velocity>0.4457117459898974</velocity>
+                                <velocity>0.47036171655144865</velocity>
                                 <path>
-                                <waypoint>-11.95044874621388 -7.226127967995369 0.9747410708006319</waypoint>
-                                <waypoint>-4.069426257531747 3.321362538646765 0.9072147043078601</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_11_0.2_0.3_1.6'>
-                            <static>true</static>
-                            <pose>-3.6024556679069057 4.953853864008263 0.822559943864106 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.16331004200541732 0.26536105407381516 1.6402044828668187</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.49111367879608414</velocity>
-                                <path>
-                                <waypoint>-3.6024556679069057 4.953853864008263 0.822559943864106</waypoint>
-                                <waypoint>3.21568611134178 -6.46628904734832 0.8469731443090943</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_12_0.2_0.2_1.1'>
-                            <static>true</static>
-                            <pose>-9.504219888690406 3.2155596721771964 0.6165346153328408 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.21811707580958672 0.18710630810618667 1.0828627707586977</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.303619271640295</velocity>
-                                <path>
-                                <waypoint>-9.504219888690406 3.2155596721771964 0.6165346153328408</waypoint>
-                                <waypoint>-8.256529727173042 -1.7759426959305458 0.630702101804247</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_13_0.1_0.1_1.5'>
-                            <static>true</static>
-                            <pose>-9.633351150652535 7.225797126127311 0.7549822637175555 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.13396390063434294 0.12967578753547512 1.5017285691694866</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.4004906148625794</velocity>
-                                <path>
-                                <waypoint>-9.633351150652535 7.225797126127311 0.7549822637175555</waypoint>
-                                <waypoint>7.594104749144538 7.381531299836965 0.7559650154676189</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_14_0.2_0.3_1.8'>
-                            <static>true</static>
-                            <pose>6.558219025608558 1.6246259720842566 0.9736023682772382 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.19164245195172241 0.25148131116434513 1.75060490957117</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.34891392180411257</velocity>
-                                <path>
-                                <waypoint>6.558219025608558 1.6246259720842566 0.9736023682772382</waypoint>
-                                <waypoint>11.57394665492026 11.824007843142393 0.8871640066221615</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_15_0.3_0.2_1.7'>
-                            <static>true</static>
-                            <pose>-5.7749427806035145 6.196649192491773 0.8906239063096776 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.2775401671454639 0.2277218355282826 1.689272771140451</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.37181941754605924</velocity>
-                                <path>
-                                <waypoint>-5.7749427806035145 6.196649192491773 0.8906239063096776</waypoint>
-                                <waypoint>1.7666339272035714 10.921120344150793 0.9425650175691432</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_16_0.3_0.3_1.7'>
-                            <static>true</static>
-                            <pose>5.084890821439728 -10.710394863510352 0.8928533133938285 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.2549495228384997 0.2988466166441524 1.7064620778553081</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.4933150213848328</velocity>
-                                <path>
-                                <waypoint>5.084890821439728 -10.710394863510352 0.8928533133938285</waypoint>
-                                <waypoint>-7.981540332971059 7.725693801788857 0.9232839012094404</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_17_0.1_0.3_1.8'>
-                            <static>true</static>
-                            <pose>2.754477267463173 -11.108889506605252 0.8857501630441007 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.10891422219753283 0.28265671927340674 1.7686500230581423</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.31302429370976365</velocity>
-                                <path>
-                                <waypoint>2.754477267463173 -11.108889506605252 0.8857501630441007</waypoint>
-                                <waypoint>-3.789506995109072 7.763321257620891 0.9709384821615443</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_18_0.1_0.2_1.6'>
-                            <static>true</static>
-                            <pose>-4.678879239291322 1.391697614631184 0.9055223540851829 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.14750462759726995 0.15426122025169325 1.6145557315702237</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.4055429451145732</velocity>
-                                <path>
-                                <waypoint>-4.678879239291322 1.391697614631184 0.9055223540851829</waypoint>
-                                <waypoint>-2.3892351663378406 3.980913559436157 0.8473658221483104</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_19_0.3_0.3_1.2'>
-                            <static>true</static>
-                            <pose>2.819934424014864 11.649085549610543 0.6692350214278648 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.2980737044279159 0.2824301906023178 1.1610134126086924</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.3974296253834749</velocity>
-                                <path>
-                                <waypoint>2.819934424014864 11.649085549610543 0.6692350214278648</waypoint>
-                                <waypoint>6.3616787797953585 -4.473825318175171 0.6170606091161538</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_20_0.2_0.1_1.5'>
-                            <static>true</static>
-                            <pose>-9.159613583532742 -11.395433057027851 0.8475530380127547 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.15192004669952391 0.1120155928626516 1.5153785423438562</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.32441712136729345</velocity>
-                                <path>
-                                <waypoint>-9.159613583532742 -11.395433057027851 0.8475530380127547</waypoint>
-                                <waypoint>0.8920830707689795 -7.195442682997052 0.8250545981303916</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_21_0.2_0.2_1.1'>
-                            <static>true</static>
-                            <pose>-6.963348627116593 -8.82466380352649 0.5729930844787706 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.15975006217038817 0.1510127570633279 1.10733891046263</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.3633082241916268</velocity>
-                                <path>
-                                <waypoint>-6.963348627116593 -8.82466380352649 0.5729930844787706</waypoint>
-                                <waypoint>4.4512115019148055 -10.812006137734375 0.5638549167561367</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_22_0.3_0.2_1.6'>
-                            <static>true</static>
-                            <pose>-9.47772733802402 11.581773328341907 0.8828057506857522 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.25997308711646216 0.1621860760688179 1.5905212365528452</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.48129882504758414</velocity>
-                                <path>
-                                <waypoint>-9.47772733802402 11.581773328341907 0.8828057506857522</waypoint>
-                                <waypoint>-10.228169242458035 -0.21680674702861324 0.8670165682976751</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_23_0.2_0.2_1.5'>
-                            <static>true</static>
-                            <pose>11.775640622553585 -7.226586773581245 0.8394832533048254 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.17661327191275392 0.17862448304468342 1.5475988372192542</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.38346662841251916</velocity>
-                                <path>
-                                <waypoint>11.775640622553585 -7.226586773581245 0.8394832533048254</waypoint>
-                                <waypoint>-9.444112469494552 3.621936092580139 0.8565307413872121</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_24_0.2_0.2_1.2'>
-                            <static>true</static>
-                            <pose>2.1530836318301567 9.157614481739895 0.6702404720336423 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.20130633652452476 0.22589224540183042 1.1546677126135312</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.36932156212183437</velocity>
-                                <path>
-                                <waypoint>2.1530836318301567 9.157614481739895 0.6702404720336423</waypoint>
-                                <waypoint>-10.715289115024365 -7.641062528503481 0.5885562878895945</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_25_0.3_0.3_1.2'>
-                            <static>true</static>
-                            <pose>-11.910965429999552 8.281863054668989 0.5980646348386836 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.26160986806458086 0.28540411375727914 1.1651611289970518</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.459505272173588</velocity>
-                                <path>
-                                <waypoint>-11.910965429999552 8.281863054668989 0.5980646348386836</waypoint>
-                                <waypoint>-7.100537387670575 -5.873651589791386 0.6710427701830102</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_26_0.2_0.2_1.3'>
-                            <static>true</static>
-                            <pose>-1.1000335596384456 8.7650751098551 0.7351413513324262 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.18262695435655296 0.20456485658476953 1.2792698735901404</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.33883884152269383</velocity>
-                                <path>
-                                <waypoint>-1.1000335596384456 8.7650751098551 0.7351413513324262</waypoint>
-                                <waypoint>0.45421628729196506 8.882394967066126 0.7004520953627482</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_27_0.3_0.2_1.7'>
-                            <static>true</static>
-                            <pose>7.816339704466788 5.924011462448554 0.920400630818554 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.27756686125669394 0.24025136948914547 1.7383314325059884</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.423407042128225</velocity>
-                                <path>
-                                <waypoint>7.816339704466788 5.924011462448554 0.920400630818554</waypoint>
-                                <waypoint>-1.0074968858687292 1.1860459991955814 0.9396300861356545</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_28_0.2_0.2_1.4'>
-                            <static>true</static>
-                            <pose>-8.153761916721718 5.510673192848465 0.7737463534631658 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.22885972549312247 0.24285996925874873 1.4256739273376229</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.4885558819122387</velocity>
-                                <path>
-                                <waypoint>-8.153761916721718 5.510673192848465 0.7737463534631658</waypoint>
-                                <waypoint>-7.557206666898467 -11.851118046975216 0.7137654087194042</waypoint>
-                                </path>
-                            </plugin>
-                            </model> 
-                            
-                            <model name='dynamic_box_29_0.1_0.3_1.2'>
-                            <static>true</static>
-                            <pose>-0.14722831390711022 1.9653346232296762 0.631725931555309 0 0 0</pose> <!-- X, Y, Z, Roll, Pitch, Yaw -->
-                            <link name='link'>
-                                <visual name='visual'>
-                                    <geometry>
-                                        <box>
-                                            <size>0.1250323315922686 0.29284195132320895 1.2381783580444972</size> <!-- Width, Depth, Height -->
-                                        </box>
-                                    </geometry>
-                                    <material>
-                                        <ambient>1 0 0 1</ambient> <!-- Red color -->
-                                        <diffuse>1 0 0 1</diffuse> <!-- Red color -->
-                                        <specular>0.5 0.5 0.5 1</specular> <!-- Specular highlight -->
-                                    </material>
-                                </visual>
-                            </link>
-                            <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
-                                <orientation>false</orientation>
-                                <loop>0</loop>
-                                <velocity>0.34540355435921155</velocity>
-                                <path>
-                                <waypoint>-0.14722831390711022 1.9653346232296762 0.631725931555309</waypoint>
-                                <waypoint>9.04369488961514 6.2590230880032465 0.7189090743067096</waypoint>
+                                <waypoint>-1.4070205600203316 -5.692801048212263 0.7732387750724282</waypoint>
+                                <waypoint>-11.156158566811339 9.74955407489482 0.8026689635561874</waypoint>
                                 </path>
                             </plugin>
                             </model> 

@@ -19,7 +19,7 @@ class worldGenerator:
         world_models = self.create_world_file(static_models+dynamic_models)
         curr_path = os.path.dirname(os.path.abspath(__file__))
         parent_path = os.path.dirname(curr_path)
-        os.makedirs(os.path.join(parent_path, "gazebo/worlds"), exist_ok=True)
+        os.makedirs(os.path.join(parent_path, "gazebo/worlds/generated_env"), exist_ok=True)
         with open(os.path.join(parent_path, "gazebo/worlds/generated_env/generated_env1.world"), "w") as f:
             f.write(world_models)
         if (self.cfg["map"]["generate_map"]):

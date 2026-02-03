@@ -24,14 +24,14 @@ static_objects:
 
 dynamic_objects:
   cylinder: # 2D
-    num: 30
+    num: 20
     range_x: [-12, 12]
     range_y: [-12, 12]
     radius: [0.1, 0.2] 
     height: [1.0, 1.8] 
     velocity: [0.3, 0.5]
   box: # 3D
-    num: 30
+    num: 20
     range_x: [-12, 12]
     range_y: [-12, 12]
     range_z: [0.0, 0.1]

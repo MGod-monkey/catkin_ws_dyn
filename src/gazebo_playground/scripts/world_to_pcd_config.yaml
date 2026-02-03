@@ -1,0 +1,80 @@
+# World to PCD Converter Configuration
+# Configuration file for extracting static obstacles from Gazebo world files
+
+# Model name prefixes to identify as static obstacles
+# Models with names starting with these prefixes will be processed (if also static)
+static_model_prefixes:
+  - "box_"
+  - "cylinder_"
+  - "corridor"
+  - "corrior" # Handle typo in some world files
+  - "wall_"
+  - "Wall"
+  - "pillar_" # Pillars in corridor worlds
+  - "tunnel_" # Tunnel walls/pillars
+  - "debris_" # Stones/debris on ground
+  - "oak_tree_"
+  - "pine_tree"
+  - "pine_tree_"
+
+# Model name prefixes to EXCLUDE (dynamic objects)
+# Models with names starting with these prefixes will be skipped
+excluded_model_prefixes:
+  - "dynamic_"
+  - "person_"
+  - "sphere_"
+  - "actor_"
+
+# Models to exclude from processing (exact match)
+excluded_models:
+  - "ground_plane"
+  - "sun"
+
+# Approximate geometry for models with Mesh collision (which cannot be read directly)
+# Keys are substrings to match in model name
+# Supported types: "cylinder", "box", "cone", "composite"
+# Composite type combines trunk (cylinder) and canopy (cone) for trees
+# NOTE: Keep canopy small since ego-planner will inflate the point cloud
+mesh_approximations:
+  "pine_tree":
+    type: "composite"
+    trunk:
+      radius: 0.25
+      height: 2.0 # Trunk height
+    canopy:
+      bottom_radius: 1.2 # Reduced cone base radius (ego-planner will inflate)
+      top_radius: 0.1 # Cone top radius (small for pointed cone)
+      height: 3.5 # Reduced cone height
+      start_height: 1.5 # Height where canopy starts (above ground)
+  "oak_tree":
+    type: "composite"
+    trunk:
+      radius: 0.4
+      height: 2.5
+    canopy:
+      bottom_radius: 1.8 # Reduced (was 3.5)
+      top_radius: 0.3 # More rounded top
+      height: 3.0 # Reduced (was 4.5)
+      start_height: 2.0
+  "tree":
+    type: "composite"
+    trunk:
+      radius: 0.3
+      height: 2.0
+    canopy:
+      bottom_radius: 1.0 # Reduced (was 2.0)
+      top_radius: 0.15
+      height: 2.5 # Reduced (was 4.0)
+      start_height: 1.5
+  "debris":
+    type: "box"
+    size: [0.5, 0.5, 0.5]
+
+# Point cloud sampling resolution (meters)
+# Larger values generate sparser point clouds (faster but less precise)
+# Recommended: 0.2-0.3 for trees with ego-planner inflation
+point_resolution: 0.25
+
+# Default output directory for PCD files
+# "default" means same directory as the world file
+output_directory: "/home/laohanba/catkin_ws_dyn/src/planner/plan_manage/maps"

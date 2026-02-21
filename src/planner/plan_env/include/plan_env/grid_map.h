@@ -16,6 +16,9 @@
 #include <pcl/point_cloud.h>
 #include <pcl/point_types.h>
 #include <pcl_conversions/pcl_conversions.h>
+#include <pcl/io/pcd_io.h>
+#include <pcl/kdtree/kdtree_flann.h>
+#include <pcl/common/common.h>
 
 #include <message_filters/subscriber.h>
 #include <message_filters/sync_policies/approximate_time.h>
@@ -230,6 +233,18 @@ private:
   uniform_real_distribution<double> rand_noise_;
   normal_distribution<double> rand_noise2_;
   default_random_engine eng_;
+
+  // Prebuilt PCD map support
+  bool use_prebuilt_map_;
+  std::string prebuilt_map_path_;
+  pcl::PointCloud<pcl::PointXYZ>::Ptr prebuilt_cloud_;
+  pcl::KdTreeFLANN<pcl::PointXYZ>::Ptr prebuilt_kdtree_;
+  sensor_msgs::PointCloud2 prebuilt_map_vis_msg_;   // Cached inflated map visualization
+  sensor_msgs::PointCloud2 prebuilt_occ_vis_msg_;   // Cached occupancy visualization
+  bool prebuilt_map_vis_ready_;                     // Flag to indicate visualization is ready
+  void loadPrebuiltMap();
+  void initPrebuiltMapBuffer();
+  void applyPrebuiltMapToBuffer();
 };
 
 /* ============================== definition of inline function

@@ -88,10 +88,10 @@
     </spherical_coordinates>
     <wind/>
     <state world_name='outdoor'>
-      <sim_time>3536 833000000</sim_time>
-      <real_time>389 716383835</real_time>
-      <wall_time>1768921375 149360516</wall_time>
-      <iterations>194527</iterations>
+      <sim_time>3728 893000000</sim_time>
+      <real_time>192 249940059</real_time>
+      <wall_time>1770128401 162465349</wall_time>
+      <iterations>96030</iterations>
       <model name='Office Building'>
         <pose>34.5088 1.04215 0 0 -0 0</pose>
         <scale>1 1 1</scale>
@@ -102,64 +102,64 @@
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='dynamic_sphere_1'>
-        <pose>5 4.5 1 0 -0 0</pose>
+      <model name='dynamic_person_1'>
+        <pose>3.03557 3.13311 -0.013767 0.073668 0.019869 1.43186</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>5 4.5 1 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
+          <pose>3.03557 3.13311 -0.013767 0.073668 0.019869 1.43186</pose>
+          <velocity>-0.000242 -9.9e-05 -0.007224 -0.004816 0.039827 -0.000438</velocity>
+          <acceleration>0.000332 0.000508 -0.000154 0.011015 -0.086848 0.004504</acceleration>
+          <wrench>0.000332 0.000508 -0.000154 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='dynamic_person_10'>
+        <pose>12.003 -0.227866 -0 0 -0 2.44721</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>12.003 -0.227866 -0 0 -0 2.44721</pose>
+          <velocity>0 0 -0 0 -0 0</velocity>
+          <acceleration>-0 -0 -0 -0 -0 -0</acceleration>
+          <wrench>-0 -0 -0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='dynamic_person_11'>
+        <pose>18.5601 0.625673 -0 0 0 -0.358975</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>18.5601 0.625673 -0 0 0 -0.358975</pose>
+          <velocity>-0 -0 -0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='dynamic_sphere_10'>
-        <pose>14 -4 1 0 -0 0</pose>
+      <model name='dynamic_person_12'>
+        <pose>9.71446 0.285539 -0 0 0 -0.898376</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>14 -4 1 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
+          <pose>9.71446 0.285539 -0 0 0 -0.898376</pose>
+          <velocity>-0 -0 -0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='dynamic_sphere_11'>
-        <pose>19 0.5 1 0 -0 0</pose>
+      <model name='dynamic_person_8'>
+        <pose>13.1085 4.06603 -0 1e-06 -0 -1.52994</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>19 0.5 1 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
+          <pose>13.1085 4.06603 -0 1e-06 -0 -1.52994</pose>
+          <velocity>0 0 -0 0.000155 -0.000301 -0</velocity>
+          <acceleration>-0 -0 0 -4.1e-05 -2.1e-05 0</acceleration>
+          <wrench>-0 -0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='dynamic_sphere_12'>
-        <pose>9.5 0.5 1 0 -0 0</pose>
+      <model name='dynamic_person_9'>
+        <pose>6.56603 -0 -0 0 0 -2.93747</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>9.5 0.5 1 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name='dynamic_sphere_8'>
-        <pose>14 4.5 1 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name='link'>
-          <pose>14 4.5 1 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name='dynamic_sphere_9'>
-        <pose>7 0 1 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name='link'>
-          <pose>7 -4 1 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
+          <pose>6.56603 -0 -0 0 0 -2.93747</pose>
+          <velocity>0 0 -0 0 -0 0</velocity>
+          <acceleration>-0 -0 -0 0 -0 0</acceleration>
+          <wrench>-0 -0 -0 0 -0 0</wrench>
         </link>
       </model>
       <model name='ground_plane'>
@@ -333,20 +333,20 @@
         </link>
       </model>
       <model name='pine_tree_0'>
-        <pose>2.86244 2.46823 0 0 -0 0</pose>
+        <pose>2.86244 2.91178 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>2.86244 2.46823 0 0 -0 0</pose>
+          <pose>2.86244 2.91178 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_0_clone'>
-        <pose>2.66116 -1.7559 0 0 -0 0</pose>
+        <pose>3.00676 -3.02939 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>2.66116 -1.7559 0 0 -0 0</pose>
+          <pose>3.00676 -3.02939 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -373,20 +373,20 @@
         </link>
       </model>
       <model name='pine_tree_2'>
-        <pose>-1.89953 2.43298 0 0 -0 0</pose>
+        <pose>-1.89953 2.22306 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>-1.89953 2.43298 0 0 -0 0</pose>
+          <pose>-1.89953 2.22306 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_3'>
-        <pose>-2.0363 -2.09329 0 0 -0 0</pose>
+        <pose>-2.0363 -1.62859 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>-2.0363 -2.09329 0 0 -0 0</pose>
+          <pose>-2.0363 -1.62859 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -403,20 +403,20 @@
         </link>
       </model>
       <model name='pine_tree_5'>
-        <pose>21.7518 2.93111 0 0 -0 0</pose>
+        <pose>21.7518 3.45729 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>21.7518 2.93111 0 0 -0 0</pose>
+          <pose>21.7518 3.45729 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_6'>
-        <pose>21.887 -1.83948 0 0 -0 0</pose>
+        <pose>21.887 -3.14245 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>21.887 -1.83948 0 0 -0 0</pose>
+          <pose>21.887 -3.14245 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -433,20 +433,20 @@
         </link>
       </model>
       <model name='pine_tree_clone_0'>
-        <pose>7.12482 2.59615 0 0 -0 0</pose>
+        <pose>7.12482 2.9915 -0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>7.12482 2.59615 0 0 -0 0</pose>
+          <pose>7.12482 2.9915 -0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_clone_1'>
-        <pose>7.23816 -1.74219 0 0 -0 0</pose>
+        <pose>7.23816 -2.98707 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>7.23816 -1.74219 0 0 -0 0</pose>
+          <pose>7.23816 -2.98707 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -483,20 +483,20 @@
         </link>
       </model>
       <model name='pine_tree_clone_4'>
-        <pose>11.8203 2.79479 0 0 -0 0</pose>
+        <pose>11.8203 3.20559 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>11.8203 2.79479 0 0 -0 0</pose>
+          <pose>11.8203 3.20559 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_clone_5'>
-        <pose>11.8635 -1.66251 0 0 -0 0</pose>
+        <pose>11.8635 -3.01256 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>11.8635 -1.66251 0 0 -0 0</pose>
+          <pose>11.8635 -3.01256 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -523,20 +523,20 @@
         </link>
       </model>
       <model name='pine_tree_clone_8'>
-        <pose>16.0891 2.90079 0 0 -0 0</pose>
+        <pose>16.0891 3.46779 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>16.0891 2.90079 0 0 -0 0</pose>
+          <pose>16.0891 3.46779 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_clone_9'>
-        <pose>15.9792 -1.387 0 0 -0 0</pose>
+        <pose>15.9792 -3.17176 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>15.9792 -1.387 0 0 -0 0</pose>
+          <pose>15.9792 -3.17176 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -610,7 +610,7 @@
     </state>
     <gui fullscreen='0'>
       <camera name='user_camera'>
-        <pose>-29.9446 3.32582 28.4418 0 0.6178 0.047989</pose>
+        <pose>-19.1355 2.84078 28.4615 0 0.821799 0.111989</pose>
         <view_controller>orbit</view_controller>
         <projection_type>perspective</projection_type>
       </camera>
@@ -2488,26 +2488,54 @@
       <pose>18.6141 -16.5191 0 0 -0 0</pose>
     </model>
     <model name='dynamic_person_1'>
-      <pose>5 6.5 0 0 0 0</pose>
-      <link name="link">
-        <collision name="bottom">
-          <pose>0 0 0.01 0 0 1.57</pose>
+      <pose>5 6.5 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='bottom'>
+          <pose>0 0 0.01 0 -0 1.57</pose>
           <geometry>
             <box>
               <size>0.35 0.75 0.02</size>
             </box>
           </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
         </collision>
-        <visual name="visual">
-          <pose>0 0 -0.02 0 0 1.57</pose>
+        <visual name='visual'>
+          <pose>0 0 -0.02 0 -0 1.57</pose>
           <geometry>
             <mesh>
               <uri>model://person/meshes/walking.dae</uri>
             </mesh>
           </geometry>
         </visual>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
       </link>
-      <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
+      <plugin name='obstacle_motion' filename='libobstaclePathPlugin.so'>
         <loop>0</loop>
         <velocity>0.5</velocity>
         <angular_velocity>0.8</angular_velocity>
@@ -2518,26 +2546,54 @@
       </plugin>
     </model>
     <model name='dynamic_person_8'>
-      <pose>13 4.5 0 0 0 0</pose>
-      <link name="link">
-        <collision name="bottom">
-          <pose>0 0 0.01 0 0 1.57</pose>
+      <pose>13 4.5 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='bottom'>
+          <pose>0 0 0.01 0 -0 1.57</pose>
           <geometry>
             <box>
               <size>0.35 0.75 0.02</size>
             </box>
           </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
         </collision>
-        <visual name="visual">
-          <pose>0 0 -0.02 0 0 1.57</pose>
+        <visual name='visual'>
+          <pose>0 0 -0.02 0 -0 1.57</pose>
           <geometry>
             <mesh>
               <uri>model://person/meshes/walking.dae</uri>
             </mesh>
           </geometry>
         </visual>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
       </link>
-      <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
+      <plugin name='obstacle_motion' filename='libobstaclePathPlugin.so'>
         <loop>0</loop>
         <velocity>0.5</velocity>
         <angular_velocity>0.8</angular_velocity>
@@ -2548,26 +2604,54 @@
       </plugin>
     </model>
     <model name='dynamic_person_9'>
-      <pose>7 0 0 0 0 0</pose>
-      <link name="link">
-        <collision name="bottom">
-          <pose>0 0 0.01 0 0 1.57</pose>
+      <pose>7 0 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='bottom'>
+          <pose>0 0 0.01 0 -0 1.57</pose>
           <geometry>
             <box>
               <size>0.35 0.75 0.02</size>
             </box>
           </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
         </collision>
-        <visual name="visual">
-          <pose>0 0 -0.02 0 0 1.57</pose>
+        <visual name='visual'>
+          <pose>0 0 -0.02 0 -0 1.57</pose>
           <geometry>
             <mesh>
               <uri>model://person/meshes/walking.dae</uri>
             </mesh>
           </geometry>
         </visual>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
       </link>
-      <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
+      <plugin name='obstacle_motion' filename='libobstaclePathPlugin.so'>
         <loop>0</loop>
         <velocity>0.5</velocity>
         <angular_velocity>0.8</angular_velocity>
@@ -2578,26 +2662,54 @@
       </plugin>
     </model>
     <model name='dynamic_person_10'>
-      <pose>14 -4 0 0 0 0</pose>
-      <link name="link">
-        <collision name="bottom">
-          <pose>0 0 0.01 0 0 1.57</pose>
+      <pose>14 -4 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='bottom'>
+          <pose>0 0 0.01 0 -0 1.57</pose>
           <geometry>
             <box>
               <size>0.35 0.75 0.02</size>
             </box>
           </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
         </collision>
-        <visual name="visual">
-          <pose>0 0 -0.02 0 0 1.57</pose>
+        <visual name='visual'>
+          <pose>0 0 -0.02 0 -0 1.57</pose>
           <geometry>
             <mesh>
               <uri>model://person/meshes/walking.dae</uri>
             </mesh>
           </geometry>
         </visual>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
       </link>
-      <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
+      <plugin name='obstacle_motion' filename='libobstaclePathPlugin.so'>
         <loop>0</loop>
         <velocity>0.5</velocity>
         <angular_velocity>0.8</angular_velocity>
@@ -2608,26 +2720,54 @@
       </plugin>
     </model>
     <model name='dynamic_person_11'>
-      <pose>19 0.5 0 0 0 0</pose>
-      <link name="link">
-        <collision name="bottom">
-          <pose>0 0 0.01 0 0 1.57</pose>
+      <pose>19 0.5 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='bottom'>
+          <pose>0 0 0.01 0 -0 1.57</pose>
           <geometry>
             <box>
               <size>0.35 0.75 0.02</size>
             </box>
           </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
         </collision>
-        <visual name="visual">
-          <pose>0 0 -0.02 0 0 1.57</pose>
+        <visual name='visual'>
+          <pose>0 0 -0.02 0 -0 1.57</pose>
           <geometry>
             <mesh>
               <uri>model://person/meshes/walking.dae</uri>
             </mesh>
           </geometry>
         </visual>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
       </link>
-      <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
+      <plugin name='obstacle_motion' filename='libobstaclePathPlugin.so'>
         <loop>0</loop>
         <velocity>0.5</velocity>
         <angular_velocity>0.8</angular_velocity>
@@ -2638,26 +2778,54 @@
       </plugin>
     </model>
     <model name='dynamic_person_12'>
-      <pose>9.5 0.5 0 0 0 0</pose>
-      <link name="link">
-        <collision name="bottom">
-          <pose>0 0 0.01 0 0 1.57</pose>
+      <pose>9.5 0.5 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='bottom'>
+          <pose>0 0 0.01 0 -0 1.57</pose>
           <geometry>
             <box>
               <size>0.35 0.75 0.02</size>
             </box>
           </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
         </collision>
-        <visual name="visual">
-          <pose>0 0 -0.02 0 0 1.57</pose>
+        <visual name='visual'>
+          <pose>0 0 -0.02 0 -0 1.57</pose>
           <geometry>
             <mesh>
               <uri>model://person/meshes/walking.dae</uri>
             </mesh>
           </geometry>
         </visual>
+        <self_collide>0</self_collide>
+        <inertial>
+          <pose>0 0 0 0 -0 0</pose>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <mass>1</mass>
+        </inertial>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
       </link>
-      <plugin name="obstacle_motion" filename="libobstaclePathPlugin.so">
+      <plugin name='obstacle_motion' filename='libobstaclePathPlugin.so'>
         <loop>0</loop>
         <velocity>0.5</velocity>
         <angular_velocity>0.8</angular_velocity>

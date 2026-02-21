@@ -5007,6 +5007,127 @@
       <repeat_count>-1</repeat_count>
     </plugin>
   </model>
+
+  <!-- dynamic_person_1: 位于隧道前中段，沿隧道方向行走 -->
+  <model name='dynamic_person_1'>
+    <pose>14 0.5 0 0 -0 0</pose>
+    <link name='link'>
+      <collision name='bottom'>
+        <pose>0 0 0.01 0 -0 1.57</pose>
+        <geometry>
+          <box>
+            <size>0.35 0.75 0.02</size>
+          </box>
+        </geometry>
+        <max_contacts>10</max_contacts>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <bounce/>
+          <friction>
+            <torsional>
+              <ode/>
+            </torsional>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='visual'>
+        <pose>0 0 -0.02 0 -0 1.57</pose>
+        <geometry>
+          <mesh>
+            <uri>model://person/meshes/walking.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <self_collide>0</self_collide>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertia>
+          <ixx>1</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1</iyy>
+          <iyz>0</iyz>
+          <izz>1</izz>
+        </inertia>
+        <mass>1</mass>
+      </inertial>
+      <enable_wind>0</enable_wind>
+      <kinematic>0</kinematic>
+    </link>
+    <plugin name='obstacle_motion' filename='libobstaclePathPlugin.so'>
+      <loop>0</loop>
+      <velocity>0.5</velocity>
+      <angular_velocity>0.8</angular_velocity>
+      <path>
+        <waypoint>14.0 0.5 0.0</waypoint>
+        <waypoint>18.0 -0.5 0.0</waypoint>
+      </path>
+    </plugin>
+  </model>
+
+  <!-- dynamic_person_2: 位于隧道中后段，沿隧道方向行走 -->
+  <model name='dynamic_person_2'>
+    <pose>32 -0.5 0 0 -0 0</pose>
+    <link name='link'>
+      <collision name='bottom'>
+        <pose>0 0 0.01 0 -0 1.57</pose>
+        <geometry>
+          <box>
+            <size>0.35 0.75 0.02</size>
+          </box>
+        </geometry>
+        <max_contacts>10</max_contacts>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <bounce/>
+          <friction>
+            <torsional>
+              <ode/>
+            </torsional>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='visual'>
+        <pose>0 0 -0.02 0 -0 1.57</pose>
+        <geometry>
+          <mesh>
+            <uri>model://person/meshes/walking.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <self_collide>0</self_collide>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertia>
+          <ixx>1</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1</iyy>
+          <iyz>0</iyz>
+          <izz>1</izz>
+        </inertia>
+        <mass>1</mass>
+      </inertial>
+      <enable_wind>0</enable_wind>
+      <kinematic>0</kinematic>
+    </link>
+    <plugin name='obstacle_motion' filename='libobstaclePathPlugin.so'>
+      <loop>0</loop>
+      <velocity>0.5</velocity>
+      <angular_velocity>0.8</angular_velocity>
+      <path>
+        <waypoint>32.0 -0.5 0.0</waypoint>
+        <waypoint>28.0 0.5 0.0</waypoint>
+      </path>
+    </plugin>
+  </model>
+
     <gui fullscreen='0'>
       <camera name='user_camera'>
         <pose>-25.6134 -0.002584 12.1506 0 0.269796 -0.004621</pose>

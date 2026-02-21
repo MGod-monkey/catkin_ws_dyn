@@ -88,10 +88,10 @@
     </spherical_coordinates>
     <wind/>
     <state world_name='outdoor'>
-      <sim_time>3536 833000000</sim_time>
-      <real_time>389 716383835</real_time>
-      <wall_time>1768921375 149360516</wall_time>
-      <iterations>194527</iterations>
+      <sim_time>3728 893000000</sim_time>
+      <real_time>192 249940059</real_time>
+      <wall_time>1770128401 162465349</wall_time>
+      <iterations>96030</iterations>
       <model name='Office Building'>
         <pose>34.5088 1.04215 0 0 -0 0</pose>
         <scale>1 1 1</scale>
@@ -333,20 +333,20 @@
         </link>
       </model>
       <model name='pine_tree_0'>
-        <pose>2.86244 2.46823 0 0 -0 0</pose>
+        <pose>2.86244 2.91178 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>2.86244 2.46823 0 0 -0 0</pose>
+          <pose>2.86244 2.91178 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_0_clone'>
-        <pose>2.66116 -1.7559 0 0 -0 0</pose>
+        <pose>3.00676 -3.02939 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>2.66116 -1.7559 0 0 -0 0</pose>
+          <pose>3.00676 -3.02939 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -373,20 +373,20 @@
         </link>
       </model>
       <model name='pine_tree_2'>
-        <pose>-1.89953 2.43298 0 0 -0 0</pose>
+        <pose>-1.89953 2.22306 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>-1.89953 2.43298 0 0 -0 0</pose>
+          <pose>-1.89953 2.22306 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_3'>
-        <pose>-2.0363 -2.09329 0 0 -0 0</pose>
+        <pose>-2.0363 -1.62859 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>-2.0363 -2.09329 0 0 -0 0</pose>
+          <pose>-2.0363 -1.62859 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -403,20 +403,20 @@
         </link>
       </model>
       <model name='pine_tree_5'>
-        <pose>21.7518 2.93111 0 0 -0 0</pose>
+        <pose>21.7518 3.45729 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>21.7518 2.93111 0 0 -0 0</pose>
+          <pose>21.7518 3.45729 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_6'>
-        <pose>21.887 -1.83948 0 0 -0 0</pose>
+        <pose>21.887 -3.14245 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>21.887 -1.83948 0 0 -0 0</pose>
+          <pose>21.887 -3.14245 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -433,20 +433,20 @@
         </link>
       </model>
       <model name='pine_tree_clone_0'>
-        <pose>7.12482 2.59615 0 0 -0 0</pose>
+        <pose>7.12482 2.9915 -0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>7.12482 2.59615 0 0 -0 0</pose>
+          <pose>7.12482 2.9915 -0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_clone_1'>
-        <pose>7.23816 -1.74219 0 0 -0 0</pose>
+        <pose>7.23816 -2.98707 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>7.23816 -1.74219 0 0 -0 0</pose>
+          <pose>7.23816 -2.98707 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -483,20 +483,20 @@
         </link>
       </model>
       <model name='pine_tree_clone_4'>
-        <pose>11.8203 2.79479 0 0 -0 0</pose>
+        <pose>11.8203 3.20559 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>11.8203 2.79479 0 0 -0 0</pose>
+          <pose>11.8203 3.20559 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_clone_5'>
-        <pose>11.8635 -1.66251 0 0 -0 0</pose>
+        <pose>11.8635 -3.01256 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>11.8635 -1.66251 0 0 -0 0</pose>
+          <pose>11.8635 -3.01256 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -523,20 +523,20 @@
         </link>
       </model>
       <model name='pine_tree_clone_8'>
-        <pose>16.0891 2.90079 0 0 -0 0</pose>
+        <pose>16.0891 3.46779 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>16.0891 2.90079 0 0 -0 0</pose>
+          <pose>16.0891 3.46779 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='pine_tree_clone_9'>
-        <pose>15.9792 -1.387 0 0 -0 0</pose>
+        <pose>15.9792 -3.17176 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>15.9792 -1.387 0 0 -0 0</pose>
+          <pose>15.9792 -3.17176 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -610,7 +610,7 @@
     </state>
     <gui fullscreen='0'>
       <camera name='user_camera'>
-        <pose>-29.9446 3.32582 28.4418 0 0.6178 0.047989</pose>
+        <pose>-19.1355 2.84078 28.4615 0 0.821799 0.111989</pose>
         <view_controller>orbit</view_controller>
         <projection_type>perspective</projection_type>
       </camera>

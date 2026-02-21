@@ -92,45 +92,63 @@ void GridMap::initMap(ros::NodeHandle &nh)
       0.0, -1.0, 0.0, 0.0,
       0.0, 0.0, 0.0, 1.0;
 
+  // Read prebuilt map config FIRST to decide whether to init depth subscribers
+  node_.param("grid_map/use_prebuilt_map", use_prebuilt_map_, false);
+  node_.param("grid_map/prebuilt_map_path", prebuilt_map_path_, string(""));
+  prebuilt_map_vis_ready_ = false;  // Initialize visualization cache flag
+
   /* init callback */
-  depth_sub_.reset(new message_filters::Subscriber<sensor_msgs::Image>(node_, "grid_map/depth", 50));
-  extrinsic_sub_ = node_.subscribe<nav_msgs::Odometry>(
-      "/vins_estimator/extrinsic", 10, &GridMap::extrinsicCallback, this); //sub
-
-  if (mp_.pose_type_ == POSE_STAMPED)
+  // Only subscribe to depth/cloud topics if NOT using prebuilt map
+  if (!use_prebuilt_map_)
   {
-    pose_sub_.reset(
-        new message_filters::Subscriber<geometry_msgs::PoseStamped>(node_, "grid_map/pose", 25));
+    depth_sub_.reset(new message_filters::Subscriber<sensor_msgs::Image>(node_, "grid_map/depth", 50));
+    extrinsic_sub_ = node_.subscribe<nav_msgs::Odometry>(
+        "/vins_estimator/extrinsic", 10, &GridMap::extrinsicCallback, this);
 
-    sync_image_pose_.reset(new message_filters::Synchronizer<SyncPolicyImagePose>(
-        SyncPolicyImagePose(100), *depth_sub_, *pose_sub_));
-    sync_image_pose_->registerCallback(boost::bind(&GridMap::depthPoseCallback, this, _1, _2));
+    if (mp_.pose_type_ == POSE_STAMPED)
+    {
+      pose_sub_.reset(
+          new message_filters::Subscriber<geometry_msgs::PoseStamped>(node_, "grid_map/pose", 25));
+
+      sync_image_pose_.reset(new message_filters::Synchronizer<SyncPolicyImagePose>(
+          SyncPolicyImagePose(100), *depth_sub_, *pose_sub_));
+      sync_image_pose_->registerCallback(boost::bind(&GridMap::depthPoseCallback, this, _1, _2));
+    }
+    else if (mp_.pose_type_ == ODOMETRY)
+    {
+      odom_sub_.reset(new message_filters::Subscriber<nav_msgs::Odometry>(node_, "grid_map/odom", 100, ros::TransportHints().tcpNoDelay()));
+
+      sync_image_odom_.reset(new message_filters::Synchronizer<SyncPolicyImageOdom>(
+          SyncPolicyImageOdom(100), *depth_sub_, *odom_sub_));
+      sync_image_odom_->registerCallback(boost::bind(&GridMap::depthOdomCallback, this, _1, _2));
+    }
+
+    // use odometry and point cloud
+    indep_odom_sub_ =
+        node_.subscribe<nav_msgs::Odometry>("grid_map/odom", 10, &GridMap::odomCallback, this);
+    
+    // Only subscribe to cloud topic if it's not null
+    std::string cloud_topic;
+    node_.param("grid_map/cloud_topic", cloud_topic, std::string("grid_map/cloud"));
+    if (cloud_topic != "null" && !cloud_topic.empty()) {
+      indep_cloud_sub_ =
+          node_.subscribe<sensor_msgs::PointCloud2>(cloud_topic, 10, &GridMap::cloudCallback, this);
+    }
+
+    occ_timer_ = node_.createTimer(ros::Duration(0.032), &GridMap::updateOccupancyCallback, this);
+    if (mp_.fading_time_ > 0)
+      fading_timer_ = node_.createTimer(ros::Duration(0.5), &GridMap::fadingCallback, this);
+
+    ROS_INFO("[GridMap] Real-time sensing mode: depth/cloud subscribers initialized");
   }
-  else if (mp_.pose_type_ == ODOMETRY)
+  else
   {
-    odom_sub_.reset(new message_filters::Subscriber<nav_msgs::Odometry>(node_, "grid_map/odom", 100, ros::TransportHints().tcpNoDelay()));
-
-    sync_image_odom_.reset(new message_filters::Synchronizer<SyncPolicyImageOdom>(
-        SyncPolicyImageOdom(100), *depth_sub_, *odom_sub_));
-    sync_image_odom_->registerCallback(boost::bind(&GridMap::depthOdomCallback, this, _1, _2));
+    ROS_INFO("[GridMap] Prebuilt map mode: depth subscribers DISABLED");
   }
 
-  // use odometry and point cloud
-  indep_odom_sub_ =
-      node_.subscribe<nav_msgs::Odometry>("grid_map/odom", 10, &GridMap::odomCallback, this);
-  
-  // Only subscribe to cloud topic if it's not null
-  std::string cloud_topic;
-  node_.param("grid_map/cloud_topic", cloud_topic, std::string("grid_map/cloud"));
-  if (cloud_topic != "null" && !cloud_topic.empty()) {
-    indep_cloud_sub_ =
-        node_.subscribe<sensor_msgs::PointCloud2>(cloud_topic, 10, &GridMap::cloudCallback, this);
-  }
-
-  occ_timer_ = node_.createTimer(ros::Duration(0.032), &GridMap::updateOccupancyCallback, this);
-  vis_timer_ = node_.createTimer(ros::Duration(0.1), &GridMap::visCallback, this);
-  if (mp_.fading_time_ > 0)
-    fading_timer_ = node_.createTimer(ros::Duration(0.5), &GridMap::fadingCallback, this);
+  // Visualization timer - use lower frequency for prebuilt map mode since map is static
+  double vis_interval = use_prebuilt_map_ ? 0.5 : 0.1;  // 2Hz for prebuilt, 10Hz for real-time
+  vis_timer_ = node_.createTimer(ros::Duration(vis_interval), &GridMap::visCallback, this);
 
   map_pub_ = node_.advertise<sensor_msgs::PointCloud2>("grid_map/occupancy", 10);
   map_inf_pub_ = node_.advertise<sensor_msgs::PointCloud2>("grid_map/occupancy_inflate", 10);
@@ -142,6 +160,138 @@ void GridMap::initMap(ros::NodeHandle &nh)
 
   md_.flag_have_ever_received_depth_ = false;
   md_.flag_depth_odom_timeout_ = false;
+
+  // Prebuilt PCD map initialization
+  if (use_prebuilt_map_ && !prebuilt_map_path_.empty())
+  {
+    loadPrebuiltMap();
+
+    // Resize buffer to fit the prebuilt map if loaded successfully
+    if (prebuilt_cloud_ != nullptr && !prebuilt_cloud_->empty())
+    {
+      // Find the bounding box of the point cloud
+      pcl::PointXYZ min_pt, max_pt;
+      pcl::getMinMax3D(*prebuilt_cloud_, min_pt, max_pt);
+
+      // Calculate required buffer range (half-extents + margin)
+      double map_range_x = (max_pt.x - min_pt.x) / 2.0 + 5.0;
+      double map_range_y = (max_pt.y - min_pt.y) / 2.0 + 5.0;
+      double map_range_z = (max_pt.z - min_pt.z) / 2.0 + 2.0;
+
+      // Resize if prebuilt map is larger than default range
+      if (map_range_x > mp_.local_update_range3d_(0) ||
+          map_range_y > mp_.local_update_range3d_(1) ||
+          map_range_z > mp_.local_update_range3d_(2))
+      {
+        mp_.local_update_range3d_(0) = max(mp_.local_update_range3d_(0), map_range_x);
+        mp_.local_update_range3d_(1) = max(mp_.local_update_range3d_(1), map_range_y);
+        mp_.local_update_range3d_(2) = max(mp_.local_update_range3d_(2), map_range_z);
+
+        // Recalculate buffer sizes
+        mp_.local_update_range3i_ = (mp_.local_update_range3d_ * mp_.resolution_inv_).array().ceil().cast<int>();
+        mp_.local_update_range3d_ = mp_.local_update_range3i_.array().cast<double>() * mp_.resolution_;
+        md_.ringbuffer_size3i_ = 2 * mp_.local_update_range3i_;
+        md_.ringbuffer_inf_size3i_ = md_.ringbuffer_size3i_ + Eigen::Vector3i(2 * mp_.inf_grid_, 2 * mp_.inf_grid_, 2 * mp_.inf_grid_);
+
+        // Reallocate buffers
+        Eigen::Vector3i map_voxel_num3i = 2 * mp_.local_update_range3i_;
+        int buffer_size = map_voxel_num3i(0) * map_voxel_num3i(1) * map_voxel_num3i(2);
+        int buffer_inf_size = (map_voxel_num3i(0) + 2 * mp_.inf_grid_) * (map_voxel_num3i(1) + 2 * mp_.inf_grid_) * (map_voxel_num3i(2) + 2 * mp_.inf_grid_);
+
+        md_.occupancy_buffer_ = vector<double>(buffer_size, mp_.clamp_min_log_);
+        md_.occupancy_buffer_inflate_ = vector<uint16_t>(buffer_inf_size, 0);
+        md_.count_hit_and_miss_ = vector<short>(buffer_size, 0);
+        md_.count_hit_ = vector<short>(buffer_size, 0);
+        md_.flag_rayend_ = vector<char>(buffer_size, -1);
+        md_.flag_traverse_ = vector<char>(buffer_size, -1);
+        md_.cache_voxel_ = vector<Eigen::Vector3i>(buffer_size, Eigen::Vector3i(0, 0, 0));
+
+        ROS_INFO("[GridMap] Buffer resized for prebuilt map: range=(%.1f, %.1f, %.1f)m, buffer_size=%d voxels",
+                 mp_.local_update_range3d_(0), mp_.local_update_range3d_(1), mp_.local_update_range3d_(2), buffer_size);
+      }
+
+      // Initialize buffer origin at map center
+      Eigen::Vector3d map_center((max_pt.x + min_pt.x) / 2.0,
+                                  (max_pt.y + min_pt.y) / 2.0,
+                                  (max_pt.z + min_pt.z) / 2.0);
+      Eigen::Vector3i map_center_idx = (map_center * mp_.resolution_inv_).array().floor().cast<int>().matrix();
+      md_.ringbuffer_lowbound3i_ = map_center_idx - mp_.local_update_range3i_;
+      md_.ringbuffer_upbound3i_ = md_.ringbuffer_lowbound3i_ + md_.ringbuffer_size3i_ - Eigen::Vector3i::Ones();
+      md_.ringbuffer_inf_lowbound3i_ = md_.ringbuffer_lowbound3i_ - Eigen::Vector3i(mp_.inf_grid_, mp_.inf_grid_, mp_.inf_grid_);
+      md_.ringbuffer_inf_upbound3i_ = md_.ringbuffer_upbound3i_ + Eigen::Vector3i(mp_.inf_grid_, mp_.inf_grid_, mp_.inf_grid_);
+
+      // Also initialize 3d bounds for visualization
+      md_.ringbuffer_lowbound3d_ = md_.ringbuffer_lowbound3i_.cast<double>() * mp_.resolution_;
+      md_.ringbuffer_upbound3d_ = md_.ringbuffer_upbound3i_.cast<double>() * mp_.resolution_;
+      md_.ringbuffer_inf_lowbound3d_ = md_.ringbuffer_inf_lowbound3i_.cast<double>() * mp_.resolution_;
+      md_.ringbuffer_inf_upbound3d_ = md_.ringbuffer_inf_upbound3i_.cast<double>() * mp_.resolution_;
+
+      // Set camera position at map center for visualization (required by publishMapInflate)
+      md_.camera_pos_ = map_center;
+      md_.camera_r_m_ = Eigen::Matrix3d::Identity();
+
+      // Mark as initialized so visCallback works
+      mp_.have_initialized_ = true;
+
+      // Populate buffer with PCD points
+      initPrebuiltMapBuffer();
+
+      // Build cached visualization point cloud from INFLATED buffer (one-time generation)
+      ROS_INFO("[GridMap] Building visualization cache from inflated buffer...");
+      pcl::PointCloud<pcl::PointXYZ> vis_cloud;
+      
+      // Iterate through the inflated buffer and add all occupied voxels
+      double lbz = mp_.enable_virtual_walll_ ? max(md_.ringbuffer_inf_lowbound3d_(2), mp_.virtual_ground_) : md_.ringbuffer_inf_lowbound3d_(2);
+      double ubz = mp_.enable_virtual_walll_ ? min(md_.ringbuffer_inf_upbound3d_(2), mp_.virtual_ceil_) : md_.ringbuffer_inf_upbound3d_(2);
+      
+      for (double xd = md_.ringbuffer_inf_lowbound3d_(0) + mp_.resolution_ / 2; xd < md_.ringbuffer_inf_upbound3d_(0); xd += mp_.resolution_)
+      {
+        for (double yd = md_.ringbuffer_inf_lowbound3d_(1) + mp_.resolution_ / 2; yd < md_.ringbuffer_inf_upbound3d_(1); yd += mp_.resolution_)
+        {
+          for (double zd = lbz + mp_.resolution_ / 2; zd < ubz; zd += mp_.resolution_)
+          {
+            Eigen::Vector3d pos(xd, yd, zd);
+            if (isInInfBuf(pos))
+            {
+              int inf_buf_idx = globalIdx2InfBufIdx(pos2GlobalIdx(pos));
+              if (md_.occupancy_buffer_inflate_[inf_buf_idx] > 0)
+              {
+                vis_cloud.push_back(pcl::PointXYZ(xd, yd, zd));
+              }
+            }
+          }
+        }
+      }
+      
+      vis_cloud.width = vis_cloud.points.size();
+      vis_cloud.height = 1;
+      vis_cloud.is_dense = true;
+      vis_cloud.header.frame_id = mp_.frame_id_;
+      pcl::toROSMsg(vis_cloud, prebuilt_map_vis_msg_);
+      
+      // Also build cached occupancy visualization (raw point cloud, no inflation)
+      pcl::PointCloud<pcl::PointXYZ> occ_cloud;
+      for (const auto &pt : *prebuilt_cloud_)
+      {
+        Eigen::Vector3d p3d(pt.x, pt.y, pt.z);
+        if (isInBuf(p3d))
+        {
+          occ_cloud.push_back(pt);
+        }
+      }
+      occ_cloud.width = occ_cloud.points.size();
+      occ_cloud.height = 1;
+      occ_cloud.is_dense = true;
+      occ_cloud.header.frame_id = mp_.frame_id_;
+      pcl::toROSMsg(occ_cloud, prebuilt_occ_vis_msg_);
+      
+      prebuilt_map_vis_ready_ = true;
+      ROS_INFO("[GridMap] Visualization cache built: %lu inflated voxels, %lu occupancy points", vis_cloud.points.size(), occ_cloud.points.size());
+
+      ROS_INFO("[GridMap] Prebuilt map initialized at center (%.2f, %.2f, %.2f)",
+               map_center.x(), map_center.y(), map_center.z());
+    }
+  }
 }
 
 void GridMap::updateOccupancyCallback(const ros::TimerEvent & /*event*/)
@@ -850,6 +1000,13 @@ void GridMap::publishMap()
   if (map_pub_.getNumSubscribers() <= 0)
     return;
 
+  // For prebuilt map mode, directly publish cached occupancy visualization (much faster)
+  if (use_prebuilt_map_ && prebuilt_map_vis_ready_)
+  {
+    map_pub_.publish(prebuilt_occ_vis_msg_);
+    return;
+  }
+
   Eigen::Vector3d heading = (md_.camera_r_m_ * md_.cam2body_.block<3, 3>(0, 0).transpose()).block<3, 1>(0, 0);
   pcl::PointCloud<pcl::PointXYZ> cloud;
   double lbz = mp_.enable_virtual_walll_ ? max(md_.ringbuffer_lowbound3d_(2), mp_.virtual_ground_) : md_.ringbuffer_lowbound3d_(2);
@@ -882,6 +1039,13 @@ void GridMap::publishMapInflate()
 
   if (map_inf_pub_.getNumSubscribers() <= 0)
     return;
+
+  // For prebuilt map mode, directly publish cached visualization (much faster)
+  if (use_prebuilt_map_ && prebuilt_map_vis_ready_)
+  {
+    map_inf_pub_.publish(prebuilt_map_vis_msg_);
+    return;
+  }
 
   Eigen::Vector3d heading = (md_.camera_r_m_ * md_.cam2body_.block<3, 3>(0, 0).transpose()).block<3, 1>(0, 0);
   pcl::PointCloud<pcl::PointXYZ> cloud;
@@ -1002,4 +1166,131 @@ void GridMap::testIndexingCost()
   printf("iter=%d, t1-t0=%f, t2-t1=%f, t3-t2=%f, t4-t3=%f, t5-t4=%f, t6-t5=%f, t7-t6=%f, t8-t7=%f\n", n, (t1 - t0).toSec(), (t2 - t1).toSec(), (t3 - t2).toSec(), (t4 - t3).toSec(), (t5 - t4).toSec(), (t6 - t5).toSec(), (t7 - t6).toSec(), (t8 - t7).toSec());
   printf("globalIdx2InfBufIdx():%fns(1.88), globalIdx2Pos():%fns(0.70), pos2GlobalIdx():%fns(1.11), globalIdx2InfBufIdx(pos2GlobalIdx()):%fns(3.56), BufIdx2GlobalIdx():%fns(10.05)\n",
          ((t2 - t1) - (t1 - t0)).toSec() * 1e9 / n, ((t3 - t2) - (t1 - t0)).toSec() * 1e9 / n, ((t5 - t4) - (t4 - t3)).toSec() * 1e9 / n, ((t6 - t5) - (t4 - t3)).toSec() * 1e9 / n, ((t8 - t7) - (t7 - t6)).toSec() * 1e9 / n);
+}
+
+void GridMap::loadPrebuiltMap()
+{
+  prebuilt_cloud_.reset(new pcl::PointCloud<pcl::PointXYZ>);
+
+  if (pcl::io::loadPCDFile<pcl::PointXYZ>(prebuilt_map_path_, *prebuilt_cloud_) == -1)
+  {
+    ROS_ERROR("[GridMap] Failed to load prebuilt map from: %s", prebuilt_map_path_.c_str());
+    use_prebuilt_map_ = false;
+    return;
+  }
+
+  ROS_INFO("[GridMap] Prebuilt map loaded with %lu points from: %s",
+           prebuilt_cloud_->size(), prebuilt_map_path_.c_str());
+
+  // Build KD-tree for fast spatial lookup
+  prebuilt_kdtree_.reset(new pcl::KdTreeFLANN<pcl::PointXYZ>);
+  prebuilt_kdtree_->setInputCloud(prebuilt_cloud_);
+  ROS_INFO("[GridMap] KD-tree built for prebuilt map");
+}
+
+void GridMap::initPrebuiltMapBuffer()
+{
+  if (!use_prebuilt_map_ || prebuilt_cloud_ == nullptr || prebuilt_cloud_->empty())
+    return;
+
+  int occupied_count = 0;
+  int inflated_count = 0;
+
+  for (const auto &pt : *prebuilt_cloud_)
+  {
+    Eigen::Vector3d p3d(pt.x, pt.y, pt.z);
+    Eigen::Vector3i idx = pos2GlobalIdx(p3d);
+
+    // Skip if outside buffer
+    if (!isInBuf(idx))
+      continue;
+
+    int buf_id = globalIdx2BufIdx(idx);
+
+    // Mark base occupancy
+    if (md_.occupancy_buffer_[buf_id] < mp_.min_occupancy_log_)
+    {
+      md_.occupancy_buffer_[buf_id] = mp_.clamp_max_log_;
+      occupied_count++;
+    }
+
+    // Update inflated buffer with inflation
+    for (int ix = -mp_.inf_grid_; ix <= mp_.inf_grid_; ++ix)
+    {
+      for (int iy = -mp_.inf_grid_; iy <= mp_.inf_grid_; ++iy)
+      {
+        for (int iz = -mp_.inf_grid_; iz <= mp_.inf_grid_; ++iz)
+        {
+          Eigen::Vector3i inf_idx = idx + Eigen::Vector3i(ix, iy, iz);
+          if (!isInBuf(inf_idx))
+            continue;
+
+          int inf_buf_id = globalIdx2InfBufIdx(inf_idx);
+          if (md_.occupancy_buffer_inflate_[inf_buf_id] < GRID_MAP_OBS_FLAG)
+          {
+            md_.occupancy_buffer_inflate_[inf_buf_id] = GRID_MAP_OBS_FLAG;
+            inflated_count++;
+          }
+        }
+      }
+    }
+  }
+
+  ROS_INFO("[GridMap] Prebuilt map buffer initialized: %d occupied voxels, %d inflated voxels",
+           occupied_count, inflated_count);
+}
+
+void GridMap::applyPrebuiltMapToBuffer()
+{
+  if (!use_prebuilt_map_ || prebuilt_cloud_ == nullptr || prebuilt_cloud_->empty() || prebuilt_kdtree_ == nullptr)
+    return;
+
+  // Use KD-tree radius search to find points within the local update range
+  // This is much faster than iterating all points for large point clouds
+  pcl::PointXYZ search_point;
+  search_point.x = md_.camera_pos_(0);
+  search_point.y = md_.camera_pos_(1);
+  search_point.z = md_.camera_pos_(2);
+
+  // Search radius: use the maximum of local update range dimensions
+  float search_radius = std::max({mp_.local_update_range3d_(0), 
+                                   mp_.local_update_range3d_(1), 
+                                   mp_.local_update_range3d_(2)});
+
+  std::vector<int> point_indices;
+  std::vector<float> point_distances;
+
+  // Perform radius search around camera position
+  int num_found = prebuilt_kdtree_->radiusSearch(search_point, search_radius, point_indices, point_distances);
+
+  if (num_found == 0)
+    return;
+
+  // Only process points found within the search radius
+  for (int i = 0; i < num_found; ++i)
+  {
+    const pcl::PointXYZ& pt = prebuilt_cloud_->points[point_indices[i]];
+    Eigen::Vector3d p3d(pt.x, pt.y, pt.z);
+
+    // Skip if point is outside current buffer (double check)
+    if (!isInBuf(p3d))
+      continue;
+
+    // Get grid index and buffer index
+    Eigen::Vector3i idx = pos2GlobalIdx(p3d);
+    int buf_id = globalIdx2BufIdx(idx);
+    int inf_buf_id = globalIdx2InfBufIdx(idx);
+
+    // Mark as occupied
+    if (md_.occupancy_buffer_[buf_id] < mp_.min_occupancy_log_)
+    {
+      md_.occupancy_buffer_[buf_id] = mp_.clamp_max_log_;
+
+      // Update inflated buffer
+      if (md_.occupancy_buffer_inflate_[inf_buf_id] < GRID_MAP_OBS_FLAG)
+      {
+        changeInfBuf(true, inf_buf_id, idx);
+      }
+    }
+  }
 }

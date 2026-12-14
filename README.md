@@ -1,4 +1,4 @@
-# EGO-Planner 动态避障工作空间
+# 基于视觉的无人机动态避障
 
 > **提示** 搭配可视化软件 [explore_system](https://github.com/MGod-monkey/explore_system) 使用，效果更佳哦！
 
